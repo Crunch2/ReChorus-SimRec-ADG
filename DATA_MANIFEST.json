@@ -1,0 +1,96 @@
+{
+  "created_at": "2026-12-27T14:19:13+08:00",
+  "note": "Raw datasets are excluded; place them at these relative paths and verify SHA256.",
+  "files": [
+    {
+      "path": "复现工作区/SimRec/Datasets/sparse_gowalla/trnMat.pkl",
+      "sha256": "42215118150dca28aa9cf5a9a9915843dbcf6465e0411241ea8a6596085c5f95",
+      "bytes": 4720151,
+      "included": false
+    },
+    {
+      "path": "复现工作区/SimRec/Datasets/sparse_gowalla/valMat.pkl",
+      "sha256": "9a2429c3ecd7278cf2acf93b0ec80207c2c11211deb88ebed10dea8806120b0e",
+      "bytes": 337537,
+      "included": false
+    },
+    {
+      "path": "复现工作区/SimRec/Datasets/sparse_gowalla/tstMat.pkl",
+      "sha256": "6ac530b2a17ee49159ad095d934172d481c5dbecc3c44f36edf42511405e4d12",
+      "bytes": 1686055,
+      "included": false
+    },
+    {
+      "path": "复现工作区/SimRec/Datasets/sparse_yelp/trnMat.pkl",
+      "sha256": "299c23b93952c3e4553c17d004a69651fda9419cfcbbce70df9c3f539de4ff43",
+      "bytes": 2918135,
+      "included": false
+    },
+    {
+      "path": "复现工作区/SimRec/Datasets/sparse_yelp/valMat.pkl",
+      "sha256": "c27cb28baba07184fa0331412ec7ec64e462b435b29483a94285f525fab74eb9",
+      "bytes": 208817,
+      "included": false
+    },
+    {
+      "path": "复现工作区/SimRec/Datasets/sparse_yelp/tstMat.pkl",
+      "sha256": "289b445aab82a5059dfd9585f7dec289fd5963a56891e58ea372da5b5edd8d8a",
+      "bytes": 1042465,
+      "included": false
+    },
+    {
+      "path": "复现工作区/SimRec/Datasets/sparse_amazon/trnMat.pkl",
+      "sha256": "7f760f42e6f350d6769732369963c3678a539858e44ffd0f8ccdbf4b7fae8309",
+      "bytes": 15467307,
+      "included": false
+    },
+    {
+      "path": "复现工作区/SimRec/Datasets/sparse_amazon/valMat.pkl",
+      "sha256": "bd1c7a6b491352d837c2629946cca128c94f50d9a98336433f095c7c0957364d",
+      "bytes": 1105211,
+      "included": false
+    },
+    {
+      "path": "复现工作区/SimRec/Datasets/sparse_amazon/tstMat.pkl",
+      "sha256": "92c4f3d261c524b4248ce17f14bca22a47dd75e7c0f08cb4ba0e5f323cf70b67",
+      "bytes": 5524315,
+      "included": false
+    },
+    {
+      "path": "复现工作区/ReChorus_SimRec/data/Grocery_and_Gourmet_Food/train.csv",
+      "sha256": "026610b38a04930b84468cd6a7407ec9de52393d42eff910d9783856f21adaa6",
+      "bytes": 2697544,
+      "included": false
+    },
+    {
+      "path": "复现工作区/ReChorus_SimRec/data/Grocery_and_Gourmet_Food/dev.csv",
+      "sha256": "524aeba840c7170281902406f394071bb8d4d8ffc4185d80ed7d1bc3ab03de32",
+      "bytes": 8876389,
+      "included": false
+    },
+    {
+      "path": "复现工作区/ReChorus_SimRec/data/Grocery_and_Gourmet_Food/test.csv",
+      "sha256": "9d5591a373a17575f2988f5b5951fa5027fb695c53ce0f857f9497168db51f20",
+      "bytes": 8875870,
+      "included": false
+    },
+    {
+      "path": "复现工作区/ReChorus_SimRec/data/ml-1m/train.csv",
+      "sha256": "f386fb49303ebeda57a374ccc1ef443f1691bfd4d118ff151958e4553a23b5d1",
+      "bytes": 20326186,
+      "included": false
+    },
+    {
+      "path": "复现工作区/ReChorus_SimRec/data/ml-1m/dev.csv",
+      "sha256": "b19d6630201258c6f7c0d6069e20e286d2db18b8216569814398c194c6994315",
+      "bytes": 3539788,
+      "included": false
+    },
+    {
+      "path": "复现工作区/ReChorus_SimRec/data/ml-1m/test.csv",
+      "sha256": "a1e7708b4610824617739e2b3ce44736b44f236bded0db0eb97877beab83009e",
+      "bytes": 3540464,
+      "included": false
+    }
+  ]
+}

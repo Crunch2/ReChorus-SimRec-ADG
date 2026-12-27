@@ -1,0 +1,1776 @@
+{
+  "updated_at": "2026-12-24T14:51:00+08:00",
+  "status": "passed",
+  "queue_status": "completed",
+  "planned_tasks": 29,
+  "passed_tasks": 29,
+  "failed_tasks": 0,
+  "failures": [],
+  "total_training_hours_adg_queue": 34.74168360809485,
+  "three_seed_comparison": [
+    {
+      "dataset": "Grocery_and_Gourmet_Food",
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "n": 3,
+      "primary_recall_metric": "HR@20",
+      "simrec_ndcg20": {
+        "mean": 0.3194581574355772,
+        "sd": 0.0013218851844143096,
+        "values": [
+          0.32071876278511213,
+          0.3180825118495823,
+          0.31957319767203723
+        ]
+      },
+      "adg_v2_ndcg20": {
+        "mean": 0.31977264846336306,
+        "sd": 0.001243223047538118,
+        "values": [
+          0.3211673098340335,
+          0.3193699247905033,
+          0.3187807107655524
+        ]
+      },
+      "ndcg20_delta_mean": 0.000314491027785857,
+      "ndcg20_relative_change_percent": 0.09844513920395917,
+      "ndcg20_all_same_direction": false,
+      "simrec_recall_or_hr20": {
+        "mean": 0.6026156256385805,
+        "sd": 0.0013674041209648276,
+        "values": [
+          0.6039098154076697,
+          0.6011852053674818,
+          0.6027518561405899
+        ]
+      },
+      "adg_v2_recall_or_hr20": {
+        "mean": 0.6040460459096791,
+        "sd": 0.0016726420758542936,
+        "values": [
+          0.6054764661807779,
+          0.6022069341325523,
+          0.6044547374157073
+        ]
+      },
+      "recall_or_hr20_relative_change_percent": 0.23736859952525158
+    },
+    {
+      "dataset": "ml-1m",
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "n": 3,
+      "primary_recall_metric": "HR@20",
+      "simrec_ndcg20": {
+        "mean": 0.4469334877444965,
+        "sd": 0.001167032097749733,
+        "values": [
+          0.4472200214547905,
+          0.44793056633781103,
+          0.4456498754408879
+        ]
+      },
+      "adg_v2_ndcg20": {
+        "mean": 0.4487414900523,
+        "sd": 0.0012357201290486598,
+        "values": [
+          0.4500953111208525,
+          0.448454939125429,
+          0.4476742199106185
+        ]
+      },
+      "ndcg20_delta_mean": 0.0018080023078035172,
+      "ndcg20_relative_change_percent": 0.4045349828064655,
+      "ndcg20_all_same_direction": true,
+      "simrec_recall_or_hr20": {
+        "mean": 0.8396247240618102,
+        "sd": 0.0016583862253109049,
+        "values": [
+          0.8397350993377484,
+          0.8412251655629139,
+          0.8379139072847682
+        ]
+      },
+      "adg_v2_recall_or_hr20": {
+        "mean": 0.8402869757174393,
+        "sd": 0.0016911206894088741,
+        "values": [
+          0.8422185430463576,
+          0.8390728476821192,
+          0.839569536423841
+        ]
+      },
+      "recall_or_hr20_relative_change_percent": 0.07887472065202084
+    },
+    {
+      "dataset": "gowalla",
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "n": 3,
+      "primary_recall_metric": "RECALL@20",
+      "simrec_ndcg20": {
+        "mean": 0.15980211749193973,
+        "sd": 0.00038597251193277454,
+        "values": [
+          0.16006385446266624,
+          0.15935884686416404,
+          0.1599836511489889
+        ]
+      },
+      "adg_v2_ndcg20": {
+        "mean": 0.15996835556178376,
+        "sd": 0.0004747819180766543,
+        "values": [
+          0.1596082983094205,
+          0.15979035213493384,
+          0.16050641624099699
+        ]
+      },
+      "ndcg20_delta_mean": 0.00016623806984404169,
+      "ndcg20_relative_change_percent": 0.10402745123350281,
+      "ndcg20_all_same_direction": false,
+      "simrec_recall_or_hr20": {
+        "mean": 0.2446709658796433,
+        "sd": 0.00013949874399942237,
+        "values": [
+          0.24454193580868086,
+          0.24465197444730322,
+          0.2448189873829458
+        ]
+      },
+      "adg_v2_recall_or_hr20": {
+        "mean": 0.2458849513490451,
+        "sd": 0.0009727661919038711,
+        "values": [
+          0.24476736703758473,
+          0.24634613180366097,
+          0.24654135520588955
+        ]
+      },
+      "recall_or_hr20_relative_change_percent": 0.49617062859798844,
+      "simrec_ndcg40": {
+        "mean": 0.18681733232533074,
+        "sd": 0.0005428978268905698
+      },
+      "adg_v2_ndcg40": {
+        "mean": 0.18692855118464272,
+        "sd": 0.00039431671997202636
+      },
+      "simrec_recall40": {
+        "mean": 0.34024123116506305,
+        "sd": 0.0007039870199862455
+      },
+      "adg_v2_recall40": {
+        "mean": 0.341072750668056,
+        "sd": 0.00047946715099512425
+      }
+    },
+    {
+      "dataset": "yelp",
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "n": 3,
+      "primary_recall_metric": "RECALL@20",
+      "simrec_ndcg20": {
+        "mean": 0.039431260818997095,
+        "sd": 0.0001892874166218131,
+        "values": [
+          0.03964823860171891,
+          0.03929996387105078,
+          0.0393455799842216
+        ]
+      },
+      "adg_v2_ndcg20": {
+        "mean": 0.03922948666237677,
+        "sd": 0.00021873270632076478,
+        "values": [
+          0.03945937410509483,
+          0.03920513995848974,
+          0.03902394592354575
+        ]
+      },
+      "ndcg20_delta_mean": -0.00020177415662032497,
+      "ndcg20_relative_change_percent": -0.5117111460030018,
+      "ndcg20_all_same_direction": true,
+      "simrec_recall_or_hr20": {
+        "mean": 0.07873561309752047,
+        "sd": 0.0003446501904586603,
+        "values": [
+          0.07913124089138501,
+          0.07850047976430359,
+          0.07857511863687283
+        ]
+      },
+      "adg_v2_recall_or_hr20": {
+        "mean": 0.07858413403189304,
+        "sd": 0.00044790590058271963,
+        "values": [
+          0.07898303119508791,
+          0.07866978277696342,
+          0.0780995881236278
+        ]
+      },
+      "recall_or_hr20_relative_change_percent": -0.1923895168502859,
+      "simrec_ndcg40": {
+        "mean": 0.04973854831944489,
+        "sd": 0.00019816537175687283
+      },
+      "adg_v2_ndcg40": {
+        "mean": 0.04930534379368695,
+        "sd": 0.0002142185291634229
+      },
+      "simrec_recall40": {
+        "mean": 0.12093279432817133,
+        "sd": 0.0003813965666543219
+      },
+      "adg_v2_recall40": {
+        "mean": 0.11978335731837177,
+        "sd": 0.000521188828484761
+      }
+    },
+    {
+      "dataset": "amazon",
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "n": 3,
+      "primary_recall_metric": "RECALL@20",
+      "simrec_ndcg20": {
+        "mean": 0.0713307098747626,
+        "sd": 0.00013842715250132105,
+        "values": [
+          0.07139724587296004,
+          0.07117157767401176,
+          0.07142330607731602
+        ]
+      },
+      "adg_v2_ndcg20": {
+        "mean": 0.08706833247367755,
+        "sd": 7.862597472975347e-05,
+        "values": [
+          0.08714718710534441,
+          0.08706787314728053,
+          0.08698993716840771
+        ]
+      },
+      "ndcg20_delta_mean": 0.01573762259891494,
+      "ndcg20_relative_change_percent": 22.06289917280503,
+      "ndcg20_all_same_direction": true,
+      "simrec_recall_or_hr20": {
+        "mean": 0.10439521110862253,
+        "sd": 0.00025642886105889937,
+        "values": [
+          0.10444649730131902,
+          0.10411701493743063,
+          0.10462212108711795
+        ]
+      },
+      "adg_v2_recall_or_hr20": {
+        "mean": 0.12146557431508097,
+        "sd": 0.00013070126605312077,
+        "values": [
+          0.12144724076652276,
+          0.12160447439925325,
+          0.12134500777946691
+        ]
+      },
+      "recall_or_hr20_relative_change_percent": 16.351672672702236,
+      "simrec_ndcg40": {
+        "mean": 0.08522319753373704,
+        "sd": 7.16137374240547e-05
+      },
+      "adg_v2_ndcg40": {
+        "mean": 0.10096590131136798,
+        "sd": 0.0001570235997193513
+      },
+      "simrec_recall40": {
+        "mean": 0.14961387840939175,
+        "sd": 5.4671692187330374e-05
+      },
+      "adg_v2_recall40": {
+        "mean": 0.16646095047599127,
+        "sd": 0.0003420406058863782
+      }
+    }
+  ],
+  "component_ablation_s42": [
+    {
+      "dataset": "Grocery_and_Gourmet_Food",
+      "seed": 42,
+      "test_ndcg20": {
+        "simrec": 0.32071876278511213,
+        "puregate": 0.3205972203842821,
+        "only_surpass": 0.31978212520471855,
+        "only_frontier": 0.31961634351934093,
+        "full_v2": 0.3211673098340335
+      },
+      "relative_change_percent_vs_simrec": {
+        "simrec": 0.0,
+        "puregate": -0.037896878802643086,
+        "only_surpass": -0.2920432756287321,
+        "only_frontier": -0.3437339481475384,
+        "full_v2": 0.13985681568057295
+      },
+      "full_v2_l1_release_scale_best": 0.999617338180542,
+      "full_v2_l1_release_scale_last": 0.9895931482315063
+    },
+    {
+      "dataset": "ml-1m",
+      "seed": 42,
+      "test_ndcg20": {
+        "simrec": 0.4472200214547905,
+        "puregate": 0.4470328201352363,
+        "only_surpass": 0.4462185916491089,
+        "only_frontier": 0.449856088212797,
+        "full_v2": 0.4500953111208525
+      },
+      "relative_change_percent_vs_simrec": {
+        "simrec": 0.0,
+        "puregate": -0.04185888613511254,
+        "only_surpass": -0.22392329449473566,
+        "only_frontier": 0.5894339769117344,
+        "full_v2": 0.642925076723706
+      },
+      "full_v2_l1_release_scale_best": 0.9602234959602356,
+      "full_v2_l1_release_scale_last": 0.9468463659286499
+    },
+    {
+      "dataset": "gowalla",
+      "seed": 42,
+      "test_ndcg20": {
+        "simrec": 0.16006385446266624,
+        "puregate": 0.15923117044648527,
+        "only_surpass": 0.16070315398289764,
+        "only_frontier": 0.1602568194579201,
+        "full_v2": 0.1596082983094205
+      },
+      "relative_change_percent_vs_simrec": {
+        "simrec": 0.0,
+        "puregate": -0.5202198953513212,
+        "only_surpass": 0.39940280232381115,
+        "only_frontier": 0.12055500968763497,
+        "full_v2": -0.28460901105689695
+      },
+      "full_v2_l1_release_scale_best": 0.4400797486305237,
+      "full_v2_l1_release_scale_last": 0.4166909158229828
+    },
+    {
+      "dataset": "yelp",
+      "seed": 42,
+      "test_ndcg20": {
+        "simrec": 0.03964823860171891,
+        "puregate": 0.03968478921449533,
+        "only_surpass": 0.03958236307396725,
+        "only_frontier": 0.039280404131618325,
+        "full_v2": 0.03945937410509483
+      },
+      "relative_change_percent_vs_simrec": {
+        "simrec": 0.0,
+        "puregate": 0.09218722966127321,
+        "only_surpass": -0.1661499478284662,
+        "only_frontier": -0.9277447954135363,
+        "full_v2": -0.4763502825971642
+      },
+      "full_v2_l1_release_scale_best": 0.9835880994796753,
+      "full_v2_l1_release_scale_last": 0.9424776434898376
+    },
+    {
+      "dataset": "amazon",
+      "seed": 42,
+      "test_ndcg20": {
+        "simrec": 0.07139724587296004,
+        "puregate": 0.0714564742451451,
+        "only_surpass": 0.0872079902415826,
+        "only_frontier": 0.06875560327617725,
+        "full_v2": 0.08714718710534441
+      },
+      "relative_change_percent_vs_simrec": {
+        "simrec": 0.0,
+        "puregate": 0.08295610210295273,
+        "only_surpass": 22.144753870135624,
+        "only_frontier": -3.699922265185368,
+        "full_v2": 22.059592131059055
+      },
+      "full_v2_l1_release_scale_best": 0.019999999552965164,
+      "full_v2_l1_release_scale_last": 0.019999999552965164
+    }
+  ],
+  "tasks": [
+    {
+      "task": "pilot_simrecadg_puregate_yelp_s42",
+      "status": "passed",
+      "model": "SimRecADG",
+      "dataset": "yelp",
+      "seed": 42,
+      "epochs": 100,
+      "best_epoch": 88,
+      "main_metric": "NDCG@20",
+      "validation": {
+        "RECALL@20": 0.08119941031700059,
+        "RECALL@40": 0.12278412974251939,
+        "NDCG@20": 0.035452220621173175,
+        "NDCG@40": 0.04439626628298543
+      },
+      "test": {
+        "RECALL@20": 0.07921850109212636,
+        "RECALL@40": 0.12121768718886619,
+        "NDCG@20": 0.03968478921449533,
+        "NDCG@40": 0.0499450632262058
+      },
+      "training_hours": 0.34497685452302296,
+      "checkpoint_sha256": "22136a515734a28f680c571e37312075728951820b313963ef0499ea39af4652",
+      "l1_release_scale_best": null,
+      "l1_release_scale_last": null,
+      "user_gate_mean_best": 0.9777213335037231,
+      "item_gate_mean_best": 0.9470183253288269,
+      "hyperparameters": {
+        "surpass_beta": null,
+        "teacher_val_score": null,
+        "l1_min_ratio": 1.0,
+        "l1_gate_min": 0.2,
+        "frontier_ratio": null,
+        "frontier_pool": null,
+        "smooth_kappa": 2.0,
+        "gated_mlp": 0,
+        "sphere_mode": 0
+      }
+    },
+    {
+      "task": "pilot_simrecadg_puregate_gowalla_s42",
+      "status": "passed",
+      "model": "SimRecADG",
+      "dataset": "gowalla",
+      "seed": 42,
+      "epochs": 100,
+      "best_epoch": 64,
+      "main_metric": "NDCG@20",
+      "validation": {
+        "RECALL@20": 0.22352019968430978,
+        "RECALL@40": 0.31221093952790424,
+        "NDCG@20": 0.11282532787660915,
+        "NDCG@40": 0.13359058231200838
+      },
+      "test": {
+        "RECALL@20": 0.24342248828008695,
+        "RECALL@40": 0.3390503494505175,
+        "NDCG@20": 0.15923117044648527,
+        "NDCG@40": 0.1862883854486519
+      },
+      "training_hours": 0.3537176156044006,
+      "checkpoint_sha256": "f449a79a2ca46656b2f1a82ae6b59d1b2be5775f32f4a8ab0965e3d9051a0694",
+      "l1_release_scale_best": null,
+      "l1_release_scale_last": null,
+      "user_gate_mean_best": 0.9515827894210815,
+      "item_gate_mean_best": 0.9385638236999512,
+      "hyperparameters": {
+        "surpass_beta": null,
+        "teacher_val_score": null,
+        "l1_min_ratio": 1.0,
+        "l1_gate_min": 0.2,
+        "frontier_ratio": null,
+        "frontier_pool": null,
+        "smooth_kappa": 2.0,
+        "gated_mlp": 0,
+        "sphere_mode": 0
+      }
+    },
+    {
+      "task": "pilot_simrecadg_puregate_ml1m_s42",
+      "status": "passed",
+      "model": "SimRecADG",
+      "dataset": "ml-1m",
+      "seed": 42,
+      "epochs": 100,
+      "best_epoch": 97,
+      "main_metric": "NDCG@20",
+      "validation": {
+        "NDCG@5": 0.37465330765207083,
+        "HR@5": 0.5379139072847682,
+        "NDCG@10": 0.43273992816337475,
+        "HR@10": 0.7170529801324503,
+        "NDCG@20": 0.4706926647537958,
+        "HR@20": 0.8660596026490066,
+        "NDCG@50": 0.4930469757286561,
+        "HR@50": 0.976158940397351
+      },
+      "test": {
+        "NDCG@5": 0.35286551408985445,
+        "HR@5": 0.5162251655629139,
+        "NDCG@10": 0.4082360577051253,
+        "HR@10": 0.686092715231788,
+        "NDCG@20": 0.4470328201352363,
+        "HR@20": 0.8387417218543046,
+        "NDCG@50": 0.4744041545725029,
+        "HR@50": 0.9743377483443708
+      },
+      "training_hours": 0.2820968404081133,
+      "checkpoint_sha256": "fbeeb9f4d2d00fa17cc0f2698744f2ae681eac141c996ef9a7dfa5980586ea49",
+      "l1_release_scale_best": null,
+      "l1_release_scale_last": null,
+      "user_gate_mean_best": 0.9061832427978516,
+      "item_gate_mean_best": 0.8940130472183228,
+      "hyperparameters": {
+        "surpass_beta": null,
+        "teacher_val_score": null,
+        "l1_min_ratio": 1.0,
+        "l1_gate_min": 0.2,
+        "frontier_ratio": null,
+        "frontier_pool": null,
+        "smooth_kappa": 2.0,
+        "gated_mlp": 0,
+        "sphere_mode": 0
+      }
+    },
+    {
+      "task": "pilot_simrecadg_puregate_amazon_s42",
+      "status": "passed",
+      "model": "SimRecADG",
+      "dataset": "amazon",
+      "seed": 42,
+      "epochs": 100,
+      "best_epoch": 82,
+      "main_metric": "NDCG@20",
+      "validation": {
+        "RECALL@20": 0.10602879154233306,
+        "RECALL@40": 0.15361417952314477,
+        "NDCG@20": 0.052508168752260595,
+        "NDCG@40": 0.06376808106955242
+      },
+      "test": {
+        "RECALL@20": 0.10430643281683391,
+        "RECALL@40": 0.14977612760287984,
+        "NDCG@20": 0.0714564742451451,
+        "NDCG@40": 0.08542508989543122
+      },
+      "training_hours": 4.391037376456791,
+      "checkpoint_sha256": "bd6023c34eede543d4ecd1422e1f7f76c16e6594af20c95c9f6d162c53a5ab81",
+      "l1_release_scale_best": null,
+      "l1_release_scale_last": null,
+      "user_gate_mean_best": 0.9620254635810852,
+      "item_gate_mean_best": 0.941788911819458,
+      "hyperparameters": {
+        "surpass_beta": null,
+        "teacher_val_score": null,
+        "l1_min_ratio": 1.0,
+        "l1_gate_min": 0.2,
+        "frontier_ratio": null,
+        "frontier_pool": null,
+        "smooth_kappa": 2.0,
+        "gated_mlp": 0,
+        "sphere_mode": 0
+      }
+    },
+    {
+      "task": "adg_v2_grocery_s42",
+      "status": "passed",
+      "model": "SimRecADG",
+      "dataset": "Grocery_and_Gourmet_Food",
+      "seed": 42,
+      "epochs": 100,
+      "best_epoch": 29,
+      "main_metric": "NDCG@20",
+      "validation": {
+        "NDCG@5": 0.3125340401196683,
+        "HR@5": 0.4326680743818541,
+        "NDCG@10": 0.3500698307872866,
+        "HR@10": 0.5480553095838158,
+        "NDCG@20": 0.37787204742894226,
+        "HR@20": 0.6581976704584156,
+        "NDCG@50": 0.4132439258988186,
+        "HR@50": 0.8367277433417342
+      },
+      "test": {
+        "NDCG@5": 0.2512824147315313,
+        "HR@5": 0.36380355561610245,
+        "NDCG@10": 0.2908740609194439,
+        "HR@10": 0.4853892786594919,
+        "NDCG@20": 0.3211673098340335,
+        "HR@20": 0.6054764661807779,
+        "NDCG@50": 0.3595597709450347,
+        "HR@50": 0.7996730467951775
+      },
+      "training_hours": 0.07675572918521033,
+      "checkpoint_sha256": "c6eca52309ce8526c4285536c26bdaadc01497aabaead2289faa5b096e830efa",
+      "l1_release_scale_best": 0.999617338180542,
+      "l1_release_scale_last": 0.9895931482315063,
+      "user_gate_mean_best": 1.0,
+      "item_gate_mean_best": 1.0,
+      "hyperparameters": {
+        "surpass_beta": 10.0,
+        "teacher_val_score": 0.0,
+        "l1_min_ratio": 0.02,
+        "l1_gate_min": 1.0,
+        "frontier_ratio": 0.3,
+        "frontier_pool": 16,
+        "smooth_kappa": 2.0,
+        "gated_mlp": 0,
+        "sphere_mode": 0
+      }
+    },
+    {
+      "task": "adg_v2_yelp_s42",
+      "status": "passed",
+      "model": "SimRecADG",
+      "dataset": "yelp",
+      "seed": 42,
+      "epochs": 100,
+      "best_epoch": 70,
+      "main_metric": "NDCG@20",
+      "validation": {
+        "RECALL@20": 0.07998135020243535,
+        "RECALL@40": 0.12096568828020364,
+        "NDCG@20": 0.035400062906664344,
+        "NDCG@40": 0.04418854948452147
+      },
+      "test": {
+        "RECALL@20": 0.07898303119508791,
+        "RECALL@40": 0.12038235708955562,
+        "NDCG@20": 0.03945937410509483,
+        "NDCG@40": 0.049547654798648935
+      },
+      "training_hours": 0.3472899972067939,
+      "checkpoint_sha256": "07f76b3d693520632bce0d1702da9af74db82189fa08fdbc13cf03ec63a24571",
+      "l1_release_scale_best": 0.9835880994796753,
+      "l1_release_scale_last": 0.9424776434898376,
+      "user_gate_mean_best": 1.0,
+      "item_gate_mean_best": 1.0,
+      "hyperparameters": {
+        "surpass_beta": 10.0,
+        "teacher_val_score": 0.0,
+        "l1_min_ratio": 0.02,
+        "l1_gate_min": 1.0,
+        "frontier_ratio": 0.3,
+        "frontier_pool": 16,
+        "smooth_kappa": 2.0,
+        "gated_mlp": 0,
+        "sphere_mode": 0
+      }
+    },
+    {
+      "task": "adg_v2_gowalla_s42",
+      "status": "passed",
+      "model": "SimRecADG",
+      "dataset": "gowalla",
+      "seed": 42,
+      "epochs": 100,
+      "best_epoch": 64,
+      "main_metric": "NDCG@20",
+      "validation": {
+        "RECALL@20": 0.22562519880937015,
+        "RECALL@40": 0.3154368434685965,
+        "NDCG@20": 0.11345844716512336,
+        "NDCG@40": 0.13429552054010807
+      },
+      "test": {
+        "RECALL@20": 0.24476736703758473,
+        "RECALL@40": 0.34056021745303217,
+        "NDCG@20": 0.1596082983094205,
+        "NDCG@40": 0.18668140024784205
+      },
+      "training_hours": 0.3536099774307675,
+      "checkpoint_sha256": "ba382ee4e0ff79c1f9e0730aeee1e8d907175fdfdfb704e7f6e0714b7d87f40a",
+      "l1_release_scale_best": 0.4400797486305237,
+      "l1_release_scale_last": 0.4166909158229828,
+      "user_gate_mean_best": 1.0,
+      "item_gate_mean_best": 1.0,
+      "hyperparameters": {
+        "surpass_beta": 10.0,
+        "teacher_val_score": 0.0,
+        "l1_min_ratio": 0.02,
+        "l1_gate_min": 1.0,
+        "frontier_ratio": 0.3,
+        "frontier_pool": 16,
+        "smooth_kappa": 2.0,
+        "gated_mlp": 0,
+        "sphere_mode": 0
+      }
+    },
+    {
+      "task": "adg_v2_ml1m_s42",
+      "status": "passed",
+      "model": "SimRecADG",
+      "dataset": "ml-1m",
+      "seed": 42,
+      "epochs": 100,
+      "best_epoch": 88,
+      "main_metric": "NDCG@20",
+      "validation": {
+        "NDCG@5": 0.37699264443894603,
+        "HR@5": 0.5372516556291391,
+        "NDCG@10": 0.436136805712992,
+        "HR@10": 0.7195364238410596,
+        "NDCG@20": 0.4731078952657633,
+        "HR@20": 0.8652317880794702,
+        "NDCG@50": 0.49558286908635313,
+        "HR@50": 0.9759933774834437
+      },
+      "test": {
+        "NDCG@5": 0.3550300348001289,
+        "HR@5": 0.5158940397350993,
+        "NDCG@10": 0.411719693096394,
+        "HR@10": 0.6905629139072847,
+        "NDCG@20": 0.4500953111208525,
+        "HR@20": 0.8422185430463576,
+        "NDCG@50": 0.476505745357106,
+        "HR@50": 0.9731788079470198
+      },
+      "training_hours": 0.2810799511935976,
+      "checkpoint_sha256": "30ab7b60236538be9f581ae25fce03c9ea5e94dd70b8529f215a13f7951f4a06",
+      "l1_release_scale_best": 0.9602234959602356,
+      "l1_release_scale_last": 0.9468463659286499,
+      "user_gate_mean_best": 1.0,
+      "item_gate_mean_best": 1.0,
+      "hyperparameters": {
+        "surpass_beta": 10.0,
+        "teacher_val_score": 0.0,
+        "l1_min_ratio": 0.02,
+        "l1_gate_min": 1.0,
+        "frontier_ratio": 0.3,
+        "frontier_pool": 16,
+        "smooth_kappa": 2.0,
+        "gated_mlp": 0,
+        "sphere_mode": 0
+      }
+    },
+    {
+      "task": "adg_v2_amazon_s42",
+      "status": "passed",
+      "model": "SimRecADG",
+      "dataset": "amazon",
+      "seed": 42,
+      "epochs": 100,
+      "best_epoch": 100,
+      "main_metric": "NDCG@20",
+      "validation": {
+        "RECALL@20": 0.12266102876908153,
+        "RECALL@40": 0.17057171269281363,
+        "NDCG@20": 0.06344288940729195,
+        "NDCG@40": 0.07484436996478887
+      },
+      "test": {
+        "RECALL@20": 0.12144724076652276,
+        "RECALL@40": 0.16676811068350453,
+        "NDCG@20": 0.08714718710534441,
+        "NDCG@40": 0.10113281526996852
+      },
+      "training_hours": 4.359315681854884,
+      "checkpoint_sha256": "c0d53a796784d4a1254e161ba7f4f526d96efc85f696948578d3e2ab19797cb6",
+      "l1_release_scale_best": 0.019999999552965164,
+      "l1_release_scale_last": 0.019999999552965164,
+      "user_gate_mean_best": 1.0,
+      "item_gate_mean_best": 1.0,
+      "hyperparameters": {
+        "surpass_beta": 10.0,
+        "teacher_val_score": 0.0,
+        "l1_min_ratio": 0.02,
+        "l1_gate_min": 1.0,
+        "frontier_ratio": 0.3,
+        "frontier_pool": 16,
+        "smooth_kappa": 2.0,
+        "gated_mlp": 0,
+        "sphere_mode": 0
+      }
+    },
+    {
+      "task": "adg_v2_grocery_s43",
+      "status": "passed",
+      "model": "SimRecADG",
+      "dataset": "Grocery_and_Gourmet_Food",
+      "seed": 43,
+      "epochs": 100,
+      "best_epoch": 87,
+      "main_metric": "NDCG@20",
+      "validation": {
+        "NDCG@5": 0.31239674480265217,
+        "HR@5": 0.4317144608677883,
+        "NDCG@10": 0.34911826410107705,
+        "HR@10": 0.5447176622845855,
+        "NDCG@20": 0.3774136791609648,
+        "HR@20": 0.6568353654383217,
+        "NDCG@50": 0.41274922390728624,
+        "HR@50": 0.8350929773176214
+      },
+      "test": {
+        "NDCG@5": 0.24976045066068844,
+        "HR@5": 0.36114706082691916,
+        "NDCG@10": 0.2890402408657453,
+        "HR@10": 0.4820516313602616,
+        "NDCG@20": 0.3193699247905033,
+        "HR@20": 0.6022069341325523,
+        "NDCG@50": 0.35871099525622746,
+        "HR@50": 0.800899121313262
+      },
+      "training_hours": 0.08892488658428192,
+      "checkpoint_sha256": "99f0442067f70fb71ba60e213e20a1429c7765235e0a6336c5c9a8339e426baf",
+      "l1_release_scale_best": 1.0,
+      "l1_release_scale_last": 1.0,
+      "user_gate_mean_best": 1.0,
+      "item_gate_mean_best": 1.0,
+      "hyperparameters": {
+        "surpass_beta": 10.0,
+        "teacher_val_score": 0.0,
+        "l1_min_ratio": 0.02,
+        "l1_gate_min": 1.0,
+        "frontier_ratio": 0.3,
+        "frontier_pool": 16,
+        "smooth_kappa": 2.0,
+        "gated_mlp": 0,
+        "sphere_mode": 0
+      }
+    },
+    {
+      "task": "adg_v2_grocery_s44",
+      "status": "passed",
+      "model": "SimRecADG",
+      "dataset": "Grocery_and_Gourmet_Food",
+      "seed": 44,
+      "epochs": 100,
+      "best_epoch": 85,
+      "main_metric": "NDCG@20",
+      "validation": {
+        "NDCG@5": 0.31245620536138835,
+        "HR@5": 0.4315782303657789,
+        "NDCG@10": 0.34927051870607506,
+        "HR@10": 0.5447857775355902,
+        "NDCG@20": 0.37768232170202354,
+        "HR@20": 0.6575165179483686,
+        "NDCG@50": 0.41314980188788447,
+        "HR@50": 0.8366596280907295
+      },
+      "test": {
+        "NDCG@5": 0.24848171857792017,
+        "HR@5": 0.36053402356787684,
+        "NDCG@10": 0.28815157356936993,
+        "HR@10": 0.48286901437231794,
+        "NDCG@20": 0.3187807107655524,
+        "HR@20": 0.6044547374157073,
+        "NDCG@50": 0.3575863483132626,
+        "HR@50": 0.8005585450582385
+      },
+      "training_hours": 0.12265637026892769,
+      "checkpoint_sha256": "d0746035af8fd9f86576a42fbf53ed5c25302fd72da7ab3904a98346092b24a6",
+      "l1_release_scale_best": 0.9951737523078918,
+      "l1_release_scale_last": 0.9945794939994812,
+      "user_gate_mean_best": 1.0,
+      "item_gate_mean_best": 1.0,
+      "hyperparameters": {
+        "surpass_beta": 10.0,
+        "teacher_val_score": 0.0,
+        "l1_min_ratio": 0.02,
+        "l1_gate_min": 1.0,
+        "frontier_ratio": 0.3,
+        "frontier_pool": 16,
+        "smooth_kappa": 2.0,
+        "gated_mlp": 0,
+        "sphere_mode": 0
+      }
+    },
+    {
+      "task": "adg_v2_yelp_s43",
+      "status": "passed",
+      "model": "SimRecADG",
+      "dataset": "yelp",
+      "seed": 43,
+      "epochs": 100,
+      "best_epoch": 67,
+      "main_metric": "NDCG@20",
+      "validation": {
+        "RECALL@20": 0.08012762162211864,
+        "RECALL@40": 0.12189170359847613,
+        "NDCG@20": 0.035407779385887524,
+        "NDCG@40": 0.04441401960640805
+      },
+      "test": {
+        "RECALL@20": 0.07866978277696342,
+        "RECALL@40": 0.11943348630485334,
+        "NDCG@20": 0.03920513995848974,
+        "NDCG@40": 0.04922724187285344
+      },
+      "training_hours": 0.364450201259719,
+      "checkpoint_sha256": "80601aae7c912c6f2f5f88390c7fd67650b3fcd97b649aa1bb162721697e8b13",
+      "l1_release_scale_best": 0.991064727306366,
+      "l1_release_scale_last": 0.9404132962226868,
+      "user_gate_mean_best": 1.0,
+      "item_gate_mean_best": 1.0,
+      "hyperparameters": {
+        "surpass_beta": 10.0,
+        "teacher_val_score": 0.0,
+        "l1_min_ratio": 0.02,
+        "l1_gate_min": 1.0,
+        "frontier_ratio": 0.3,
+        "frontier_pool": 16,
+        "smooth_kappa": 2.0,
+        "gated_mlp": 0,
+        "sphere_mode": 0
+      }
+    },
+    {
+      "task": "adg_v2_yelp_s44",
+      "status": "passed",
+      "model": "SimRecADG",
+      "dataset": "yelp",
+      "seed": 44,
+      "epochs": 100,
+      "best_epoch": 91,
+      "main_metric": "NDCG@20",
+      "validation": {
+        "RECALL@20": 0.07915482856591179,
+        "RECALL@40": 0.1220526098223289,
+        "NDCG@20": 0.035215576311751214,
+        "NDCG@40": 0.04443070433499653
+      },
+      "test": {
+        "RECALL@20": 0.0780995881236278,
+        "RECALL@40": 0.11953422856070635,
+        "NDCG@20": 0.03902394592354575,
+        "NDCG@40": 0.049141134709558484
+      },
+      "training_hours": 0.4617792334821489,
+      "checkpoint_sha256": "f5569de0d9d4f94cba5f2dbc6ca8e5baf4c3cd62bf31f2dfbd836f1f7a0efdb9",
+      "l1_release_scale_best": 1.0,
+      "l1_release_scale_last": 0.9932036399841309,
+      "user_gate_mean_best": 1.0,
+      "item_gate_mean_best": 1.0,
+      "hyperparameters": {
+        "surpass_beta": 10.0,
+        "teacher_val_score": 0.0,
+        "l1_min_ratio": 0.02,
+        "l1_gate_min": 1.0,
+        "frontier_ratio": 0.3,
+        "frontier_pool": 16,
+        "smooth_kappa": 2.0,
+        "gated_mlp": 0,
+        "sphere_mode": 0
+      }
+    },
+    {
+      "task": "adg_v2_gowalla_s43",
+      "status": "passed",
+      "model": "SimRecADG",
+      "dataset": "gowalla",
+      "seed": 43,
+      "epochs": 100,
+      "best_epoch": 88,
+      "main_metric": "NDCG@20",
+      "validation": {
+        "RECALL@20": 0.22548932519434273,
+        "RECALL@40": 0.3130932050102303,
+        "NDCG@20": 0.11275512358839056,
+        "NDCG@40": 0.13333924593294225
+      },
+      "test": {
+        "RECALL@20": 0.24634613180366097,
+        "RECALL@40": 0.3415103209614278,
+        "NDCG@20": 0.15979035213493384,
+        "NDCG@40": 0.1867209575323835
+      },
+      "training_hours": 0.521181435585022,
+      "checkpoint_sha256": "177fedcc5e8bd70985042684bce2b5b1c29c4071e365d3d601edd3910a61c977",
+      "l1_release_scale_best": 0.4648379683494568,
+      "l1_release_scale_last": 0.4457511603832245,
+      "user_gate_mean_best": 1.0,
+      "item_gate_mean_best": 1.0,
+      "hyperparameters": {
+        "surpass_beta": 10.0,
+        "teacher_val_score": 0.0,
+        "l1_min_ratio": 0.02,
+        "l1_gate_min": 1.0,
+        "frontier_ratio": 0.3,
+        "frontier_pool": 16,
+        "smooth_kappa": 2.0,
+        "gated_mlp": 0,
+        "sphere_mode": 0
+      }
+    },
+    {
+      "task": "adg_v2_gowalla_s44",
+      "status": "passed",
+      "model": "SimRecADG",
+      "dataset": "gowalla",
+      "seed": 44,
+      "epochs": 100,
+      "best_epoch": 94,
+      "main_metric": "NDCG@20",
+      "validation": {
+        "RECALL@20": 0.22457408220871367,
+        "RECALL@40": 0.3138615667219983,
+        "NDCG@20": 0.11344717591624226,
+        "NDCG@40": 0.1342845660525391
+      },
+      "test": {
+        "RECALL@20": 0.24654135520588955,
+        "RECALL@40": 0.341147713589708,
+        "NDCG@20": 0.16050641624099699,
+        "NDCG@40": 0.18738329577370258
+      },
+      "training_hours": 0.5077608358197742,
+      "checkpoint_sha256": "7487c44a01931aaaf050f431af561e3510a7686014f3431beb671a20ef855c4d",
+      "l1_release_scale_best": 0.4271692633628845,
+      "l1_release_scale_last": 0.4171413481235504,
+      "user_gate_mean_best": 1.0,
+      "item_gate_mean_best": 1.0,
+      "hyperparameters": {
+        "surpass_beta": 10.0,
+        "teacher_val_score": 0.0,
+        "l1_min_ratio": 0.02,
+        "l1_gate_min": 1.0,
+        "frontier_ratio": 0.3,
+        "frontier_pool": 16,
+        "smooth_kappa": 2.0,
+        "gated_mlp": 0,
+        "sphere_mode": 0
+      }
+    },
+    {
+      "task": "adg_v2_ml1m_s43",
+      "status": "passed",
+      "model": "SimRecADG",
+      "dataset": "ml-1m",
+      "seed": 43,
+      "epochs": 100,
+      "best_epoch": 75,
+      "main_metric": "NDCG@20",
+      "validation": {
+        "NDCG@5": 0.3777011289767876,
+        "HR@5": 0.5395695364238411,
+        "NDCG@10": 0.43578367739581414,
+        "HR@10": 0.7193708609271523,
+        "NDCG@20": 0.4723920488883875,
+        "HR@20": 0.8635761589403973,
+        "NDCG@50": 0.49540188059002016,
+        "HR@50": 0.9769867549668875
+      },
+      "test": {
+        "NDCG@5": 0.35410297075884245,
+        "HR@5": 0.515728476821192,
+        "NDCG@10": 0.4101510292784412,
+        "HR@10": 0.6882450331125828,
+        "NDCG@20": 0.448454939125429,
+        "HR@20": 0.8390728476821192,
+        "NDCG@50": 0.47573102714988547,
+        "HR@50": 0.9740066225165563
+      },
+      "training_hours": 0.5026556454764473,
+      "checkpoint_sha256": "2d1bfe8b7cadd80a970c029d393e21e1490ef87f70c780a1e40f8915030876a3",
+      "l1_release_scale_best": 0.9675637483596802,
+      "l1_release_scale_last": 0.9613611698150635,
+      "user_gate_mean_best": 1.0,
+      "item_gate_mean_best": 1.0,
+      "hyperparameters": {
+        "surpass_beta": 10.0,
+        "teacher_val_score": 0.0,
+        "l1_min_ratio": 0.02,
+        "l1_gate_min": 1.0,
+        "frontier_ratio": 0.3,
+        "frontier_pool": 16,
+        "smooth_kappa": 2.0,
+        "gated_mlp": 0,
+        "sphere_mode": 0
+      }
+    },
+    {
+      "task": "adg_v2_ml1m_s44",
+      "status": "passed",
+      "model": "SimRecADG",
+      "dataset": "ml-1m",
+      "seed": 44,
+      "epochs": 100,
+      "best_epoch": 68,
+      "main_metric": "NDCG@20",
+      "validation": {
+        "NDCG@5": 0.37811800246748883,
+        "HR@5": 0.5422185430463576,
+        "NDCG@10": 0.43457602290866904,
+        "HR@10": 0.7167218543046358,
+        "NDCG@20": 0.47228295972481227,
+        "HR@20": 0.8649006622516556,
+        "NDCG@50": 0.49507452643934097,
+        "HR@50": 0.9773178807947019
+      },
+      "test": {
+        "NDCG@5": 0.3531000985809836,
+        "HR@5": 0.5155629139072848,
+        "NDCG@10": 0.40968717200339133,
+        "HR@10": 0.6900662251655629,
+        "NDCG@20": 0.4476742199106185,
+        "HR@20": 0.839569536423841,
+        "NDCG@50": 0.47472145735425514,
+        "HR@50": 0.9733443708609272
+      },
+      "training_hours": 0.2818054389953613,
+      "checkpoint_sha256": "2125a8265292ee9af861ab424ba728e4a1e8ddf3637fb0c10a0af6656144e527",
+      "l1_release_scale_best": 0.9722171425819397,
+      "l1_release_scale_last": 0.9635925889015198,
+      "user_gate_mean_best": 1.0,
+      "item_gate_mean_best": 1.0,
+      "hyperparameters": {
+        "surpass_beta": 10.0,
+        "teacher_val_score": 0.0,
+        "l1_min_ratio": 0.02,
+        "l1_gate_min": 1.0,
+        "frontier_ratio": 0.3,
+        "frontier_pool": 16,
+        "smooth_kappa": 2.0,
+        "gated_mlp": 0,
+        "sphere_mode": 0
+      }
+    },
+    {
+      "task": "adg_v2_only_surpass_grocery_s42",
+      "status": "passed",
+      "model": "SimRecADG",
+      "dataset": "Grocery_and_Gourmet_Food",
+      "seed": 42,
+      "epochs": 100,
+      "best_epoch": 29,
+      "main_metric": "NDCG@20",
+      "validation": {
+        "NDCG@5": 0.31146998089664873,
+        "HR@5": 0.4330767658878823,
+        "NDCG@10": 0.3492070494761872,
+        "HR@10": 0.5493494993529051,
+        "NDCG@20": 0.3774751927003944,
+        "HR@20": 0.6614672025066413,
+        "NDCG@50": 0.4128443601628395,
+        "HR@50": 0.840405966895988
+      },
+      "test": {
+        "NDCG@5": 0.25092740510764266,
+        "HR@5": 0.36482528438117295,
+        "NDCG@10": 0.289153820612893,
+        "HR@10": 0.48246032286628976,
+        "NDCG@20": 0.31978212520471855,
+        "HR@20": 0.603841700156665,
+        "NDCG@50": 0.35933056268423963,
+        "HR@50": 0.8037599618554594
+      },
+      "training_hours": 0.07359637406137254,
+      "checkpoint_sha256": "f436b6d06ef4a0c10030aa264b9d19e32c1d4d0f505379a0157114f5a29cc3b4",
+      "l1_release_scale_best": 1.0,
+      "l1_release_scale_last": 1.0,
+      "user_gate_mean_best": 1.0,
+      "item_gate_mean_best": 1.0,
+      "hyperparameters": {
+        "surpass_beta": 10.0,
+        "teacher_val_score": 0.0,
+        "l1_min_ratio": 0.02,
+        "l1_gate_min": 1.0,
+        "frontier_ratio": 0.0,
+        "frontier_pool": 16,
+        "smooth_kappa": 2.0,
+        "gated_mlp": 0,
+        "sphere_mode": 0
+      }
+    },
+    {
+      "task": "adg_v2_only_surpass_yelp_s42",
+      "status": "passed",
+      "model": "SimRecADG",
+      "dataset": "yelp",
+      "seed": 42,
+      "epochs": 100,
+      "best_epoch": 82,
+      "main_metric": "NDCG@20",
+      "validation": {
+        "RECALL@20": 0.08121642040352216,
+        "RECALL@40": 0.1220566324779252,
+        "NDCG@20": 0.03540677031027845,
+        "NDCG@40": 0.044181586081838795
+      },
+      "test": {
+        "RECALL@20": 0.07908886621935762,
+        "RECALL@40": 0.12094610036662656,
+        "NDCG@20": 0.03958236307396725,
+        "NDCG@40": 0.04978498315626728
+      },
+      "training_hours": 0.3543882366021474,
+      "checkpoint_sha256": "adfe51a10503ab5a61cafddb536970a8ec9a808a6f0b5ab13e2271a8dd4d5948",
+      "l1_release_scale_best": 0.9632911086082458,
+      "l1_release_scale_last": 0.9406830072402954,
+      "user_gate_mean_best": 1.0,
+      "item_gate_mean_best": 1.0,
+      "hyperparameters": {
+        "surpass_beta": 10.0,
+        "teacher_val_score": 0.0,
+        "l1_min_ratio": 0.02,
+        "l1_gate_min": 1.0,
+        "frontier_ratio": 0.0,
+        "frontier_pool": 16,
+        "smooth_kappa": 2.0,
+        "gated_mlp": 0,
+        "sphere_mode": 0
+      }
+    },
+    {
+      "task": "adg_v2_only_surpass_gowalla_s42",
+      "status": "passed",
+      "model": "SimRecADG",
+      "dataset": "gowalla",
+      "seed": 42,
+      "epochs": 100,
+      "best_epoch": 91,
+      "main_metric": "NDCG@20",
+      "validation": {
+        "RECALL@20": 0.2254555766399278,
+        "RECALL@40": 0.31315445318838125,
+        "NDCG@20": 0.11265473215124445,
+        "NDCG@40": 0.1330919948397471
+      },
+      "test": {
+        "RECALL@20": 0.2464406645349303,
+        "RECALL@40": 0.3416745079500324,
+        "NDCG@20": 0.16070315398289764,
+        "NDCG@40": 0.1877373926799688
+      },
+      "training_hours": 0.40438310517205134,
+      "checkpoint_sha256": "00f6a089705b99b98a8c67aba1a04c59ed55ab5bba0d74380eeff1ebca72f8c8",
+      "l1_release_scale_best": 0.46166929602622986,
+      "l1_release_scale_last": 0.45006129145622253,
+      "user_gate_mean_best": 1.0,
+      "item_gate_mean_best": 1.0,
+      "hyperparameters": {
+        "surpass_beta": 10.0,
+        "teacher_val_score": 0.0,
+        "l1_min_ratio": 0.02,
+        "l1_gate_min": 1.0,
+        "frontier_ratio": 0.0,
+        "frontier_pool": 16,
+        "smooth_kappa": 2.0,
+        "gated_mlp": 0,
+        "sphere_mode": 0
+      }
+    },
+    {
+      "task": "adg_v2_only_surpass_ml1m_s42",
+      "status": "passed",
+      "model": "SimRecADG",
+      "dataset": "ml-1m",
+      "seed": 42,
+      "epochs": 100,
+      "best_epoch": 97,
+      "main_metric": "NDCG@20",
+      "validation": {
+        "NDCG@5": 0.3744498004484979,
+        "HR@5": 0.5362582781456954,
+        "NDCG@10": 0.4330955631770633,
+        "HR@10": 0.7168874172185431,
+        "NDCG@20": 0.47123510384916983,
+        "HR@20": 0.866887417218543,
+        "NDCG@50": 0.49343951866732344,
+        "HR@50": 0.9763245033112583
+      },
+      "test": {
+        "NDCG@5": 0.3524062015420809,
+        "HR@5": 0.516887417218543,
+        "NDCG@10": 0.4078909226013252,
+        "HR@10": 0.687251655629139,
+        "NDCG@20": 0.4462185916491089,
+        "HR@20": 0.8380794701986755,
+        "NDCG@50": 0.47380815020985373,
+        "HR@50": 0.9746688741721854
+      },
+      "training_hours": 0.42196757555007935,
+      "checkpoint_sha256": "036638f3d095634c935db691c279b1b083878b0cb34af8c79751f6fc2ffe351c",
+      "l1_release_scale_best": 0.9902548789978027,
+      "l1_release_scale_last": 0.9852918386459351,
+      "user_gate_mean_best": 1.0,
+      "item_gate_mean_best": 1.0,
+      "hyperparameters": {
+        "surpass_beta": 10.0,
+        "teacher_val_score": 0.0,
+        "l1_min_ratio": 0.02,
+        "l1_gate_min": 1.0,
+        "frontier_ratio": 0.0,
+        "frontier_pool": 16,
+        "smooth_kappa": 2.0,
+        "gated_mlp": 0,
+        "sphere_mode": 0
+      }
+    },
+    {
+      "task": "adg_v2_only_frontier_grocery_s42",
+      "status": "passed",
+      "model": "SimRecADG",
+      "dataset": "Grocery_and_Gourmet_Food",
+      "seed": 42,
+      "epochs": 100,
+      "best_epoch": 75,
+      "main_metric": "NDCG@20",
+      "validation": {
+        "NDCG@5": 0.31219977203774923,
+        "HR@5": 0.4293304270826238,
+        "NDCG@10": 0.3500145763941079,
+        "HR@10": 0.5454669300456372,
+        "NDCG@20": 0.37789550072134787,
+        "HR@20": 0.6559498671752605,
+        "NDCG@50": 0.4137465388131486,
+        "HR@50": 0.8367958585927389
+      },
+      "test": {
+        "NDCG@5": 0.2502880053615872,
+        "HR@5": 0.36141952183093795,
+        "NDCG@10": 0.28918366655822203,
+        "HR@10": 0.48123424834820516,
+        "NDCG@20": 0.31961634351934093,
+        "HR@20": 0.6019344731285334,
+        "NDCG@50": 0.3590122770410269,
+        "HR@50": 0.800899121313262
+      },
+      "training_hours": 0.080802154607243,
+      "checkpoint_sha256": "c45a061ddc2f236729331c041c39c9dcaec99d13a5ac23bc4f281d58a6476533",
+      "l1_release_scale_best": 1.0,
+      "l1_release_scale_last": 1.0,
+      "user_gate_mean_best": 1.0,
+      "item_gate_mean_best": 1.0,
+      "hyperparameters": {
+        "surpass_beta": 0.0,
+        "teacher_val_score": 0.0,
+        "l1_min_ratio": 1.0,
+        "l1_gate_min": 1.0,
+        "frontier_ratio": 0.3,
+        "frontier_pool": 16,
+        "smooth_kappa": 2.0,
+        "gated_mlp": 0,
+        "sphere_mode": 0
+      }
+    },
+    {
+      "task": "adg_v2_only_frontier_yelp_s42",
+      "status": "passed",
+      "model": "SimRecADG",
+      "dataset": "yelp",
+      "seed": 42,
+      "epochs": 100,
+      "best_epoch": 91,
+      "main_metric": "NDCG@20",
+      "validation": {
+        "RECALL@20": 0.07979040815013011,
+        "RECALL@40": 0.12135347227968873,
+        "NDCG@20": 0.03540153408253971,
+        "NDCG@40": 0.04429475592040975
+      },
+      "test": {
+        "RECALL@20": 0.0788096869910654,
+        "RECALL@40": 0.11907370860797692,
+        "NDCG@20": 0.039280404131618325,
+        "NDCG@40": 0.04913045669274392
+      },
+      "training_hours": 0.3403360158867306,
+      "checkpoint_sha256": "82b04c77d69a41c3ea5a656b1926a0323b97ca2cd2a7016c4eaf2a9f6558d337",
+      "l1_release_scale_best": 1.0,
+      "l1_release_scale_last": 1.0,
+      "user_gate_mean_best": 1.0,
+      "item_gate_mean_best": 1.0,
+      "hyperparameters": {
+        "surpass_beta": 0.0,
+        "teacher_val_score": 0.0,
+        "l1_min_ratio": 1.0,
+        "l1_gate_min": 1.0,
+        "frontier_ratio": 0.3,
+        "frontier_pool": 16,
+        "smooth_kappa": 2.0,
+        "gated_mlp": 0,
+        "sphere_mode": 0
+      }
+    },
+    {
+      "task": "adg_v2_only_frontier_gowalla_s42",
+      "status": "passed",
+      "model": "SimRecADG",
+      "dataset": "gowalla",
+      "seed": 42,
+      "epochs": 100,
+      "best_epoch": 94,
+      "main_metric": "NDCG@20",
+      "validation": {
+        "RECALL@20": 0.22430126535607336,
+        "RECALL@40": 0.31335587672633075,
+        "NDCG@20": 0.11358825362552322,
+        "NDCG@40": 0.13438500515750093
+      },
+      "test": {
+        "RECALL@20": 0.24470041781034974,
+        "RECALL@40": 0.34219534935023604,
+        "NDCG@20": 0.1602568194579201,
+        "NDCG@40": 0.1877953727471196
+      },
+      "training_hours": 0.3547488451666302,
+      "checkpoint_sha256": "cf0bbbdbe3269b2fd73356d937f5adde0d08f75a2aa3ed6048eea02d4e8c9cd0",
+      "l1_release_scale_best": 1.0,
+      "l1_release_scale_last": 1.0,
+      "user_gate_mean_best": 1.0,
+      "item_gate_mean_best": 1.0,
+      "hyperparameters": {
+        "surpass_beta": 0.0,
+        "teacher_val_score": 0.0,
+        "l1_min_ratio": 1.0,
+        "l1_gate_min": 1.0,
+        "frontier_ratio": 0.3,
+        "frontier_pool": 16,
+        "smooth_kappa": 2.0,
+        "gated_mlp": 0,
+        "sphere_mode": 0
+      }
+    },
+    {
+      "task": "adg_v2_only_frontier_ml1m_s42",
+      "status": "passed",
+      "model": "SimRecADG",
+      "dataset": "ml-1m",
+      "seed": 42,
+      "epochs": 100,
+      "best_epoch": 88,
+      "main_metric": "NDCG@20",
+      "validation": {
+        "NDCG@5": 0.3769238698565824,
+        "HR@5": 0.5367549668874172,
+        "NDCG@10": 0.436232181528986,
+        "HR@10": 0.7195364238410596,
+        "NDCG@20": 0.4731387396942869,
+        "HR@20": 0.8650662251655629,
+        "NDCG@50": 0.49561947381210886,
+        "HR@50": 0.9758278145695364
+      },
+      "test": {
+        "NDCG@5": 0.35493684402378206,
+        "HR@5": 0.5160596026490066,
+        "NDCG@10": 0.41176651355818644,
+        "HR@10": 0.6912251655629139,
+        "NDCG@20": 0.449856088212797,
+        "HR@20": 0.8417218543046358,
+        "NDCG@50": 0.47637882064924686,
+        "HR@50": 0.9731788079470198
+      },
+      "training_hours": 0.2796219850911035,
+      "checkpoint_sha256": "36ce35254febe9a675f3b1b4e5e2ced23d16de1668a740b5b8c24c7d120ded95",
+      "l1_release_scale_best": 1.0,
+      "l1_release_scale_last": 1.0,
+      "user_gate_mean_best": 1.0,
+      "item_gate_mean_best": 1.0,
+      "hyperparameters": {
+        "surpass_beta": 0.0,
+        "teacher_val_score": 0.0,
+        "l1_min_ratio": 1.0,
+        "l1_gate_min": 1.0,
+        "frontier_ratio": 0.3,
+        "frontier_pool": 16,
+        "smooth_kappa": 2.0,
+        "gated_mlp": 0,
+        "sphere_mode": 0
+      }
+    },
+    {
+      "task": "adg_v2_amazon_s43",
+      "status": "passed",
+      "model": "SimRecADG",
+      "dataset": "amazon",
+      "seed": 43,
+      "epochs": 100,
+      "best_epoch": 85,
+      "main_metric": "NDCG@20",
+      "validation": {
+        "RECALL@20": 0.12254891161178254,
+        "RECALL@40": 0.16987615652080118,
+        "NDCG@20": 0.06371674533109077,
+        "NDCG@40": 0.07495234978834535
+      },
+      "test": {
+        "RECALL@20": 0.12160447439925325,
+        "RECALL@40": 0.16609235588140803,
+        "NDCG@20": 0.08706787314728053,
+        "NDCG@40": 0.10082111563823647
+      },
+      "training_hours": 4.560228952434328,
+      "checkpoint_sha256": "535112a34a14de8e2d8fb01232ae01d6ce87f0930caa77475cc9c7f24fc77fbf",
+      "l1_release_scale_best": 0.019999999552965164,
+      "l1_release_scale_last": 0.019999999552965164,
+      "user_gate_mean_best": 1.0,
+      "item_gate_mean_best": 1.0,
+      "hyperparameters": {
+        "surpass_beta": 10.0,
+        "teacher_val_score": 0.0,
+        "l1_min_ratio": 0.02,
+        "l1_gate_min": 1.0,
+        "frontier_ratio": 0.3,
+        "frontier_pool": 16,
+        "smooth_kappa": 2.0,
+        "gated_mlp": 0,
+        "sphere_mode": 0
+      }
+    },
+    {
+      "task": "adg_v2_amazon_s44",
+      "status": "passed",
+      "model": "SimRecADG",
+      "dataset": "amazon",
+      "seed": 44,
+      "epochs": 100,
+      "best_epoch": 100,
+      "main_metric": "NDCG@20",
+      "validation": {
+        "RECALL@20": 0.12286668966754569,
+        "RECALL@40": 0.17053792772107537,
+        "NDCG@20": 0.06375517722210447,
+        "NDCG@40": 0.07506523046561614
+      },
+      "test": {
+        "RECALL@20": 0.12134500777946691,
+        "RECALL@40": 0.16652238486306128,
+        "NDCG@20": 0.08698993716840771,
+        "NDCG@40": 0.10094377302589898
+      },
+      "training_hours": 4.809274161656697,
+      "checkpoint_sha256": "31f215ece2a2c0b26f64d64271f35d24e0659c5c56fa6711df8fc10bad9270f7",
+      "l1_release_scale_best": 0.019999999552965164,
+      "l1_release_scale_last": 0.019999999552965164,
+      "user_gate_mean_best": 1.0,
+      "item_gate_mean_best": 1.0,
+      "hyperparameters": {
+        "surpass_beta": 10.0,
+        "teacher_val_score": 0.0,
+        "l1_min_ratio": 0.02,
+        "l1_gate_min": 1.0,
+        "frontier_ratio": 0.3,
+        "frontier_pool": 16,
+        "smooth_kappa": 2.0,
+        "gated_mlp": 0,
+        "sphere_mode": 0
+      }
+    },
+    {
+      "task": "adg_v2_only_surpass_amazon_s42",
+      "status": "passed",
+      "model": "SimRecADG",
+      "dataset": "amazon",
+      "seed": 42,
+      "epochs": 100,
+      "best_epoch": 100,
+      "main_metric": "NDCG@20",
+      "validation": {
+        "RECALL@20": 0.12258617761222335,
+        "RECALL@40": 0.16965970801435082,
+        "NDCG@20": 0.06353907544144509,
+        "NDCG@40": 0.07471795253459561
+      },
+      "test": {
+        "RECALL@20": 0.12178480414420013,
+        "RECALL@40": 0.16655258385626232,
+        "NDCG@20": 0.0872079902415826,
+        "NDCG@40": 0.10104980263596973
+      },
+      "training_hours": 4.6497702544265325,
+      "checkpoint_sha256": "e1c736894f3aa9bae95c952c512b37ecece3c42198128af446f618dc8a1f3219",
+      "l1_release_scale_best": 0.019999999552965164,
+      "l1_release_scale_last": 0.019999999552965164,
+      "user_gate_mean_best": 1.0,
+      "item_gate_mean_best": 1.0,
+      "hyperparameters": {
+        "surpass_beta": 10.0,
+        "teacher_val_score": 0.0,
+        "l1_min_ratio": 0.02,
+        "l1_gate_min": 1.0,
+        "frontier_ratio": 0.0,
+        "frontier_pool": 16,
+        "smooth_kappa": 2.0,
+        "gated_mlp": 0,
+        "sphere_mode": 0
+      }
+    },
+    {
+      "task": "adg_v2_only_frontier_amazon_s42",
+      "status": "passed",
+      "model": "SimRecADG",
+      "dataset": "amazon",
+      "seed": 42,
+      "epochs": 100,
+      "best_epoch": 82,
+      "main_metric": "NDCG@20",
+      "validation": {
+        "RECALL@20": 0.10291794203506097,
+        "RECALL@40": 0.15005475061982604,
+        "NDCG@20": 0.05052507284776569,
+        "NDCG@40": 0.06170147693117852
+      },
+      "test": {
+        "RECALL@20": 0.10164315947261583,
+        "RECALL@40": 0.14633251408348702,
+        "NDCG@20": 0.06875560327617725,
+        "NDCG@40": 0.08252232317442625
+      },
+      "training_hours": 4.771471876104672,
+      "checkpoint_sha256": "7a8d6425dd7cb0af01a420fb381407090947c3294b15b691951205f533aa9a41",
+      "l1_release_scale_best": 1.0,
+      "l1_release_scale_last": 1.0,
+      "user_gate_mean_best": 1.0,
+      "item_gate_mean_best": 1.0,
+      "hyperparameters": {
+        "surpass_beta": 0.0,
+        "teacher_val_score": 0.0,
+        "l1_min_ratio": 1.0,
+        "l1_gate_min": 1.0,
+        "frontier_ratio": 0.3,
+        "frontier_pool": 16,
+        "smooth_kappa": 2.0,
+        "gated_mlp": 0,
+        "sphere_mode": 0
+      }
+    }
+  ],
+  "extra_grocery_pilots": [
+    {
+      "task": "pilot_simrecadg_grocery_s42",
+      "status": "passed",
+      "model": "SimRecADG",
+      "dataset": "Grocery_and_Gourmet_Food",
+      "seed": 42,
+      "epochs": 100,
+      "best_epoch": 28,
+      "main_metric": "NDCG@20",
+      "validation": {
+        "NDCG@5": 0.3116421240891069,
+        "HR@5": 0.4321231523738165,
+        "NDCG@10": 0.34781979104321126,
+        "HR@10": 0.5433553572644915,
+        "NDCG@20": 0.3758190738347173,
+        "HR@20": 0.6546556774061713,
+        "NDCG@50": 0.4119348522290621,
+        "HR@50": 0.8370683195967578
+      },
+      "test": {
+        "NDCG@5": 0.24883008611270674,
+        "HR@5": 0.35998910155983926,
+        "NDCG@10": 0.2881354922448328,
+        "HR@10": 0.48109801784619577,
+        "NDCG@20": 0.3185861223698561,
+        "HR@20": 0.6017301273755193,
+        "NDCG@50": 0.35775550685107355,
+        "HR@50": 0.7997411620461822
+      },
+      "training_hours": 0.07934396160973443,
+      "checkpoint_sha256": "ea0cdcc215d44a90f83f0799ac46e283937465e06aec6260512aaa992a992e54",
+      "l1_release_scale_best": null,
+      "l1_release_scale_last": null,
+      "user_gate_mean_best": 0.9355831742286682,
+      "item_gate_mean_best": 0.892836332321167,
+      "hyperparameters": {
+        "surpass_beta": null,
+        "teacher_val_score": null,
+        "l1_min_ratio": 0.05,
+        "l1_gate_min": 0.2,
+        "frontier_ratio": null,
+        "frontier_pool": null,
+        "smooth_kappa": 2.0,
+        "gated_mlp": 1,
+        "sphere_mode": null
+      }
+    },
+    {
+      "task": "pilot_simrecadg_puregate_grocery_s42",
+      "status": "passed",
+      "model": "SimRecADG",
+      "dataset": "Grocery_and_Gourmet_Food",
+      "seed": 42,
+      "epochs": 100,
+      "best_epoch": 27,
+      "main_metric": "NDCG@20",
+      "validation": {
+        "NDCG@5": 0.310882242951128,
+        "HR@5": 0.4319869218718071,
+        "NDCG@10": 0.34934312320858585,
+        "HR@10": 0.5506436891219945,
+        "NDCG@20": 0.37704959433323115,
+        "HR@20": 0.6605135889925754,
+        "NDCG@50": 0.41247870004435,
+        "HR@50": 0.8396566991349363
+      },
+      "test": {
+        "NDCG@5": 0.2508988342282043,
+        "HR@5": 0.3644165928751447,
+        "NDCG@10": 0.2906388509359122,
+        "HR@10": 0.48688781418159527,
+        "NDCG@20": 0.3205972203842821,
+        "HR@20": 0.6058170424358014,
+        "NDCG@50": 0.3593032703488519,
+        "HR@50": 0.8017846195763232
+      },
+      "training_hours": 0.11932434870137108,
+      "checkpoint_sha256": "71fdd1301252ea01317b1b8ed8b8ae0c886a6bf223d9c3d07e96b26a15a07052",
+      "l1_release_scale_best": null,
+      "l1_release_scale_last": null,
+      "user_gate_mean_best": 0.9296194911003113,
+      "item_gate_mean_best": 0.8878688812255859,
+      "hyperparameters": {
+        "surpass_beta": null,
+        "teacher_val_score": null,
+        "l1_min_ratio": 1.0,
+        "l1_gate_min": 0.2,
+        "frontier_ratio": null,
+        "frontier_pool": null,
+        "smooth_kappa": 2.0,
+        "gated_mlp": 0,
+        "sphere_mode": 0
+      }
+    },
+    {
+      "task": "pilot_simrecadg_sphere_grocery_s42",
+      "status": "passed",
+      "model": "SimRecADG",
+      "dataset": "Grocery_and_Gourmet_Food",
+      "seed": 42,
+      "epochs": 100,
+      "best_epoch": 94,
+      "main_metric": "NDCG@20",
+      "validation": {
+        "NDCG@5": 0.30635435859802246,
+        "HR@5": 0.422246440978135,
+        "NDCG@10": 0.3422093256942392,
+        "HR@10": 0.5329337238607724,
+        "NDCG@20": 0.37081974518862465,
+        "HR@20": 0.6462093862815884,
+        "NDCG@50": 0.4079184078564104,
+        "HR@50": 0.8337306722975274
+      },
+      "test": {
+        "NDCG@5": 0.24125285505651983,
+        "HR@5": 0.34779647162999794,
+        "NDCG@10": 0.2795608880468362,
+        "HR@10": 0.4659083168721477,
+        "NDCG@20": 0.3106418650062951,
+        "HR@20": 0.5889244601866358,
+        "NDCG@50": 0.3517293506868778,
+        "HR@50": 0.7966078604999659
+      },
+      "training_hours": 0.12220667368835873,
+      "checkpoint_sha256": "eb69899733b133b00fc796de7a5d8c2eac311b4672fc489b70fe40d936b5749f",
+      "l1_release_scale_best": null,
+      "l1_release_scale_last": null,
+      "user_gate_mean_best": 0.9346291422843933,
+      "item_gate_mean_best": 0.9054521918296814,
+      "hyperparameters": {
+        "surpass_beta": null,
+        "teacher_val_score": null,
+        "l1_min_ratio": 1.0,
+        "l1_gate_min": 0.2,
+        "frontier_ratio": null,
+        "frontier_pool": null,
+        "smooth_kappa": 2.0,
+        "gated_mlp": 0,
+        "sphere_mode": 1
+      }
+    }
+  ]
+}

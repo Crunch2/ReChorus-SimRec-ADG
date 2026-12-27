@@ -1,0 +1,25 @@
+{
+  "paper_title": "Graph-less Collaborative Filtering",
+  "conference": "WWW 2023",
+  "doi": "10.1145/3543507.3583196",
+  "pdf_source": "https://dl.acm.org/doi/pdf/10.1145/3543507.3583196?download=true",
+  "pdf_version": "ACM Version of Record, published 2023-04-30",
+  "retrieved_date": "2026-10-14",
+  "pdf_bytes": 2362645,
+  "pdf_sha256": "a3a202808652b6a0e0528c8635631cd8f2bb19a56b42cb0ad1c0b9e92c04313a",
+  "pages": 11,
+  "repository": "https://github.com/HKUDS/SimRec",
+  "commit": "0b0f66ba8b64cf5e8d2ae3fd509df50438ede411",
+  "report_scope": "All main sections and appendices A.1-A.6, formulas 1-17, tables 1-6, figures 1-8, source-code mapping",
+  "training_executed": false,
+  "author_arxiv_pdf": {
+    "source": "https://arxiv.org/pdf/2303.08537v3",
+    "version": "arXiv 2303.08537v3, 2023-03-21",
+    "bytes": 1926471,
+    "sha256": "6d6aa8d851e43dafe5e44ecba1555825162073442e360888e978137fa020dd7c"
+  },
+  "publisher_page": "https://dl.acm.org/doi/10.1145/3543507.3583196",
+  "acm_access_label": "Free access",
+  "publication_pages": "17-27",
+  "version_verification": "All 11 pages visually checked; method, equation numbering, experiment tables and appendix reviewed against arXiv version."
+}

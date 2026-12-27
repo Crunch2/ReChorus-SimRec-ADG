@@ -1,0 +1,21 @@
+# Trained weights, logs, locks, datasets, and local caches
+runs/
+data/
+author_teachers/
+.venvs/
+__pycache__/
+*.py[cod]
+.cache/
+*.pt
+*.pth
+*.ckpt
+*.pkl
+*.npz
+*.log
+*.lock
+.env
+.env.local
+adg_queue/adg_state.json
+adg_queue/adg_control.json
+实验状态.json
+实验控制.json

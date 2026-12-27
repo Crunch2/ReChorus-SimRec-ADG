@@ -1,0 +1,467 @@
+{
+  "date": "2026-10-14",
+  "repository": "D:\\课件、讲义\\大三上\\机器学习\\期末大作业-论文复现\\阅读材料\\SimRec官方代码",
+  "remote": "https://github.com/HKUDS/SimRec.git",
+  "commit": "0b0f66ba8b64cf5e8d2ae3fd509df50438ede411",
+  "repository_status_before": "",
+  "runtime": {
+    "python": "3.13.5",
+    "numpy": "2.3.3",
+    "scipy": "1.16.2"
+  },
+  "scope": "Dataset inspection, original CPU graph-building prefix, TstData, calcRes, testPred on synthetic scores. No training entry, GPU computation, checkpoint loading or optimizer execution.",
+  "datasets": {
+    "gowalla": {
+      "splits": {
+        "trn": {
+          "shape": [
+            25557,
+            19747
+          ],
+          "nnz": 294983,
+          "raw_dtype": "float64",
+          "raw_unique_values": [
+            1.0
+          ],
+          "user_id_range": [
+            0,
+            25556
+          ],
+          "item_id_range": [
+            0,
+            19746
+          ],
+          "active_users": 25451,
+          "active_items": 19747,
+          "sha256": "42215118150dca28aa9cf5a9a9915843dbcf6465e0411241ea8a6596085c5f95"
+        },
+        "val": {
+          "shape": [
+            25557,
+            19747
+          ],
+          "nnz": 21070,
+          "raw_dtype": "float64",
+          "raw_unique_values": [
+            1.0
+          ],
+          "user_id_range": [
+            0,
+            25555
+          ],
+          "item_id_range": [
+            0,
+            19731
+          ],
+          "active_users": 11116,
+          "active_items": 10923,
+          "sha256": "9a2429c3ecd7278cf2acf93b0ec80207c2c11211deb88ebed10dea8806120b0e"
+        },
+        "tst": {
+          "shape": [
+            25557,
+            19747
+          ],
+          "nnz": 105352,
+          "raw_dtype": "float64",
+          "raw_unique_values": [
+            1.0
+          ],
+          "user_id_range": [
+            0,
+            25556
+          ],
+          "item_id_range": [
+            0,
+            19746
+          ],
+          "active_users": 22242,
+          "active_items": 19183,
+          "sha256": "6ac530b2a17ee49159ad095d934172d481c5dbecc3c44f36edf42511405e4d12"
+        }
+      },
+      "total_interactions": 421405,
+      "split_ratios": {
+        "trn": 0.6999988134929581,
+        "val": 0.04999940674647904,
+        "tst": 0.25000177976056287
+      },
+      "overlap_nnz": {
+        "trn_val": 0,
+        "trn_tst": 0,
+        "val_tst": 0
+      },
+      "graph": {
+        "shape": [
+          45304,
+          45304
+        ],
+        "nnz": 635270,
+        "symmetry_error": 0.0,
+        "diagonal_error": 9.934107481068821e-09,
+        "built_from": "training interactions + all node self-loops"
+      },
+      "evaluation": {
+        "user_count": 22242,
+        "mask_checks_user_ids": [
+          0,
+          12479,
+          25556
+        ],
+        "empty_test_users_excluded": true,
+        "users_with_test_but_no_train": 106,
+        "items_with_test_but_no_train": 0,
+        "test_interactions_for_users_without_train": 299,
+        "test_interactions_for_items_without_train": 0
+      }
+    },
+    "yelp": {
+      "splits": {
+        "trn": {
+          "shape": [
+            42712,
+            26822
+          ],
+          "nnz": 182357,
+          "raw_dtype": "float64",
+          "raw_unique_values": [
+            1.0
+          ],
+          "user_id_range": [
+            0,
+            42711
+          ],
+          "item_id_range": [
+            0,
+            26820
+          ],
+          "active_users": 42174,
+          "active_items": 26490,
+          "sha256": "299c23b93952c3e4553c17d004a69651fda9419cfcbbce70df9c3f539de4ff43"
+        },
+        "val": {
+          "shape": [
+            42712,
+            26822
+          ],
+          "nnz": 13025,
+          "raw_dtype": "float64",
+          "raw_unique_values": [
+            1.0
+          ],
+          "user_id_range": [
+            2,
+            42706
+          ],
+          "item_id_range": [
+            0,
+            26819
+          ],
+          "active_users": 10358,
+          "active_items": 8463,
+          "sha256": "c27cb28baba07184fa0331412ec7ec64e462b435b29483a94285f525fab74eb9"
+        },
+        "tst": {
+          "shape": [
+            42712,
+            26822
+          ],
+          "nnz": 65128,
+          "raw_dtype": "float64",
+          "raw_unique_values": [
+            1.0
+          ],
+          "user_id_range": [
+            0,
+            42711
+          ],
+          "item_id_range": [
+            0,
+            26821
+          ],
+          "active_users": 30627,
+          "active_items": 20745,
+          "sha256": "289b445aab82a5059dfd9585f7dec289fd5963a56891e58ea372da5b5edd8d8a"
+        }
+      },
+      "total_interactions": 260510,
+      "split_ratios": {
+        "trn": 0.7,
+        "val": 0.04999808068788146,
+        "tst": 0.2500019193121185
+      },
+      "overlap_nnz": {
+        "trn_val": 0,
+        "trn_tst": 0,
+        "val_tst": 0
+      },
+      "graph": {
+        "shape": [
+          69534,
+          69534
+        ],
+        "nnz": 434248,
+        "symmetry_error": 0.0,
+        "diagonal_error": 9.934107481068821e-09,
+        "built_from": "training interactions + all node self-loops"
+      },
+      "evaluation": {
+        "user_count": 30627,
+        "mask_checks_user_ids": [
+          0,
+          19760,
+          42711
+        ],
+        "empty_test_users_excluded": true,
+        "users_with_test_but_no_train": 533,
+        "items_with_test_but_no_train": 325,
+        "test_interactions_for_users_without_train": 1389,
+        "test_interactions_for_items_without_train": 751
+      }
+    },
+    "amazon": {
+      "splits": {
+        "trn": {
+          "shape": [
+            76469,
+            83761
+          ],
+          "nnz": 966680,
+          "raw_dtype": "float64",
+          "raw_unique_values": [
+            1.0
+          ],
+          "user_id_range": [
+            0,
+            76468
+          ],
+          "item_id_range": [
+            0,
+            83760
+          ],
+          "active_users": 76388,
+          "active_items": 83363,
+          "sha256": "7f760f42e6f350d6769732369963c3678a539858e44ffd0f8ccdbf4b7fae8309"
+        },
+        "val": {
+          "shape": [
+            76469,
+            83761
+          ],
+          "nnz": 69049,
+          "raw_dtype": "float64",
+          "raw_unique_values": [
+            1.0
+          ],
+          "user_id_range": [
+            0,
+            76464
+          ],
+          "item_id_range": [
+            0,
+            83758
+          ],
+          "active_users": 37663,
+          "active_items": 34793,
+          "sha256": "bd1c7a6b491352d837c2629946cca128c94f50d9a98336433f095c7c0957364d"
+        },
+        "tst": {
+          "shape": [
+            76469,
+            83761
+          ],
+          "nnz": 345243,
+          "raw_dtype": "float64",
+          "raw_unique_values": [
+            1.0
+          ],
+          "user_id_range": [
+            0,
+            76468
+          ],
+          "item_id_range": [
+            0,
+            83760
+          ],
+          "active_users": 70912,
+          "active_items": 71557,
+          "sha256": "92c4f3d261c524b4248ce17f14bca22a47dd75e7c0f08cb4ba0e5f323cf70b67"
+        }
+      },
+      "total_interactions": 1380972,
+      "split_ratios": {
+        "trn": 0.6999997103489426,
+        "val": 0.05000028965105737,
+        "tst": 0.25
+      },
+      "overlap_nnz": {
+        "trn_val": 0,
+        "trn_tst": 0,
+        "val_tst": 0
+      },
+      "graph": {
+        "shape": [
+          160230,
+          160230
+        ],
+        "nnz": 2093590,
+        "symmetry_error": 0.0,
+        "diagonal_error": 9.934107481068821e-09,
+        "built_from": "training interactions + all node self-loops"
+      },
+      "evaluation": {
+        "user_count": 70912,
+        "mask_checks_user_ids": [
+          0,
+          38149,
+          76468
+        ],
+        "empty_test_users_excluded": true,
+        "users_with_test_but_no_train": 81,
+        "items_with_test_but_no_train": 398,
+        "test_interactions_for_users_without_train": 226,
+        "test_interactions_for_items_without_train": 1091
+      }
+    }
+  },
+  "metric_fixtures": [
+    {
+      "case": "two positives ranked first",
+      "k": 3,
+      "users": 1,
+      "expected_recall": 1.0,
+      "expected_ndcg": 1.0,
+      "student": [
+        1.0,
+        1.0
+      ],
+      "teacher": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "case": "no hits",
+      "k": 3,
+      "users": 1,
+      "expected_recall": 0.0,
+      "expected_ndcg": 0.0,
+      "student": [
+        0.0,
+        0.0
+      ],
+      "teacher": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "case": "hits at positions 1 and 3",
+      "k": 3,
+      "users": 1,
+      "expected_recall": 1.0,
+      "expected_ndcg": 0.9197207891481876,
+      "student": [
+        1.0,
+        0.9197207891481876
+      ],
+      "teacher": [
+        1.0,
+        0.9197207891481876
+      ]
+    },
+    {
+      "case": "one positive at position 3",
+      "k": 3,
+      "users": 1,
+      "expected_recall": 1.0,
+      "expected_ndcg": 0.5,
+      "student": [
+        1.0,
+        0.5
+      ],
+      "teacher": [
+        1.0,
+        0.5
+      ]
+    },
+    {
+      "case": "five truths with top-three perfect",
+      "k": 3,
+      "users": 1,
+      "expected_recall": 0.6,
+      "expected_ndcg": 1.0,
+      "student": [
+        0.6,
+        1.0
+      ],
+      "teacher": [
+        0.6,
+        1.0
+      ]
+    },
+    {
+      "case": "macro average of different truth counts",
+      "k": 3,
+      "users": 2,
+      "expected_recall": 0.625,
+      "expected_ndcg": 0.6079013500570264,
+      "student": [
+        0.625,
+        0.6079013500570264
+      ],
+      "teacher": [
+        0.625,
+        0.6079013500570264
+      ]
+    },
+    {
+      "case": "K=20",
+      "k": 20,
+      "users": 1,
+      "expected_recall": 0.6666666666666666,
+      "expected_ndcg": 0.5761195302845467,
+      "student": [
+        0.6666666666666666,
+        0.5761195302845467
+      ],
+      "teacher": [
+        0.6666666666666666,
+        0.5761195302845467
+      ]
+    },
+    {
+      "case": "K=40",
+      "k": 40,
+      "users": 1,
+      "expected_recall": 0.75,
+      "expected_ndcg": 0.5521233506907375,
+      "student": [
+        0.75,
+        0.5521233506907375
+      ],
+      "teacher": [
+        0.75,
+        0.5521233506907375
+      ]
+    }
+  ],
+  "batch_partition_invariance": true,
+  "synthetic_mask_check": {
+    "top_three": [
+      [
+        1,
+        2,
+        3
+      ],
+      [
+        3,
+        4,
+        2
+      ]
+    ],
+    "training_items_excluded": true,
+    "unmasked_scores_unchanged": true
+  },
+  "repository_status_after": ""
+}
