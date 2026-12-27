@@ -17,10 +17,14 @@
 \usepackage{array}
 \usepackage{float}
 \usepackage{graphicx}
+\graphicspath{{./}{复现工作区/ReChorus_SimRec/}}
 \usepackage{caption}
 \usepackage{titlesec}
 \usepackage{fancyhdr}
 \usepackage{hyperref}
+
+\hyphenpenalty=3000
+\exhyphenpenalty=3000
 
 \hypersetup{colorlinks=false, hidelinks, pdfborder={0 0 0}}
 
@@ -132,16 +136,16 @@ WWW 2023 论文 \textit{Graph-less Collaborative Filtering}\cite{xia2023simrec} 
 
 \subsection{4.2 原三数据集主实验对比}
 
-图~\ref{fig:orig} 以分范式双指标森林图汇总了三套原数据集上 5 种子 SimRec、14 种原论文基线、新增 BUIR 与 DirectAU、MLP-BPR、自训教师、作者教师对照以及本文改进 \texttt{SimRecADG v2} 的测试集表现。图中实心标记表示 NDCG@20，空心标记表示 Recall@20，垂直虚线与点线分别标出原论文 Table 2 的 NDCG@20 与 Recall@20 参考值。
+图~\ref{fig:orig} 以分范式双指标森林图汇总了三套原数据集上 5 种子 SimRec、14 种原论文基线、新增 BUIR 与 \mbox{DirectAU}、MLP-BPR、自训教师、作者教师对照以及本文改进 \texttt{SimRecADG v2} 的测试集表现。图中实心标记表示 NDCG@20，空心标记表示 Recall@20，垂直虚线与点线分别标出原论文 Table 2 的 NDCG@20 与 Recall@20 参考值。
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
     \includegraphics[width=0.97\linewidth,height=0.41\textheight,keepaspectratio]{reports/final_figures/fig2_original_benchmarks.png}
     \caption{原三数据集测试集 NDCG@20 与 Recall@20 对比}
     \label{fig:orig}
 \end{figure}
 
-可以看到，在自训教师设定下，原版 SimRec 在 Gowalla 上取得 $0.1597\pm0.0003$ 的 NDCG@20 与 $0.2447\pm0.0002$ 的 Recall@20，在 Yelp 上取得 $0.0394\pm0.0004$ 的 NDCG@20 与 $0.0788\pm0.0005$ 的 Recall@20，均超过了全部 16 个对照基线，也高于各自的自训教师表现。两数据集的自训教师 NDCG@20 分别为 $0.1471$ 与 $0.0396$。在 Amazon 上，自训教师 SimRec 取得 $0.0712\pm0.0002$ 的 NDCG@20 与 $0.1042\pm0.0003$ 的 Recall@20，明显高于自训教师的 $0.0601$ 及多数图卷积基线，但落后于新增的 DirectAU 与调优后的 SGL，二者 NDCG@20 分别为 $0.0803$ 与 $0.0730$。值得注意的是，无蒸馏的 MLP-BPR 在三套数据集上分别仅为 $0.0599$、$0.0151$ 和 $0.0228$，说明 SimRec 学生的强性能并非来自 MLP 结构本身，而确实来自蒸馏与对比正则。
+可以看到，在自训教师设定下，原版 SimRec 在 Gowalla 上取得 $0.1597\pm0.0003$ 的 NDCG@20 与 $0.2447\pm0.0002$ 的 Recall@20，超过全部 16 个对照基线及自训教师表现（3 种子教师均值 $0.1471$，固定 seed 42 教师 $0.1467$）。在 Yelp 上取得 $0.0394\pm0.0004$ 的 NDCG@20 与 $0.0788\pm0.0005$ 的 Recall@20，同样超过全部 16 个对照基线并高于所蒸馏的固定 seed 42 自训教师（$0.0390$），略低于 3 种子自训教师均值（$0.0396$）。在 Amazon 上，自训教师 SimRec 取得 $0.0712\pm0.0002$ 的 NDCG@20 与 $0.1042\pm0.0003$ 的 Recall@20，明显高于自训教师的 $0.0601$ 及多数图卷积基线，但落后于新增的 \mbox{DirectAU} 与调优后的 SGL，二者 NDCG@20 分别为 $0.0803$ 与 $0.0730$。值得注意的是，无蒸馏的 MLP-BPR 在三套数据集上分别仅为 $0.0599$、$0.0151$ 和 $0.0228$，说明 SimRec 学生的强性能并非来自 MLP 结构本身，而确实来自蒸馏与对比正则。
 
 \subsection{4.3 补充双数据集对比}
 
@@ -161,12 +165,12 @@ WWW 2023 论文 \textit{Graph-less Collaborative Filtering}\cite{xia2023simrec} 
         DirectAU 验证调优 & 0.5921$\pm$0.0020 & 0.3154$\pm$0.0010 & 0.7321$\pm$0.0023 & 0.3972$\pm$0.0005 \\
         BUIR 默认配置 & 0.5836$\pm$0.0055 & 0.3004$\pm$0.0004 & 0.7566$\pm$0.0135 & 0.3778$\pm$0.0093 \\
         BUIR 验证调优 & 0.6056$\pm$0.0049 & 0.3215$\pm$0.0018 & 0.7855$\pm$0.0056 & 0.4025$\pm$0.0048 \\
-        BPRMF & 0.6047$\pm$0.0011 & 0.3198$\pm$0.0007 & 0.8423$\pm$0.0016 & 0.4476$\pm$0.0018 \\
+        BPRMF & 0.6047$\pm$0.0011 & 0.3198$\pm$0.0007 & \textbf{0.8423$\pm$0.0016} & 0.4476$\pm$0.0018 \\
         LightGCN & \textbf{0.6234$\pm$0.0020} & \textbf{0.3321$\pm$0.0006} & 0.8338$\pm$0.0009 & 0.4367$\pm$0.0011 \\
         SimRecTeacher 单种子 & 0.6055 & 0.3209 & 0.8396 & 0.4479 \\
         SimRec 原版 5 种子 & 0.6027$\pm$0.0010 & 0.3195$\pm$0.0010 & 0.8392$\pm$0.0013 & 0.4465$\pm$0.0012 \\
-        SimRecPlus 早期改进 & 0.5996$\pm$0.0010 & 0.3176$\pm$0.0004 & 0.8412$\pm$0.0021 & 0.4493$\pm$0.0011 \\
-        \textbf{SimRecADG v2 三种子} & 0.6040$\pm$0.0017 & 0.3198$\pm$0.0012 & 0.8403$\pm$0.0017 & \textbf{0.4487$\pm$0.0012} \\
+        SimRecPlus 早期改进 & 0.5996$\pm$0.0010 & 0.3176$\pm$0.0004 & 0.8412$\pm$0.0021 & \textbf{0.4493$\pm$0.0011} \\
+        \textbf{SimRecADG v2 三种子} & 0.6040$\pm$0.0017 & 0.3198$\pm$0.0012 & 0.8403$\pm$0.0017 & 0.4487$\pm$0.0012 \\
         \bottomrule
     \end{tabular}
 \end{table}
@@ -178,7 +182,7 @@ WWW 2023 论文 \textit{Graph-less Collaborative Filtering}\cite{xia2023simrec} 
     \label{fig:supp}
 \end{figure}
 
-两套补充数据上的规律非常清晰：SimRec 稳定逼近各自固定教师，NDCG@20 差距仅约 $0.0014$，并且在 ml-1m 上优于 LightGCN、BUIR 和 DirectAU；在较稀疏的 Grocery 上，ReChorus 内置 LightGCN 取得最高 NDCG@20 $0.3321$，说明学生模型在强蒸馏设定下仍会受到教师自身水平的约束。
+两套补充数据上的规律非常清晰：SimRec 稳定逼近各自固定教师，NDCG@20 差距仅约 $0.0014$，并且在 ml-1m 上优于 LightGCN、BUIR 和 \mbox{DirectAU}；\texttt{SimRecADG v2} 在 ml-1m 上的 NDCG@20 逼近早期改进 \texttt{SimRecPlus}（$0.4487$ 对 $0.4493$），同时避免了后者在 Yelp 上的大幅回落。在较稀疏的 Grocery 上，ReChorus 内置 LightGCN 取得最高 NDCG@20 $0.3321$，说明学生模型在强蒸馏设定下仍会受到教师自身水平的约束。
 
 \subsection{4.4 教师来源归因与九变体消融分析}
 
@@ -208,7 +212,7 @@ WWW 2023 论文 \textit{Graph-less Collaborative Filtering}\cite{xia2023simrec} 
     \label{fig:mad}
 \end{figure}
 
-在统一的 CUDA 计时协议下，每次测量选取 1000 名测试用户并对全部物品打分，批次设为 256，物品分块设为 8192，预热 2 次后重复 5 次取均值。图~\ref{fig:eff} 左侧展示了 Amazon 上的精度—编码效率帕累托前沿，右侧采用对数编码耗时与线性端到端总耗时的双轨对照。在最大的 Amazon 数据集 83761 件物品上，SimRec 与 \texttt{SimRecADG v2} 的全节点编码均仅需 \textbf{0.64 ms}，比教师的 16.00 ms 快 \textbf{25 倍}，比 LightGCN 的 8.16 ms 快 \textbf{12.8 倍}，比 NGCF 的 19.78 ms 快 \textbf{31 倍}，\texttt{SimRecADG v2} 稳居帕累托最优前沿左上角。端到端耗时同样最低，为 184.5 ms；但由于全候选打分、训练屏蔽与 Top-20 排序占总耗时的 91\% 至 99.7\%，实际线上部署要彻底释放无图优势，仍需配合向量检索或近邻索引。
+在统一的 CUDA 计时协议下，每次测量选取 1000 名测试用户并对全部物品打分，批次设为 256，物品分块设为 8192，预热 2 次后重复 5 次取均值。图~\ref{fig:eff} 左侧展示了 Amazon 上的精度—编码效率帕累托前沿，右侧采用对数编码耗时与线性端到端总耗时的双轨对照。在最大的 Amazon 数据集 83761 件物品上，SimRec 与 \texttt{SimRecADG v2} 的全节点编码均仅需 \textbf{0.64 ms}，比教师的 16.00 ms 快 \textbf{25 倍}，比 LightGCN 的 8.16 ms 快 \textbf{12.8 倍}，比 NGCF 的 19.78 ms 快 \textbf{31 倍}，\texttt{SimRecADG v2} 稳居帕累托最优前沿左上角。端到端平均耗时同样最低，为 $184.5\pm8.0$ ms，对照模型位于 $203.4$ 至 $232.4$ ms 之间（受移动端 GPU 调度波动影响，各模型存在 $\pm7.3$ 至 $\pm38.3$ ms 的端到端标准差）；由于全候选打分、训练屏蔽与 Top-20 排序占总耗时的 91\% 至 99.7\%，实际线上部署要彻底释放无图优势，仍需配合向量检索或近邻索引。
 
 \begin{figure}[H]
     \centering
@@ -236,6 +240,8 @@ WWW 2023 论文 \textit{Graph-less Collaborative Filtering}\cite{xia2023simrec} 
     所有数据集统一取 $\beta=10$ 与 $\alpha_{\min}=0.02$，不按数据集单独调参。当学生尚在追赶教师时，保持满权重引导；一旦超越教师，则按超额比例平滑松绑，既保护了强教师场景，又能自动释放弱教师场景的潜力。
     \item \textbf{均匀用户边界蒸馏：}保留 70\% 的原始随机三元组，将剩余 30\% 改为\textbf{均匀抽取用户}而不再偏向高活跃用户，在随机 16 个候选中取出教师打分前 2 的物品构成排序对，从而强化 Top-20 边界区分。
 \end{enumerate}
+
+此外，为消除原版逐节点阶跃权重在训练边界处的跳变，全部 \texttt{SimRecADG v2} 及其单组件消融运行均统一采用平滑 $L_3$ 自适应权重 $1+\varepsilon\tanh(2\Delta)$（对应超参 \texttt{smooth\_kappa}=2.0），以保持对照实验底层设定一致。
 
 \subsection{5.3 五数据集 3 种子验证与组件消融}
 
@@ -269,7 +275,7 @@ WWW 2023 论文 \textit{Graph-less Collaborative Filtering}\cite{xia2023simrec} 
 
 实验结果展现出清晰的分工。首先，\texttt{SimRecADG v2} 在 4 套数据集上均稳定优于原版，其中 ml-1m 与 Amazon 实现 3 个种子一致提升；在 Yelp 上也彻底消除了早期 \texttt{SimRecPlus} 下跌 6.59\% 的问题，收窄至仅下降 0.51\%。其次，该方法在 Amazon 上取得 \textbf{0.0871$\pm$0.0001} 的 NDCG@20，不仅比原版提升 \textbf{22.06\%}，也超越了全部 16 个基线以及论文原表值 $0.0734$，其中最强基线 DirectAU 与 SGL 分别为 $0.0803$ 与 $0.0730$。
 
-图~\ref{fig:adg} 右侧的双组件消融热力图进一步验证了两个模块各自的作用。\textbf{超越放权}专门用于破解弱教师天花板：在 Amazon 上单项提升 22.14\%，在 Gowalla 上提升 0.40\%；反观弱教师场景下单独开启边界蒸馏反而会加速模仿偏置，导致 Amazon 下降 3.70\%。\textbf{均匀用户边界蒸馏}则在强教师数据集上精细改善 Top-K 排序：在 ml-1m 上单项提升 0.59\%，与放权结合后达到 0.64\%。图~\ref{fig:traj} 给出了 Amazon 上 3 种子均值与标准差的训练曲线及 $\gamma(e)$ 演进轨迹。三种子在第 8 至 11 轮、均值约第 10 轮首次超过冻结教师后，$\gamma(e)$ 立即平滑降至下限 $0.02$，使验证曲线摆脱原版 $0.0524$ 的平台期，一路攀升至与 \texttt{no\_l1} 齐平的 $0.0636$。
+图~\ref{fig:adg} 右侧的双组件消融热力图进一步验证了两个模块各自的作用。\textbf{超越放权}专门用于破解弱教师天花板：在 Amazon 上单项提升 22.14\%，在 Gowalla 上单项提升 0.40\%（完整组合在 seed 42 上受单种子随机波动呈小幅回落 $-0.28\%$，但 3 种子均值仍以 $0.1600\pm0.0005$ 小幅优于原版 $+0.10\%$）；反观弱教师场景下单独开启边界蒸馏反而会加速模仿偏置，导致 Amazon 下降 3.70\%。\textbf{均匀用户边界蒸馏}则在强教师数据集上精细改善 Top-K 排序：在 ml-1m 上单项提升 0.59\%，与放权结合后达到 0.64\%。图~\ref{fig:traj} 给出了 Amazon 上 3 种子均值与标准差的训练曲线及 $\gamma(e)$ 演进轨迹。三种子在第 8 至 11 轮、均值约第 10 轮首次超过冻结教师后，$\gamma(e)$ 立即平滑降至下限 $0.02$，使验证曲线摆脱原版 $0.0524$ 的平台期，一路攀升至与 \texttt{no\_l1} 齐平的 $0.0636$。
 
 \begin{figure}[H]
     \centering

@@ -1,0 +1,119 @@
+{
+  "status": "passed",
+  "device": "cpu",
+  "original_params_imported": false,
+  "models": [
+    {
+      "model": "biasmf",
+      "status": "passed",
+      "loss": 0.6532551050186157,
+      "loss_error": 0.0,
+      "max_gradient_error": 0.0,
+      "score_reload_error": 0.0
+    },
+    {
+      "model": "neumf",
+      "status": "passed",
+      "loss": 0.7903412580490112,
+      "loss_error": 0.0,
+      "max_gradient_error": 0.0,
+      "score_reload_error": 0.0
+    },
+    {
+      "model": "lightgcn",
+      "status": "passed",
+      "loss": 0.5890700817108154,
+      "loss_error": 0.0,
+      "max_gradient_error": 0.0,
+      "score_reload_error": 0.0
+    },
+    {
+      "model": "ngcf",
+      "status": "passed",
+      "loss": 0.8228827118873596,
+      "loss_error": 0.0,
+      "max_gradient_error": 0.0,
+      "score_reload_error": 0.0
+    },
+    {
+      "model": "gccf",
+      "status": "passed",
+      "loss": 0.6464548707008362,
+      "loss_error": 0.0,
+      "max_gradient_error": 0.0,
+      "score_reload_error": 0.0
+    },
+    {
+      "model": "autorec",
+      "status": "passed",
+      "loss": 0.6527371406555176,
+      "loss_error": 0.0,
+      "max_gradient_error": 0.0,
+      "score_reload_error": 0.0
+    },
+    {
+      "model": "gcmc",
+      "status": "passed",
+      "loss": 0.684110164642334,
+      "loss_error": 0.0,
+      "max_gradient_error": 0.0,
+      "score_reload_error": 0.0
+    },
+    {
+      "model": "sgl",
+      "status": "passed",
+      "loss": 1.9709900617599487,
+      "loss_error": 0.0,
+      "max_gradient_error": 0.0,
+      "score_reload_error": 0.0
+    },
+    {
+      "model": "hccf",
+      "status": "passed",
+      "loss": 152.94935607910156,
+      "loss_error": 0.0,
+      "max_gradient_error": 0.0,
+      "score_reload_error": 0.0
+    },
+    {
+      "model": "ncl",
+      "status": "passed",
+      "loss": 0.9996653199195862,
+      "loss_error": 0.0,
+      "max_gradient_error": 0.0,
+      "score_reload_error": 0.0
+    },
+    {
+      "model": "dgcf",
+      "status": "passed",
+      "loss": 0.6672709584236145,
+      "loss_error": 0.0,
+      "max_gradient_error": 0.0,
+      "score_reload_error": 0.0
+    },
+    {
+      "model": "stgcn",
+      "status": "passed",
+      "loss": 1.9061450958251953,
+      "loss_error": 0.0,
+      "max_gradient_error": 0.0,
+      "score_reload_error": 0.0
+    },
+    {
+      "model": "slrec",
+      "status": "passed",
+      "loss": 1.3700296878814697,
+      "loss_error": 0.0,
+      "max_gradient_error": 0.0,
+      "score_reload_error": 0.0
+    },
+    {
+      "model": "pinsage",
+      "status": "passed",
+      "loss": 1.773503065109253,
+      "loss_error": 0.0,
+      "max_gradient_error": 0.0,
+      "score_reload_error": 0.0
+    }
+  ]
+}

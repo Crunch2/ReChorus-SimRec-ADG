@@ -1,56 +1,59 @@
-# SimRec on ReChorus1.0
+# SimRec 与 SimRecADG v2 on ReChorus 1.0
 
-本项目正在将 Graph-less Collaborative Filtering 的完整算法和指导书实验迁入 ReChorus1.0。早期8项任务是简化版本的试运行，已归档至 archive/20261114_simplified。当前进展、算法修正和剩余范围见 [整改与剩余计划](整改与剩余计划.md)。课程报告仍是草稿。
+本目录为课程期末大作业主项目：在 ReChorus 1.0（固定提交 `47fead107164f84d0838d6a2c2cf8749854e5091`）下完成 *Graph-less Collaborative Filtering*（SimRec, WWW 2023）的完整复现、对照实验与改进方法 `SimRecADG v2`。
 
-用户提出一个半月期限后，采用[45天核心方案](45天核心方案.md)，保留五数据集、原十四基线、新增两算法、多种子和九种消融，缩减密集搜索与重复容量研究，预算400–450GPU小时。
+全部正式训练合计 **395 项**（主队列 366/366 + `SimRecADG` 队列 29/29），均已完成 100 轮训练并通过 SHA256 与轮次审计，汇总见 `reports/summary_results.json`、`reports/finished_runs_verification.json` 与 `reports/adg_v2_summary.json`。
 
-ReChorus 官方分支提交为 47fead107164f84d0838d6a2c2cf8749854e5091。两套补充数据为框架内置 Grocery_and_Gourmet_Food 与 ml-1m；Gowalla、Yelp、Amazon 保留作者原矩阵划分，由本项目 MatrixReader 读取。
+## 1. 数据集与评估协议
 
-## 运行和暂停
+- **原作者三数据集**（Gowalla、Yelp、Amazon）：由 `MatrixReader` 与 `MatrixRunner` 接入，保留原作者矩阵划分与冷用户，采用全候选多正例 Recall/NDCG@20, 40（仅屏蔽训练交互）。
+- **ReChorus 内置双数据集**（Grocery_and_Gourmet_Food、ml-1m）：由原生 `BaseReader` 与 `BaseRunner` 接入，保留自带 `train/dev/test` 划分与固定 99 负例，评价指标为 HR/NDCG@5, 10, 20, 50。
 
-桌面有 ReChorus 的暂停复现、继续复现、查看进度三个入口。继续入口在后台顺序执行实验计划.json，已完成任务跳过，未完成任务读取最近完整轮的模型、Adam和随机状态。暂停入口等待后台训练退出并显示确认，确认后可以关机。查看进度会显示当前完整轮断点。电脑关机或睡眠期间不进行本地GPU训练，开机后使用继续入口。
+两类协议严格分开报告，不做跨协议混合比较。
 
-Codex 检查频率按用户要求设置为每5小时。它读取当前聊天、整改与剩余计划、实验计划与日志，核对失败并接续后续实验。状态中的 batch_completed 表示本批已安排任务结束。
+## 2. 主要目录与脚本
 
-## 代码和输出
-
-| 路径 | 内容 |
+| 路径 | 说明 |
 |---|---|
-| src/main.py | ReChorus 原生训练与评价入口 |
-| src/matrix_main.py | 原矩阵数据的ReChorus入口，使用GeneralModel、Dataset和Runner生命周期 |
-| src/helpers/MatrixReader.py、MatrixRunner.py | 编号偏移、完整候选多正例Recall/NDCG评价和分块计算 |
-| src/models/general/SimRec.py | 学生、逐节点自适应损失与教师 |
-| src/models/general/SimRecTeacher.py | 教师的原生入口 |
-| src/utils/simrec_losses.py | 原全候选损失的分块计算 |
-| src/models/general/PaperBaseline.py | 原14种对照的ReChorus模型接口和原算法核心 |
-| generate_core_plan.py、实验计划.json | 387个实验归属，复用后384个训练任务，含依赖与验证集选参规则 |
-| analyze_native.py | 正式检查点的MAD、t-SNE/KDE与同步GPU推理计时，CUDA计时要求暂停队列 |
-| runs/任务名 | 该任务独立日志、最佳模型、最近完整断点与最终JSON |
-| reports | 数学核对、续跑核对和实际结果汇总 |
-| verify_finished_runs.py | 已完成正式任务的轮数、最佳轮、结果/材料SHA及Adam/RNG增量审计；只写一份审计报告 |
-| compare_native_paper.py | 原三数据主模型与指导书转录的Table 2数值对照，区分五种子完成和部分结果 |
-| archive | 简化版本源码、计划和结果快照 |
+| `src/main.py` | ReChorus 原生训练与评价入口（补充双数据集） |
+| `src/matrix_main.py` | 原矩阵数据的 ReChorus 入口（`MatrixReader` / `MatrixRunner`） |
+| `src/models/general/SimRec.py` | 原版 SimRec 学生、逐节点梯度自适应与图教师 `SimRecTeacher` |
+| `src/models/general/SimRecADG.py` / `MatrixSimRecADG.py` | 改进方法 `SimRecADG v2`（超越教师放权、均匀用户边界蒸馏与平滑 `L3` 权重） |
+| `src/models/general/PaperBaseline.py` | 14 种原论文基线算法的 ReChorus 接口适配器 |
+| `src/utils/simrec_losses.py` | 全候选 InfoNCE、软标签 CE、UI/UU/II 对比正则分块实现 |
+| `adg_queue/` | `SimRecADG v2` 独立队列计划与控制脚本 |
+| `reports/` | 汇总 JSON/CSV、审计结果、`figure_data_snapshot.json` 与 `final_figures/` |
+| `verify_simrec.py` | SimRec 与原作者实现双精度数值核对脚本 |
+| `verify_simrec_adg.py` | SimRecADG 退化一致性、门控/衰减与梯度核对脚本 |
+| `verify_paper_baselines.py` | 14 种原论文基线适配器核对脚本 |
+| `generate_core_plan.py` | 生成可重定位路径的实验计划 |
+| `generate_report_figures.py` | 生成 `fig2`–`fig8`（无原始 `runs/` 时自动回退至 `reports/figure_data_snapshot.json`） |
+| `build_fig1_pptx.py` | 生成原生可编辑单页架构图 `reports/final_figures/fig1_architecture.pptx` |
+| `课程报告.md` / `.tex` / `.pdf` | 最终课程报告源稿、原生 XeLaTeX 源码与 PDF 成品 |
 
-当前使用 Python3.10.11、PyTorch2.5.1+cu121、NumPy1.26.4、SciPy1.13.1、Pandas2.2.3 和 tqdm4.51.0。模型通过 GeneralModel 接入框架，教师和学生均按验证 NDCG@20 选择最佳检查点，最终单独测试。补充数据采用框架99负例HR/NDCG@5/10/20/50；原三数据采用完整候选多正例Recall/NDCG@20/40，只屏蔽训练交互，保留原划分中的冷用户。原数据每三轮实际验证并在末轮验证，日志明确标记复用验证值的轮次。
+## 3. `SimRecADG v2` 规范启动参数
 
-## 核对
+`SimRecADG.py` 为保留早期试点（`puregate`、`sphere_mode`、`gated_mlp`）的可复现性而保留了原有 CLI 默认参数；论文/报告中定稿的 `SimRecADG v2` 统一使用以下参数（五数据集完全一致）：
 
-在项目根目录执行 verify_simrec.py 会与原已核对工作区比较小图损失和学生梯度。完整模型及四种消融的float64检查通过。两轮训练再恢复第三轮与连续三轮训练的参数误差低于1e-6，随机状态一致。后续正式实验仍需以完整数据和固定配置完成。
+```text
+--surpass_beta 10.0 --l1_min_ratio 0.02 --l1_gate_min 1.0 \
+--frontier_ratio 0.3 --frontier_pool 16 --smooth_kappa 2.0 \
+--gated_mlp 0 --sphere_mode 0
+```
 
-定期可执行 `python verify_finished_runs.py`，读取已完成任务并写reports/finished_runs_verification.json。原生矩阵任务要求全部材料哈希匹配；首24项完成后main.py的已知来源补记及缺Reader/派生Runner的历史记录单列警告，不改写原证据。每次重查结果、历史、模型和来源SHA；仅未变的最近完整断点复用Adam/RNG审计，读取新断点时映射到CPU。真正的校验失败返回非零，不修改训练队列。
+## 4. 环境、核对与可移植性说明
 
-审计、collect_results.py及update_progress.py通过后，可执行 `python compare_native_paper.py`，生成reports/native_paper_comparison.json/csv/md。论文数值来自指导书19.1和配套compare_paper.py已有转录，保留源文件SHA；不执行旧框架训练。不同配置组独立比较，恰好42–46五种子才标为该组完成。结果用于描述差异，不作为显著性检验或全作业完成证明。
+- 目标环境：Windows（后台队列调度与 NCL 聚类子进程依赖 Windows API），Python 3.10，PyTorch 2.5.1+cu121，完整依赖见 `requirements.txt`。核心模型、数值核对与绘图脚本兼容标准 PyTorch 环境。
+- 14 种原论文基线依赖仓库外层的 `复现实验/` 核心算法文件、`复现指导书/工具/` 预设以及 `阅读材料/对照方法代码/` 固定参考源码，请保留完整仓库目录结构。
+- 首批 24 项补充数据运行保留了已记录的 `main.py` 溯源警告，其余全部正式运行均通过完整哈希校验，详见 `reports/finished_runs_verification.json`。
+- 基线适配边界：STAR-GCN 采用隐式 BPR 统一维度适配，SLRec 为缺少元数据掩码的纯 ID 实现，PinSage 为参考 DGL 的 ID 游走适配。
 
-2026-11-15首批24项已完成100轮全数据训练并核验，原三数据正式任务接续运行。14种论文对照已通过CPU损失、梯度、ID评分与保存重载检查，DGCF、STAR-GCN、SLRec、PinSage还通过Adam和全局/私有随机状态续跑核对。STAR为隐式BPR适配，SLRec/PinSage为ID框架参考适配，具体来源写入每次配置；这些差异在最终报告说明。
+常用校验命令（在仓库根创建 `.venvs/simrec310` 并安装 `requirements.txt` 后执行）：
 
-生成候选训练计划可执行 `python generate_core_plan.py`，默认写reports/core_plan_candidate.json，不改控制或状态。当前完整队列已安装，重建前先核对现有运行记录。四种核心基线先比较三个seed42候选，仅用验证NDCG@20选择，再以胜出配置执行43、44种子，测试不参与选参。课程报告、表示与效率分析、代码仓库发布、成员分工和提交压缩包仍待完成，详见计划remaining_analysis_and_delivery及[阶段进度](reports/阶段进度.md)。
-
-2026-11-17原三数据教师及学生seed42、43、44均已完成，累计36项，seed45、46接续。三数据师生的十二张表示图和三组正式CUDA计时保存在reports/native_analysis；其他基线分析待正式检查点。未启动的可因子化模型采用65536物品评价分块，NeuMF保持8192；全部候选仍参与评价。已启动任务参数保留，后台CPU线程限制为2。相同全候选协议下，汇总允许不同评价批次/分块资源设置，逐次配置仍记录原值。
-
-## 提交目录与换机运行
-
-最终仓库需要保留工作区外层结构。原14基线还依赖外层复现实验中的9个算法核心文件、faiss_cluster.py，以及阅读材料/对照方法代码中的固定来源源码；计划预设来自复现指导书/工具/run_experiment.py及复现实验/生成实验计划.py。具体清单见reports/submission_portability_audit.md，单独复制本文件夹无法运行全部对照。
-
-当前运行目标为Windows、Python3.10与NVIDIA GPU。在仓库根创建 `.venvs/simrec310`，安装本目录requirements.txt；NCL需要Faiss，表示分析需要Matplotlib和scikit-learn，均已列明版本。固定三套矩阵放在复现工作区/SimRec/Datasets，框架两套CSV放在本目录data，保留原划分和99负例。
-
-换机重新运行时，可用 `python generate_core_plan.py --relocate-existing-paths --output 实验计划.json` 生成指向新工作区的训练计划。此命令为新的运行准备路径，原始结果、配置和SHA记录保留原样；不要把本机实验状态复制为新机器的完成证明。当前仓库发布与最终提交包尚未完成。
+```powershell
+& ../../.venvs/simrec310/Scripts/python.exe verify_simrec.py
+& ../../.venvs/simrec310/Scripts/python.exe verify_simrec_adg.py
+& ../../.venvs/simrec310/Scripts/python.exe verify_paper_baselines.py
+& ../../.venvs/simrec310/Scripts/python.exe generate_report_figures.py
+& ../../.venvs/simrec310/Scripts/python.exe build_fig1_pptx.py
+```

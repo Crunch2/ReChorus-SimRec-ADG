@@ -1,0 +1,36 @@
+{
+  "status": "passed",
+  "dtype": "float64",
+  "cases": [
+    {
+      "variant": "full",
+      "loss": 4.701510391648238,
+      "loss_absolute_error": 8.881784197001252e-16,
+      "max_gradient_error": 2.220446049250313e-16
+    },
+    {
+      "variant": "no_l1",
+      "loss": 4.554310448692256,
+      "loss_absolute_error": 8.881784197001252e-16,
+      "max_gradient_error": 1.1102230246251565e-16
+    },
+    {
+      "variant": "no_l2",
+      "loss": 3.71705867864917,
+      "loss_absolute_error": 0.0,
+      "max_gradient_error": 2.220446049250313e-16
+    },
+    {
+      "variant": "no_l3",
+      "loss": 1.5381657001036877,
+      "loss_absolute_error": 2.220446049250313e-16,
+      "max_gradient_error": 1.1102230246251565e-16
+    },
+    {
+      "variant": "no_adaptive",
+      "loss": 4.710125611017465,
+      "loss_absolute_error": 8.881784197001252e-16,
+      "max_gradient_error": 2.220446049250313e-16
+    }
+  ]
+}

@@ -7,7 +7,6 @@
 - **复现论文**：Lianghao Xia, Chao Huang, Jiao Shi, and Yong Xu. *Graph-less Collaborative Filtering*. WWW 2023.
 - **基础框架**：ReChorus 1.0（固定提交 `47fead107164f84d0838d6a2c2cf8749854e5091`）
 - **课程报告**：[`复现工作区/ReChorus_SimRec/课程报告-第15组-黄浩明-黄文韬.pdf`](复现工作区/ReChorus_SimRec/课程报告-第15组-黄浩明-黄文韬.pdf)（LaTeX 源码：[`课程报告-第15组-黄浩明-黄文韬.tex`](复现工作区/ReChorus_SimRec/课程报告-第15组-黄浩明-黄文韬.tex)；Markdown 源稿：[`课程报告.md`](复现工作区/ReChorus_SimRec/课程报告.md)）
-- **论文导读**：[`复现工作区/ReChorus_SimRec/论文与复现导读.md`](复现工作区/ReChorus_SimRec/论文与复现导读.md)
 
 ![SimRec 与 SimRecADG v2 框架总览](复现工作区/ReChorus_SimRec/reports/final_figures/fig1_architecture.png)
 
@@ -44,12 +43,11 @@
 │   │   ├── src/                       # SimRec / SimRecADG / MatrixReader / MatrixRunner / 14 基线适配器
 │   │   ├── adg_queue/                 # SimRecADG v2 独立队列计划与控制脚本
 │   │   ├── reports/                   # 汇总 JSON/CSV、校验记录与 final_figures/ (fig1–fig8, html/pptx)
-│   │   ├── generate_report_figures.py # fig2–fig8 生成脚本
+│   │   ├── generate_report_figures.py # fig2–fig8 生成脚本（支持快照独立运行）
 │   │   ├── build_fig1_pptx.py         # fig1 原生可编辑单页 PPTX 生成脚本
 │   │   ├── verify_simrec.py           # SimRec 双精度数值核对脚本
 │   │   ├── verify_simrec_adg.py       # SimRecADG 退化一致性与梯度核对脚本
-│   │   ├── 课程报告.md / .tex / .pdf   # 最终课程报告及原生 XeLaTeX 源码
-│   │   └── 论文与复现导读.md           # 论文思想、坑点与创新导读
+│   │   └── 课程报告.md / .tex / .pdf   # 最终课程报告及原生 XeLaTeX 源码
 │   └── SimRec/methods/SimRec/         # 原论文参考实现源码
 ├── 复现实验/                          # 14 种原论文基线算法核心实现
 ├── 复现指导书/工具/                    # 原实验预设与论文对比工具
@@ -61,7 +59,7 @@
 
 ## 3. 环境配置与数据准备
 
-目标环境：Windows / Linux，Python 3.10，PyTorch 2.5.1+cu121（依赖见 `复现工作区/ReChorus_SimRec/requirements.txt`）。
+目标环境：Windows（已完整验证，后台队列调度与 NCL 聚类依赖 Windows API），Python 3.10，PyTorch 2.5.1+cu121（核心模型、数值核对与绘图脚本兼容标准 PyTorch 环境；依赖见 `复现工作区/ReChorus_SimRec/requirements.txt`）。
 
 ```powershell
 py -3.10 -m venv .venvs/simrec310
@@ -89,12 +87,27 @@ Set-Location 复现工作区/ReChorus_SimRec
 # 4. 为新机器生成绝对路径一致的训练计划
 & ../../.venvs/simrec310/Scripts/python.exe generate_core_plan.py --relocate-existing-paths --output 实验计划.json
 
-# 5. 重新生成报告图表与可编辑单页 PPTX
+# 5. 重新生成报告图表与可编辑单页 PPTX（无原始 runs/ 时自动读取 reports/figure_data_snapshot.json）
 & ../../.venvs/simrec310/Scripts/python.exe generate_report_figures.py
 & ../../.venvs/simrec310/Scripts/python.exe build_fig1_pptx.py
 ```
 
-## 5. 小组分工
+## 5. `SimRecADG v2` 单次运行示例
+
+为保留早期试点（`puregate`、`sphere_mode`、`gated_mlp`）的可追溯性，`SimRecADG.py` 保留了原始 CLI 默认参数；论文/报告定稿的 `SimRecADG v2` 在全部五套数据集上统一使用以下参数（含平滑 `L3` 权重 `smooth_kappa=2.0`）：
+
+```powershell
+# 原三数据集示例（以 Amazon 为例；将 <teacher.pt> 替换为对应冻结教师权重路径）
+& ../../.venvs/simrec310/Scripts/python.exe src/matrix_main.py `
+  --model_name MatrixSimRecADG --dataset amazon --path ../SimRec/Datasets `
+  --teacher_path <teacher.pt> --emb_size 32 --n_layers 4 --mlp_layers 1 `
+  --epoch 100 --lr 0.001 --random_seed 42 `
+  --surpass_beta 10.0 --l1_min_ratio 0.02 --l1_gate_min 1.0 `
+  --frontier_ratio 0.3 --frontier_pool 16 --smooth_kappa 2.0 `
+  --gated_mlp 0 --sphere_mode 0
+```
+
+## 6. 小组分工
 
 - **黄浩明（24334051）**：原论文精读与公式梳理、SimRec 与 `SimRecADG v2` 的 ReChorus 1.0 接入及数值核对、主复现前 3 个随机种子（seed 42–44）及改进队列执行与校验、课程报告撰写与仓库整理发布。
 - **黄文韬（24334058）**：14 种原论文基线与 BUIR/DirectAU 适配及调优、主复现其余 2 个随机种子（seed 45–46）与九变体消融/作者教师对照执行、MAD/t-SNE 表示分析与 CUDA 推理计时、全部输出数据汇总及 8 张图表绘制与核查。

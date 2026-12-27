@@ -11,7 +11,7 @@
         "--dataset",
         "yelp",
         "--path",
-        "D:\\课件、讲义\\大三上\\机器学习\\期末大作业-论文复现\\复现工作区\\SimRec\\Datasets",
+        "复现工作区\\SimRec\\Datasets",
         "--random_seed",
         "42",
         "--gpu",
@@ -79,7 +79,7 @@
         "--l3_ii",
         "1.0",
         "--teacher_path",
-        "D:\\课件、讲义\\大三上\\机器学习\\期末大作业-论文复现\\复现工作区\\ReChorus_SimRec\\runs\\core_teacher_yelp_s42\\best.pt",
+        "复现工作区\\ReChorus_SimRec\\runs\\core_teacher_yelp_s42\\best.pt",
         "--sphere_mode",
         "0",
         "--l1_min_ratio",
@@ -93,9 +93,9 @@
         "--gated_mlp",
         "0",
         "--model_path",
-        "D:\\课件、讲义\\大三上\\机器学习\\期末大作业-论文复现\\复现工作区\\ReChorus_SimRec\\runs\\pilot_simrecadg_puregate_yelp_s42\\best.pt",
+        "复现工作区\\ReChorus_SimRec\\runs\\pilot_simrecadg_puregate_yelp_s42\\best.pt",
         "--log_file",
-        "D:\\课件、讲义\\大三上\\机器学习\\期末大作业-论文复现\\复现工作区\\ReChorus_SimRec\\runs\\pilot_simrecadg_puregate_yelp_s42\\training.log"
+        "复现工作区\\ReChorus_SimRec\\runs\\pilot_simrecadg_puregate_yelp_s42\\training.log"
       ]
     },
     {
@@ -107,7 +107,7 @@
         "--dataset",
         "gowalla",
         "--path",
-        "D:\\课件、讲义\\大三上\\机器学习\\期末大作业-论文复现\\复现工作区\\SimRec\\Datasets",
+        "复现工作区\\SimRec\\Datasets",
         "--random_seed",
         "42",
         "--gpu",
@@ -175,7 +175,7 @@
         "--l3_ii",
         "1.0",
         "--teacher_path",
-        "D:\\课件、讲义\\大三上\\机器学习\\期末大作业-论文复现\\复现工作区\\ReChorus_SimRec\\runs\\core_teacher_gowalla_s42\\best.pt",
+        "复现工作区\\ReChorus_SimRec\\runs\\core_teacher_gowalla_s42\\best.pt",
         "--sphere_mode",
         "0",
         "--l1_min_ratio",
@@ -189,9 +189,9 @@
         "--gated_mlp",
         "0",
         "--model_path",
-        "D:\\课件、讲义\\大三上\\机器学习\\期末大作业-论文复现\\复现工作区\\ReChorus_SimRec\\runs\\pilot_simrecadg_puregate_gowalla_s42\\best.pt",
+        "复现工作区\\ReChorus_SimRec\\runs\\pilot_simrecadg_puregate_gowalla_s42\\best.pt",
         "--log_file",
-        "D:\\课件、讲义\\大三上\\机器学习\\期末大作业-论文复现\\复现工作区\\ReChorus_SimRec\\runs\\pilot_simrecadg_puregate_gowalla_s42\\training.log"
+        "复现工作区\\ReChorus_SimRec\\runs\\pilot_simrecadg_puregate_gowalla_s42\\training.log"
       ]
     },
     {
@@ -207,7 +207,7 @@
         "--random_seed",
         "42",
         "--teacher_path",
-        "D:\\课件、讲义\\大三上\\机器学习\\期末大作业-论文复现\\复现工作区\\ReChorus_SimRec\\runs\\faithful_teacher_ml1m_s42\\best.pt",
+        "复现工作区\\ReChorus_SimRec\\runs\\faithful_teacher_ml1m_s42\\best.pt",
         "--distill_batch",
         "100000",
         "--gpu",
@@ -243,9 +243,9 @@
         "--gated_mlp",
         "0",
         "--model_path",
-        "D:\\课件、讲义\\大三上\\机器学习\\期末大作业-论文复现\\复现工作区\\ReChorus_SimRec\\runs\\pilot_simrecadg_puregate_ml1m_s42\\best.pt",
+        "复现工作区\\ReChorus_SimRec\\runs\\pilot_simrecadg_puregate_ml1m_s42\\best.pt",
         "--log_file",
-        "D:\\课件、讲义\\大三上\\机器学习\\期末大作业-论文复现\\复现工作区\\ReChorus_SimRec\\runs\\pilot_simrecadg_puregate_ml1m_s42\\training.log"
+        "复现工作区\\ReChorus_SimRec\\runs\\pilot_simrecadg_puregate_ml1m_s42\\training.log"
       ]
     },
     {
@@ -257,7 +257,7 @@
         "--dataset",
         "amazon",
         "--path",
-        "D:\\课件、讲义\\大三上\\机器学习\\期末大作业-论文复现\\复现工作区\\SimRec\\Datasets",
+        "复现工作区\\SimRec\\Datasets",
         "--random_seed",
         "42",
         "--gpu",
@@ -325,7 +325,7 @@
         "--l3_ii",
         "1.0",
         "--teacher_path",
-        "D:\\课件、讲义\\大三上\\机器学习\\期末大作业-论文复现\\复现工作区\\ReChorus_SimRec\\runs\\core_teacher_amazon_s42\\best.pt",
+        "复现工作区\\ReChorus_SimRec\\runs\\core_teacher_amazon_s42\\best.pt",
         "--sphere_mode",
         "0",
         "--l1_min_ratio",
@@ -339,9 +339,9 @@
         "--gated_mlp",
         "0",
         "--model_path",
-        "D:\\课件、讲义\\大三上\\机器学习\\期末大作业-论文复现\\复现工作区\\ReChorus_SimRec\\runs\\pilot_simrecadg_puregate_amazon_s42\\best.pt",
+        "复现工作区\\ReChorus_SimRec\\runs\\pilot_simrecadg_puregate_amazon_s42\\best.pt",
         "--log_file",
-        "D:\\课件、讲义\\大三上\\机器学习\\期末大作业-论文复现\\复现工作区\\ReChorus_SimRec\\runs\\pilot_simrecadg_puregate_amazon_s42\\training.log"
+        "复现工作区\\ReChorus_SimRec\\runs\\pilot_simrecadg_puregate_amazon_s42\\training.log"
       ]
     },
     {
@@ -357,7 +357,7 @@
         "--random_seed",
         "42",
         "--teacher_path",
-        "D:\\课件、讲义\\大三上\\机器学习\\期末大作业-论文复现\\复现工作区\\ReChorus_SimRec\\runs\\faithful_teacher_grocery_s42\\best.pt",
+        "复现工作区\\ReChorus_SimRec\\runs\\faithful_teacher_grocery_s42\\best.pt",
         "--distill_batch",
         "100000",
         "--gpu",
@@ -397,9 +397,9 @@
         "--gated_mlp",
         "0",
         "--model_path",
-        "D:\\课件、讲义\\大三上\\机器学习\\期末大作业-论文复现\\复现工作区\\ReChorus_SimRec\\runs\\adg_v2_grocery_s42\\best.pt",
+        "复现工作区\\ReChorus_SimRec\\runs\\adg_v2_grocery_s42\\best.pt",
         "--log_file",
-        "D:\\课件、讲义\\大三上\\机器学习\\期末大作业-论文复现\\复现工作区\\ReChorus_SimRec\\runs\\adg_v2_grocery_s42\\training.log"
+        "复现工作区\\ReChorus_SimRec\\runs\\adg_v2_grocery_s42\\training.log"
       ]
     },
     {
@@ -411,7 +411,7 @@
         "--dataset",
         "yelp",
         "--path",
-        "D:\\课件、讲义\\大三上\\机器学习\\期末大作业-论文复现\\复现工作区\\SimRec\\Datasets",
+        "复现工作区\\SimRec\\Datasets",
         "--random_seed",
         "42",
         "--gpu",
@@ -479,7 +479,7 @@
         "--l3_ii",
         "1.0",
         "--teacher_path",
-        "D:\\课件、讲义\\大三上\\机器学习\\期末大作业-论文复现\\复现工作区\\ReChorus_SimRec\\runs\\core_teacher_yelp_s42\\best.pt",
+        "复现工作区\\ReChorus_SimRec\\runs\\core_teacher_yelp_s42\\best.pt",
         "--sphere_mode",
         "0",
         "--surpass_beta",
@@ -497,9 +497,9 @@
         "--gated_mlp",
         "0",
         "--model_path",
-        "D:\\课件、讲义\\大三上\\机器学习\\期末大作业-论文复现\\复现工作区\\ReChorus_SimRec\\runs\\adg_v2_yelp_s42\\best.pt",
+        "复现工作区\\ReChorus_SimRec\\runs\\adg_v2_yelp_s42\\best.pt",
         "--log_file",
-        "D:\\课件、讲义\\大三上\\机器学习\\期末大作业-论文复现\\复现工作区\\ReChorus_SimRec\\runs\\adg_v2_yelp_s42\\training.log"
+        "复现工作区\\ReChorus_SimRec\\runs\\adg_v2_yelp_s42\\training.log"
       ]
     },
     {
@@ -511,7 +511,7 @@
         "--dataset",
         "gowalla",
         "--path",
-        "D:\\课件、讲义\\大三上\\机器学习\\期末大作业-论文复现\\复现工作区\\SimRec\\Datasets",
+        "复现工作区\\SimRec\\Datasets",
         "--random_seed",
         "42",
         "--gpu",
@@ -579,7 +579,7 @@
         "--l3_ii",
         "1.0",
         "--teacher_path",
-        "D:\\课件、讲义\\大三上\\机器学习\\期末大作业-论文复现\\复现工作区\\ReChorus_SimRec\\runs\\core_teacher_gowalla_s42\\best.pt",
+        "复现工作区\\ReChorus_SimRec\\runs\\core_teacher_gowalla_s42\\best.pt",
         "--sphere_mode",
         "0",
         "--surpass_beta",
@@ -597,9 +597,9 @@
         "--gated_mlp",
         "0",
         "--model_path",
-        "D:\\课件、讲义\\大三上\\机器学习\\期末大作业-论文复现\\复现工作区\\ReChorus_SimRec\\runs\\adg_v2_gowalla_s42\\best.pt",
+        "复现工作区\\ReChorus_SimRec\\runs\\adg_v2_gowalla_s42\\best.pt",
         "--log_file",
-        "D:\\课件、讲义\\大三上\\机器学习\\期末大作业-论文复现\\复现工作区\\ReChorus_SimRec\\runs\\adg_v2_gowalla_s42\\training.log"
+        "复现工作区\\ReChorus_SimRec\\runs\\adg_v2_gowalla_s42\\training.log"
       ]
     },
     {
@@ -615,7 +615,7 @@
         "--random_seed",
         "42",
         "--teacher_path",
-        "D:\\课件、讲义\\大三上\\机器学习\\期末大作业-论文复现\\复现工作区\\ReChorus_SimRec\\runs\\faithful_teacher_ml1m_s42\\best.pt",
+        "复现工作区\\ReChorus_SimRec\\runs\\faithful_teacher_ml1m_s42\\best.pt",
         "--distill_batch",
         "100000",
         "--gpu",
@@ -655,9 +655,9 @@
         "--gated_mlp",
         "0",
         "--model_path",
-        "D:\\课件、讲义\\大三上\\机器学习\\期末大作业-论文复现\\复现工作区\\ReChorus_SimRec\\runs\\adg_v2_ml1m_s42\\best.pt",
+        "复现工作区\\ReChorus_SimRec\\runs\\adg_v2_ml1m_s42\\best.pt",
         "--log_file",
-        "D:\\课件、讲义\\大三上\\机器学习\\期末大作业-论文复现\\复现工作区\\ReChorus_SimRec\\runs\\adg_v2_ml1m_s42\\training.log"
+        "复现工作区\\ReChorus_SimRec\\runs\\adg_v2_ml1m_s42\\training.log"
       ]
     },
     {
@@ -669,7 +669,7 @@
         "--dataset",
         "amazon",
         "--path",
-        "D:\\课件、讲义\\大三上\\机器学习\\期末大作业-论文复现\\复现工作区\\SimRec\\Datasets",
+        "复现工作区\\SimRec\\Datasets",
         "--random_seed",
         "42",
         "--gpu",
@@ -737,7 +737,7 @@
         "--l3_ii",
         "1.0",
         "--teacher_path",
-        "D:\\课件、讲义\\大三上\\机器学习\\期末大作业-论文复现\\复现工作区\\ReChorus_SimRec\\runs\\core_teacher_amazon_s42\\best.pt",
+        "复现工作区\\ReChorus_SimRec\\runs\\core_teacher_amazon_s42\\best.pt",
         "--sphere_mode",
         "0",
         "--surpass_beta",
@@ -755,9 +755,9 @@
         "--gated_mlp",
         "0",
         "--model_path",
-        "D:\\课件、讲义\\大三上\\机器学习\\期末大作业-论文复现\\复现工作区\\ReChorus_SimRec\\runs\\adg_v2_amazon_s42\\best.pt",
+        "复现工作区\\ReChorus_SimRec\\runs\\adg_v2_amazon_s42\\best.pt",
         "--log_file",
-        "D:\\课件、讲义\\大三上\\机器学习\\期末大作业-论文复现\\复现工作区\\ReChorus_SimRec\\runs\\adg_v2_amazon_s42\\training.log"
+        "复现工作区\\ReChorus_SimRec\\runs\\adg_v2_amazon_s42\\training.log"
       ]
     },
     {
@@ -773,7 +773,7 @@
         "--random_seed",
         "43",
         "--teacher_path",
-        "D:\\课件、讲义\\大三上\\机器学习\\期末大作业-论文复现\\复现工作区\\ReChorus_SimRec\\runs\\faithful_teacher_grocery_s42\\best.pt",
+        "复现工作区\\ReChorus_SimRec\\runs\\faithful_teacher_grocery_s42\\best.pt",
         "--distill_batch",
         "100000",
         "--gpu",
@@ -813,9 +813,9 @@
         "--gated_mlp",
         "0",
         "--model_path",
-        "D:\\课件、讲义\\大三上\\机器学习\\期末大作业-论文复现\\复现工作区\\ReChorus_SimRec\\runs\\adg_v2_grocery_s43\\best.pt",
+        "复现工作区\\ReChorus_SimRec\\runs\\adg_v2_grocery_s43\\best.pt",
         "--log_file",
-        "D:\\课件、讲义\\大三上\\机器学习\\期末大作业-论文复现\\复现工作区\\ReChorus_SimRec\\runs\\adg_v2_grocery_s43\\training.log"
+        "复现工作区\\ReChorus_SimRec\\runs\\adg_v2_grocery_s43\\training.log"
       ]
     },
     {
@@ -831,7 +831,7 @@
         "--random_seed",
         "44",
         "--teacher_path",
-        "D:\\课件、讲义\\大三上\\机器学习\\期末大作业-论文复现\\复现工作区\\ReChorus_SimRec\\runs\\faithful_teacher_grocery_s42\\best.pt",
+        "复现工作区\\ReChorus_SimRec\\runs\\faithful_teacher_grocery_s42\\best.pt",
         "--distill_batch",
         "100000",
         "--gpu",
@@ -871,9 +871,9 @@
         "--gated_mlp",
         "0",
         "--model_path",
-        "D:\\课件、讲义\\大三上\\机器学习\\期末大作业-论文复现\\复现工作区\\ReChorus_SimRec\\runs\\adg_v2_grocery_s44\\best.pt",
+        "复现工作区\\ReChorus_SimRec\\runs\\adg_v2_grocery_s44\\best.pt",
         "--log_file",
-        "D:\\课件、讲义\\大三上\\机器学习\\期末大作业-论文复现\\复现工作区\\ReChorus_SimRec\\runs\\adg_v2_grocery_s44\\training.log"
+        "复现工作区\\ReChorus_SimRec\\runs\\adg_v2_grocery_s44\\training.log"
       ]
     },
     {
@@ -885,7 +885,7 @@
         "--dataset",
         "yelp",
         "--path",
-        "D:\\课件、讲义\\大三上\\机器学习\\期末大作业-论文复现\\复现工作区\\SimRec\\Datasets",
+        "复现工作区\\SimRec\\Datasets",
         "--random_seed",
         "43",
         "--gpu",
@@ -953,7 +953,7 @@
         "--l3_ii",
         "1.0",
         "--teacher_path",
-        "D:\\课件、讲义\\大三上\\机器学习\\期末大作业-论文复现\\复现工作区\\ReChorus_SimRec\\runs\\core_teacher_yelp_s42\\best.pt",
+        "复现工作区\\ReChorus_SimRec\\runs\\core_teacher_yelp_s42\\best.pt",
         "--sphere_mode",
         "0",
         "--surpass_beta",
@@ -971,9 +971,9 @@
         "--gated_mlp",
         "0",
         "--model_path",
-        "D:\\课件、讲义\\大三上\\机器学习\\期末大作业-论文复现\\复现工作区\\ReChorus_SimRec\\runs\\adg_v2_yelp_s43\\best.pt",
+        "复现工作区\\ReChorus_SimRec\\runs\\adg_v2_yelp_s43\\best.pt",
         "--log_file",
-        "D:\\课件、讲义\\大三上\\机器学习\\期末大作业-论文复现\\复现工作区\\ReChorus_SimRec\\runs\\adg_v2_yelp_s43\\training.log"
+        "复现工作区\\ReChorus_SimRec\\runs\\adg_v2_yelp_s43\\training.log"
       ]
     },
     {
@@ -985,7 +985,7 @@
         "--dataset",
         "yelp",
         "--path",
-        "D:\\课件、讲义\\大三上\\机器学习\\期末大作业-论文复现\\复现工作区\\SimRec\\Datasets",
+        "复现工作区\\SimRec\\Datasets",
         "--random_seed",
         "44",
         "--gpu",
@@ -1053,7 +1053,7 @@
         "--l3_ii",
         "1.0",
         "--teacher_path",
-        "D:\\课件、讲义\\大三上\\机器学习\\期末大作业-论文复现\\复现工作区\\ReChorus_SimRec\\runs\\core_teacher_yelp_s42\\best.pt",
+        "复现工作区\\ReChorus_SimRec\\runs\\core_teacher_yelp_s42\\best.pt",
         "--sphere_mode",
         "0",
         "--surpass_beta",
@@ -1071,9 +1071,9 @@
         "--gated_mlp",
         "0",
         "--model_path",
-        "D:\\课件、讲义\\大三上\\机器学习\\期末大作业-论文复现\\复现工作区\\ReChorus_SimRec\\runs\\adg_v2_yelp_s44\\best.pt",
+        "复现工作区\\ReChorus_SimRec\\runs\\adg_v2_yelp_s44\\best.pt",
         "--log_file",
-        "D:\\课件、讲义\\大三上\\机器学习\\期末大作业-论文复现\\复现工作区\\ReChorus_SimRec\\runs\\adg_v2_yelp_s44\\training.log"
+        "复现工作区\\ReChorus_SimRec\\runs\\adg_v2_yelp_s44\\training.log"
       ]
     },
     {
@@ -1085,7 +1085,7 @@
         "--dataset",
         "gowalla",
         "--path",
-        "D:\\课件、讲义\\大三上\\机器学习\\期末大作业-论文复现\\复现工作区\\SimRec\\Datasets",
+        "复现工作区\\SimRec\\Datasets",
         "--random_seed",
         "43",
         "--gpu",
@@ -1153,7 +1153,7 @@
         "--l3_ii",
         "1.0",
         "--teacher_path",
-        "D:\\课件、讲义\\大三上\\机器学习\\期末大作业-论文复现\\复现工作区\\ReChorus_SimRec\\runs\\core_teacher_gowalla_s42\\best.pt",
+        "复现工作区\\ReChorus_SimRec\\runs\\core_teacher_gowalla_s42\\best.pt",
         "--sphere_mode",
         "0",
         "--surpass_beta",
@@ -1171,9 +1171,9 @@
         "--gated_mlp",
         "0",
         "--model_path",
-        "D:\\课件、讲义\\大三上\\机器学习\\期末大作业-论文复现\\复现工作区\\ReChorus_SimRec\\runs\\adg_v2_gowalla_s43\\best.pt",
+        "复现工作区\\ReChorus_SimRec\\runs\\adg_v2_gowalla_s43\\best.pt",
         "--log_file",
-        "D:\\课件、讲义\\大三上\\机器学习\\期末大作业-论文复现\\复现工作区\\ReChorus_SimRec\\runs\\adg_v2_gowalla_s43\\training.log"
+        "复现工作区\\ReChorus_SimRec\\runs\\adg_v2_gowalla_s43\\training.log"
       ]
     },
     {
@@ -1185,7 +1185,7 @@
         "--dataset",
         "gowalla",
         "--path",
-        "D:\\课件、讲义\\大三上\\机器学习\\期末大作业-论文复现\\复现工作区\\SimRec\\Datasets",
+        "复现工作区\\SimRec\\Datasets",
         "--random_seed",
         "44",
         "--gpu",
@@ -1253,7 +1253,7 @@
         "--l3_ii",
         "1.0",
         "--teacher_path",
-        "D:\\课件、讲义\\大三上\\机器学习\\期末大作业-论文复现\\复现工作区\\ReChorus_SimRec\\runs\\core_teacher_gowalla_s42\\best.pt",
+        "复现工作区\\ReChorus_SimRec\\runs\\core_teacher_gowalla_s42\\best.pt",
         "--sphere_mode",
         "0",
         "--surpass_beta",
@@ -1271,9 +1271,9 @@
         "--gated_mlp",
         "0",
         "--model_path",
-        "D:\\课件、讲义\\大三上\\机器学习\\期末大作业-论文复现\\复现工作区\\ReChorus_SimRec\\runs\\adg_v2_gowalla_s44\\best.pt",
+        "复现工作区\\ReChorus_SimRec\\runs\\adg_v2_gowalla_s44\\best.pt",
         "--log_file",
-        "D:\\课件、讲义\\大三上\\机器学习\\期末大作业-论文复现\\复现工作区\\ReChorus_SimRec\\runs\\adg_v2_gowalla_s44\\training.log"
+        "复现工作区\\ReChorus_SimRec\\runs\\adg_v2_gowalla_s44\\training.log"
       ]
     },
     {
@@ -1289,7 +1289,7 @@
         "--random_seed",
         "43",
         "--teacher_path",
-        "D:\\课件、讲义\\大三上\\机器学习\\期末大作业-论文复现\\复现工作区\\ReChorus_SimRec\\runs\\faithful_teacher_ml1m_s42\\best.pt",
+        "复现工作区\\ReChorus_SimRec\\runs\\faithful_teacher_ml1m_s42\\best.pt",
         "--distill_batch",
         "100000",
         "--gpu",
@@ -1329,9 +1329,9 @@
         "--gated_mlp",
         "0",
         "--model_path",
-        "D:\\课件、讲义\\大三上\\机器学习\\期末大作业-论文复现\\复现工作区\\ReChorus_SimRec\\runs\\adg_v2_ml1m_s43\\best.pt",
+        "复现工作区\\ReChorus_SimRec\\runs\\adg_v2_ml1m_s43\\best.pt",
         "--log_file",
-        "D:\\课件、讲义\\大三上\\机器学习\\期末大作业-论文复现\\复现工作区\\ReChorus_SimRec\\runs\\adg_v2_ml1m_s43\\training.log"
+        "复现工作区\\ReChorus_SimRec\\runs\\adg_v2_ml1m_s43\\training.log"
       ]
     },
     {
@@ -1347,7 +1347,7 @@
         "--random_seed",
         "44",
         "--teacher_path",
-        "D:\\课件、讲义\\大三上\\机器学习\\期末大作业-论文复现\\复现工作区\\ReChorus_SimRec\\runs\\faithful_teacher_ml1m_s42\\best.pt",
+        "复现工作区\\ReChorus_SimRec\\runs\\faithful_teacher_ml1m_s42\\best.pt",
         "--distill_batch",
         "100000",
         "--gpu",
@@ -1387,9 +1387,9 @@
         "--gated_mlp",
         "0",
         "--model_path",
-        "D:\\课件、讲义\\大三上\\机器学习\\期末大作业-论文复现\\复现工作区\\ReChorus_SimRec\\runs\\adg_v2_ml1m_s44\\best.pt",
+        "复现工作区\\ReChorus_SimRec\\runs\\adg_v2_ml1m_s44\\best.pt",
         "--log_file",
-        "D:\\课件、讲义\\大三上\\机器学习\\期末大作业-论文复现\\复现工作区\\ReChorus_SimRec\\runs\\adg_v2_ml1m_s44\\training.log"
+        "复现工作区\\ReChorus_SimRec\\runs\\adg_v2_ml1m_s44\\training.log"
       ]
     },
     {
@@ -1405,7 +1405,7 @@
         "--random_seed",
         "42",
         "--teacher_path",
-        "D:\\课件、讲义\\大三上\\机器学习\\期末大作业-论文复现\\复现工作区\\ReChorus_SimRec\\runs\\faithful_teacher_grocery_s42\\best.pt",
+        "复现工作区\\ReChorus_SimRec\\runs\\faithful_teacher_grocery_s42\\best.pt",
         "--distill_batch",
         "100000",
         "--gpu",
@@ -1445,9 +1445,9 @@
         "--gated_mlp",
         "0",
         "--model_path",
-        "D:\\课件、讲义\\大三上\\机器学习\\期末大作业-论文复现\\复现工作区\\ReChorus_SimRec\\runs\\adg_v2_only_surpass_grocery_s42\\best.pt",
+        "复现工作区\\ReChorus_SimRec\\runs\\adg_v2_only_surpass_grocery_s42\\best.pt",
         "--log_file",
-        "D:\\课件、讲义\\大三上\\机器学习\\期末大作业-论文复现\\复现工作区\\ReChorus_SimRec\\runs\\adg_v2_only_surpass_grocery_s42\\training.log"
+        "复现工作区\\ReChorus_SimRec\\runs\\adg_v2_only_surpass_grocery_s42\\training.log"
       ]
     },
     {
@@ -1459,7 +1459,7 @@
         "--dataset",
         "yelp",
         "--path",
-        "D:\\课件、讲义\\大三上\\机器学习\\期末大作业-论文复现\\复现工作区\\SimRec\\Datasets",
+        "复现工作区\\SimRec\\Datasets",
         "--random_seed",
         "42",
         "--gpu",
@@ -1527,7 +1527,7 @@
         "--l3_ii",
         "1.0",
         "--teacher_path",
-        "D:\\课件、讲义\\大三上\\机器学习\\期末大作业-论文复现\\复现工作区\\ReChorus_SimRec\\runs\\core_teacher_yelp_s42\\best.pt",
+        "复现工作区\\ReChorus_SimRec\\runs\\core_teacher_yelp_s42\\best.pt",
         "--sphere_mode",
         "0",
         "--surpass_beta",
@@ -1545,9 +1545,9 @@
         "--gated_mlp",
         "0",
         "--model_path",
-        "D:\\课件、讲义\\大三上\\机器学习\\期末大作业-论文复现\\复现工作区\\ReChorus_SimRec\\runs\\adg_v2_only_surpass_yelp_s42\\best.pt",
+        "复现工作区\\ReChorus_SimRec\\runs\\adg_v2_only_surpass_yelp_s42\\best.pt",
         "--log_file",
-        "D:\\课件、讲义\\大三上\\机器学习\\期末大作业-论文复现\\复现工作区\\ReChorus_SimRec\\runs\\adg_v2_only_surpass_yelp_s42\\training.log"
+        "复现工作区\\ReChorus_SimRec\\runs\\adg_v2_only_surpass_yelp_s42\\training.log"
       ]
     },
     {
@@ -1559,7 +1559,7 @@
         "--dataset",
         "gowalla",
         "--path",
-        "D:\\课件、讲义\\大三上\\机器学习\\期末大作业-论文复现\\复现工作区\\SimRec\\Datasets",
+        "复现工作区\\SimRec\\Datasets",
         "--random_seed",
         "42",
         "--gpu",
@@ -1627,7 +1627,7 @@
         "--l3_ii",
         "1.0",
         "--teacher_path",
-        "D:\\课件、讲义\\大三上\\机器学习\\期末大作业-论文复现\\复现工作区\\ReChorus_SimRec\\runs\\core_teacher_gowalla_s42\\best.pt",
+        "复现工作区\\ReChorus_SimRec\\runs\\core_teacher_gowalla_s42\\best.pt",
         "--sphere_mode",
         "0",
         "--surpass_beta",
@@ -1645,9 +1645,9 @@
         "--gated_mlp",
         "0",
         "--model_path",
-        "D:\\课件、讲义\\大三上\\机器学习\\期末大作业-论文复现\\复现工作区\\ReChorus_SimRec\\runs\\adg_v2_only_surpass_gowalla_s42\\best.pt",
+        "复现工作区\\ReChorus_SimRec\\runs\\adg_v2_only_surpass_gowalla_s42\\best.pt",
         "--log_file",
-        "D:\\课件、讲义\\大三上\\机器学习\\期末大作业-论文复现\\复现工作区\\ReChorus_SimRec\\runs\\adg_v2_only_surpass_gowalla_s42\\training.log"
+        "复现工作区\\ReChorus_SimRec\\runs\\adg_v2_only_surpass_gowalla_s42\\training.log"
       ]
     },
     {
@@ -1663,7 +1663,7 @@
         "--random_seed",
         "42",
         "--teacher_path",
-        "D:\\课件、讲义\\大三上\\机器学习\\期末大作业-论文复现\\复现工作区\\ReChorus_SimRec\\runs\\faithful_teacher_ml1m_s42\\best.pt",
+        "复现工作区\\ReChorus_SimRec\\runs\\faithful_teacher_ml1m_s42\\best.pt",
         "--distill_batch",
         "100000",
         "--gpu",
@@ -1703,9 +1703,9 @@
         "--gated_mlp",
         "0",
         "--model_path",
-        "D:\\课件、讲义\\大三上\\机器学习\\期末大作业-论文复现\\复现工作区\\ReChorus_SimRec\\runs\\adg_v2_only_surpass_ml1m_s42\\best.pt",
+        "复现工作区\\ReChorus_SimRec\\runs\\adg_v2_only_surpass_ml1m_s42\\best.pt",
         "--log_file",
-        "D:\\课件、讲义\\大三上\\机器学习\\期末大作业-论文复现\\复现工作区\\ReChorus_SimRec\\runs\\adg_v2_only_surpass_ml1m_s42\\training.log"
+        "复现工作区\\ReChorus_SimRec\\runs\\adg_v2_only_surpass_ml1m_s42\\training.log"
       ]
     },
     {
@@ -1721,7 +1721,7 @@
         "--random_seed",
         "42",
         "--teacher_path",
-        "D:\\课件、讲义\\大三上\\机器学习\\期末大作业-论文复现\\复现工作区\\ReChorus_SimRec\\runs\\faithful_teacher_grocery_s42\\best.pt",
+        "复现工作区\\ReChorus_SimRec\\runs\\faithful_teacher_grocery_s42\\best.pt",
         "--distill_batch",
         "100000",
         "--gpu",
@@ -1761,9 +1761,9 @@
         "--gated_mlp",
         "0",
         "--model_path",
-        "D:\\课件、讲义\\大三上\\机器学习\\期末大作业-论文复现\\复现工作区\\ReChorus_SimRec\\runs\\adg_v2_only_frontier_grocery_s42\\best.pt",
+        "复现工作区\\ReChorus_SimRec\\runs\\adg_v2_only_frontier_grocery_s42\\best.pt",
         "--log_file",
-        "D:\\课件、讲义\\大三上\\机器学习\\期末大作业-论文复现\\复现工作区\\ReChorus_SimRec\\runs\\adg_v2_only_frontier_grocery_s42\\training.log"
+        "复现工作区\\ReChorus_SimRec\\runs\\adg_v2_only_frontier_grocery_s42\\training.log"
       ]
     },
     {
@@ -1775,7 +1775,7 @@
         "--dataset",
         "yelp",
         "--path",
-        "D:\\课件、讲义\\大三上\\机器学习\\期末大作业-论文复现\\复现工作区\\SimRec\\Datasets",
+        "复现工作区\\SimRec\\Datasets",
         "--random_seed",
         "42",
         "--gpu",
@@ -1843,7 +1843,7 @@
         "--l3_ii",
         "1.0",
         "--teacher_path",
-        "D:\\课件、讲义\\大三上\\机器学习\\期末大作业-论文复现\\复现工作区\\ReChorus_SimRec\\runs\\core_teacher_yelp_s42\\best.pt",
+        "复现工作区\\ReChorus_SimRec\\runs\\core_teacher_yelp_s42\\best.pt",
         "--sphere_mode",
         "0",
         "--surpass_beta",
@@ -1861,9 +1861,9 @@
         "--gated_mlp",
         "0",
         "--model_path",
-        "D:\\课件、讲义\\大三上\\机器学习\\期末大作业-论文复现\\复现工作区\\ReChorus_SimRec\\runs\\adg_v2_only_frontier_yelp_s42\\best.pt",
+        "复现工作区\\ReChorus_SimRec\\runs\\adg_v2_only_frontier_yelp_s42\\best.pt",
         "--log_file",
-        "D:\\课件、讲义\\大三上\\机器学习\\期末大作业-论文复现\\复现工作区\\ReChorus_SimRec\\runs\\adg_v2_only_frontier_yelp_s42\\training.log"
+        "复现工作区\\ReChorus_SimRec\\runs\\adg_v2_only_frontier_yelp_s42\\training.log"
       ]
     },
     {
@@ -1875,7 +1875,7 @@
         "--dataset",
         "gowalla",
         "--path",
-        "D:\\课件、讲义\\大三上\\机器学习\\期末大作业-论文复现\\复现工作区\\SimRec\\Datasets",
+        "复现工作区\\SimRec\\Datasets",
         "--random_seed",
         "42",
         "--gpu",
@@ -1943,7 +1943,7 @@
         "--l3_ii",
         "1.0",
         "--teacher_path",
-        "D:\\课件、讲义\\大三上\\机器学习\\期末大作业-论文复现\\复现工作区\\ReChorus_SimRec\\runs\\core_teacher_gowalla_s42\\best.pt",
+        "复现工作区\\ReChorus_SimRec\\runs\\core_teacher_gowalla_s42\\best.pt",
         "--sphere_mode",
         "0",
         "--surpass_beta",
@@ -1961,9 +1961,9 @@
         "--gated_mlp",
         "0",
         "--model_path",
-        "D:\\课件、讲义\\大三上\\机器学习\\期末大作业-论文复现\\复现工作区\\ReChorus_SimRec\\runs\\adg_v2_only_frontier_gowalla_s42\\best.pt",
+        "复现工作区\\ReChorus_SimRec\\runs\\adg_v2_only_frontier_gowalla_s42\\best.pt",
         "--log_file",
-        "D:\\课件、讲义\\大三上\\机器学习\\期末大作业-论文复现\\复现工作区\\ReChorus_SimRec\\runs\\adg_v2_only_frontier_gowalla_s42\\training.log"
+        "复现工作区\\ReChorus_SimRec\\runs\\adg_v2_only_frontier_gowalla_s42\\training.log"
       ]
     },
     {
@@ -1979,7 +1979,7 @@
         "--random_seed",
         "42",
         "--teacher_path",
-        "D:\\课件、讲义\\大三上\\机器学习\\期末大作业-论文复现\\复现工作区\\ReChorus_SimRec\\runs\\faithful_teacher_ml1m_s42\\best.pt",
+        "复现工作区\\ReChorus_SimRec\\runs\\faithful_teacher_ml1m_s42\\best.pt",
         "--distill_batch",
         "100000",
         "--gpu",
@@ -2019,9 +2019,9 @@
         "--gated_mlp",
         "0",
         "--model_path",
-        "D:\\课件、讲义\\大三上\\机器学习\\期末大作业-论文复现\\复现工作区\\ReChorus_SimRec\\runs\\adg_v2_only_frontier_ml1m_s42\\best.pt",
+        "复现工作区\\ReChorus_SimRec\\runs\\adg_v2_only_frontier_ml1m_s42\\best.pt",
         "--log_file",
-        "D:\\课件、讲义\\大三上\\机器学习\\期末大作业-论文复现\\复现工作区\\ReChorus_SimRec\\runs\\adg_v2_only_frontier_ml1m_s42\\training.log"
+        "复现工作区\\ReChorus_SimRec\\runs\\adg_v2_only_frontier_ml1m_s42\\training.log"
       ]
     },
     {
@@ -2033,7 +2033,7 @@
         "--dataset",
         "amazon",
         "--path",
-        "D:\\课件、讲义\\大三上\\机器学习\\期末大作业-论文复现\\复现工作区\\SimRec\\Datasets",
+        "复现工作区\\SimRec\\Datasets",
         "--random_seed",
         "43",
         "--gpu",
@@ -2101,7 +2101,7 @@
         "--l3_ii",
         "1.0",
         "--teacher_path",
-        "D:\\课件、讲义\\大三上\\机器学习\\期末大作业-论文复现\\复现工作区\\ReChorus_SimRec\\runs\\core_teacher_amazon_s42\\best.pt",
+        "复现工作区\\ReChorus_SimRec\\runs\\core_teacher_amazon_s42\\best.pt",
         "--sphere_mode",
         "0",
         "--surpass_beta",
@@ -2119,9 +2119,9 @@
         "--gated_mlp",
         "0",
         "--model_path",
-        "D:\\课件、讲义\\大三上\\机器学习\\期末大作业-论文复现\\复现工作区\\ReChorus_SimRec\\runs\\adg_v2_amazon_s43\\best.pt",
+        "复现工作区\\ReChorus_SimRec\\runs\\adg_v2_amazon_s43\\best.pt",
         "--log_file",
-        "D:\\课件、讲义\\大三上\\机器学习\\期末大作业-论文复现\\复现工作区\\ReChorus_SimRec\\runs\\adg_v2_amazon_s43\\training.log"
+        "复现工作区\\ReChorus_SimRec\\runs\\adg_v2_amazon_s43\\training.log"
       ]
     },
     {
@@ -2133,7 +2133,7 @@
         "--dataset",
         "amazon",
         "--path",
-        "D:\\课件、讲义\\大三上\\机器学习\\期末大作业-论文复现\\复现工作区\\SimRec\\Datasets",
+        "复现工作区\\SimRec\\Datasets",
         "--random_seed",
         "44",
         "--gpu",
@@ -2201,7 +2201,7 @@
         "--l3_ii",
         "1.0",
         "--teacher_path",
-        "D:\\课件、讲义\\大三上\\机器学习\\期末大作业-论文复现\\复现工作区\\ReChorus_SimRec\\runs\\core_teacher_amazon_s42\\best.pt",
+        "复现工作区\\ReChorus_SimRec\\runs\\core_teacher_amazon_s42\\best.pt",
         "--sphere_mode",
         "0",
         "--surpass_beta",
@@ -2219,9 +2219,9 @@
         "--gated_mlp",
         "0",
         "--model_path",
-        "D:\\课件、讲义\\大三上\\机器学习\\期末大作业-论文复现\\复现工作区\\ReChorus_SimRec\\runs\\adg_v2_amazon_s44\\best.pt",
+        "复现工作区\\ReChorus_SimRec\\runs\\adg_v2_amazon_s44\\best.pt",
         "--log_file",
-        "D:\\课件、讲义\\大三上\\机器学习\\期末大作业-论文复现\\复现工作区\\ReChorus_SimRec\\runs\\adg_v2_amazon_s44\\training.log"
+        "复现工作区\\ReChorus_SimRec\\runs\\adg_v2_amazon_s44\\training.log"
       ]
     },
     {
@@ -2233,7 +2233,7 @@
         "--dataset",
         "amazon",
         "--path",
-        "D:\\课件、讲义\\大三上\\机器学习\\期末大作业-论文复现\\复现工作区\\SimRec\\Datasets",
+        "复现工作区\\SimRec\\Datasets",
         "--random_seed",
         "42",
         "--gpu",
@@ -2301,7 +2301,7 @@
         "--l3_ii",
         "1.0",
         "--teacher_path",
-        "D:\\课件、讲义\\大三上\\机器学习\\期末大作业-论文复现\\复现工作区\\ReChorus_SimRec\\runs\\core_teacher_amazon_s42\\best.pt",
+        "复现工作区\\ReChorus_SimRec\\runs\\core_teacher_amazon_s42\\best.pt",
         "--sphere_mode",
         "0",
         "--surpass_beta",
@@ -2319,9 +2319,9 @@
         "--gated_mlp",
         "0",
         "--model_path",
-        "D:\\课件、讲义\\大三上\\机器学习\\期末大作业-论文复现\\复现工作区\\ReChorus_SimRec\\runs\\adg_v2_only_surpass_amazon_s42\\best.pt",
+        "复现工作区\\ReChorus_SimRec\\runs\\adg_v2_only_surpass_amazon_s42\\best.pt",
         "--log_file",
-        "D:\\课件、讲义\\大三上\\机器学习\\期末大作业-论文复现\\复现工作区\\ReChorus_SimRec\\runs\\adg_v2_only_surpass_amazon_s42\\training.log"
+        "复现工作区\\ReChorus_SimRec\\runs\\adg_v2_only_surpass_amazon_s42\\training.log"
       ]
     },
     {
@@ -2333,7 +2333,7 @@
         "--dataset",
         "amazon",
         "--path",
-        "D:\\课件、讲义\\大三上\\机器学习\\期末大作业-论文复现\\复现工作区\\SimRec\\Datasets",
+        "复现工作区\\SimRec\\Datasets",
         "--random_seed",
         "42",
         "--gpu",
@@ -2401,7 +2401,7 @@
         "--l3_ii",
         "1.0",
         "--teacher_path",
-        "D:\\课件、讲义\\大三上\\机器学习\\期末大作业-论文复现\\复现工作区\\ReChorus_SimRec\\runs\\core_teacher_amazon_s42\\best.pt",
+        "复现工作区\\ReChorus_SimRec\\runs\\core_teacher_amazon_s42\\best.pt",
         "--sphere_mode",
         "0",
         "--surpass_beta",
@@ -2419,9 +2419,9 @@
         "--gated_mlp",
         "0",
         "--model_path",
-        "D:\\课件、讲义\\大三上\\机器学习\\期末大作业-论文复现\\复现工作区\\ReChorus_SimRec\\runs\\adg_v2_only_frontier_amazon_s42\\best.pt",
+        "复现工作区\\ReChorus_SimRec\\runs\\adg_v2_only_frontier_amazon_s42\\best.pt",
         "--log_file",
-        "D:\\课件、讲义\\大三上\\机器学习\\期末大作业-论文复现\\复现工作区\\ReChorus_SimRec\\runs\\adg_v2_only_frontier_amazon_s42\\training.log"
+        "复现工作区\\ReChorus_SimRec\\runs\\adg_v2_only_frontier_amazon_s42\\training.log"
       ]
     }
   ]

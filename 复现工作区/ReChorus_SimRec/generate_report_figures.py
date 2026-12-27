@@ -29,8 +29,139 @@ from scipy.stats import gaussian_kde
 ROOT = Path(__file__).resolve().parent
 REPORTS = ROOT / 'reports'
 RUNS = ROOT / 'runs'
+SNAPSHOT_PATH = REPORTS / 'figure_data_snapshot.json'
 OUT = REPORTS / 'final_figures'
 OUT.mkdir(parents=True, exist_ok=True)
+
+
+def _has_live_raw():
+    return (
+        RUNS.is_dir()
+        and (ROOT / '实验计划.json').is_file()
+        and (REPORTS / 'native_analysis').is_dir()
+    )
+
+
+_SNAPSHOT_CACHE = None
+
+
+def _get_snapshot():
+    """Build compact snapshot from live runs/native_analysis, or load cached snapshot."""
+    global _SNAPSHOT_CACHE
+    if _SNAPSHOT_CACHE is not None:
+        return _SNAPSHOT_CACHE
+    if not _has_live_raw():
+        if not SNAPSHOT_PATH.is_file():
+            raise FileNotFoundError(
+                f'Neither live runs/native_analysis nor {SNAPSHOT_PATH} was found.'
+            )
+        _SNAPSHOT_CACHE = read_json(SNAPSHOT_PATH)
+        return _SNAPSHOT_CACHE
+
+    # 1. fig4: 9 ablation variants x 3 datasets x 3 seeds
+    plan = read_json(ROOT / '实验计划.json')
+    variants = ['no_adaptive', 'no_l2_user', 'no_l2_item', 'no_l2',
+                'no_l3_ui', 'no_l3_uu', 'no_l3_ii', 'no_l3', 'no_l1']
+    ab_vals = {ds: {v: [] for v in variants} for ds in ('gowalla', 'yelp', 'amazon')}
+    for t in plan['tasks']:
+        if t.get('study') == 'ablation' or any(m.get('study') == 'ablation' for m in t.get('memberships', [])):
+            parts = t['name'].split('_')
+            ab_vals[parts[2]]['_'.join(parts[3:-1])].append(
+                round(float(read_json(RUNS / t['name'] / 'best.results.json')['test']['NDCG@20']), 8)
+            )
+
+    # 2. fig6: Amazon 100-epoch validation curves
+    def load_curves(tasks):
+        return [
+            [round(float(r['dev']['NDCG@20']), 6) for r in read_json(RUNS / t / 'best.last.json')]
+            for t in tasks
+        ]
+
+    t_val = float(read_json(RUNS / 'core_teacher_amazon_s42/best.results.json')['validation']['NDCG@20'])
+    fig6_data = {
+        'teacher_val_ndcg20': round(t_val, 8),
+        'teacher_curves': load_curves(['core_teacher_amazon_s42']),
+        'simrec_curves': load_curves([f'core_student_amazon_s{s}' for s in (42, 43, 44)]),
+        'no_l1_curves': load_curves([f'core_ablation_amazon_no_l1_s{s}' for s in (42, 43, 44)]),
+        'adg_v2_curves': load_curves([f'adg_v2_amazon_s{s}' for s in (42, 43, 44)]),
+    }
+
+    # 3. fig7: native MAD pairs + 4 t-SNE coordinate arrays
+    na = REPORTS / 'native_analysis'
+    mad_task_map = {
+        'gowalla': {
+            'MLP-BPR':  'core_mlpbpr_gowalla_s42',
+            'LightGCN': 'core_baseline_lightgcn_gowalla_s42',
+            'SGL':      'core_tune_sgl_gowalla_reghigh_s42',
+            'Teacher':  'core_teacher_gowalla_s42',
+            'SimRec':   'core_student_gowalla_s42',
+            'no_l3':    'core_ablation_gowalla_no_l3_s42',
+            'no_l1':    'core_ablation_gowalla_no_l1_s42',
+            'DirectAU': 'core_directau_gowalla_s42',
+        },
+        'yelp': {
+            'MLP-BPR':  'core_mlpbpr_yelp_s42',
+            'LightGCN': 'core_tune_lightgcn_yelp_reglow_s42',
+            'SGL':      'core_tune_sgl_yelp_reghigh_s42',
+            'Teacher':  'core_teacher_yelp_s42',
+            'SimRec':   'core_student_yelp_s42',
+            'no_l3':    'core_ablation_yelp_no_l3_s42',
+            'no_l1':    'core_ablation_yelp_no_l1_s42',
+            'DirectAU': 'core_directau_yelp_s42',
+        },
+        'amazon': {
+            'MLP-BPR':  'core_mlpbpr_amazon_s42',
+            'LightGCN': 'core_tune_lightgcn_amazon_reglow_s42',
+            'SGL':      'core_tune_sgl_amazon_reghigh_s42',
+            'Teacher':  'core_teacher_amazon_s42',
+            'SimRec':   'core_student_amazon_s42',
+            'no_l3':    'core_ablation_amazon_no_l3_s42',
+            'no_l1':    'core_ablation_amazon_no_l1_s42',
+            'DirectAU': 'core_directau_amazon_s42',
+        },
+    }
+    mad_data = {}
+    for ds, mapping in mad_task_map.items():
+        mad_data[ds] = {}
+        for m, task in mapping.items():
+            s = read_json(na / task / 'embedding_summary.json')
+            mad_data[ds][m] = {
+                'user': round(float(s['users']['mad']), 6),
+                'item': round(float(s['items']['mad']), 6),
+            }
+    tsne_tasks = [
+        'core_mlpbpr_amazon_s42',
+        'core_teacher_amazon_s42',
+        'core_student_amazon_s42',
+        'core_ablation_amazon_no_l3_s42',
+    ]
+    tsne_data = {}
+    for task in tsne_tasks:
+        coords = np.load(na / task / 'items_embeddings.npz')['coordinates']
+        mad_val = float(read_json(na / task / 'embedding_summary.json')['items']['mad'])
+        tsne_data[task] = {
+            'mad': round(mad_val, 6),
+            'coords': [[round(float(x), 3), round(float(y), 3)] for x, y in coords],
+        }
+
+    # 4. fig8: Amazon CUDA timing (compact, no absolute paths)
+    raw_timing = read_json(na / 'amazon_baselines_inference_timing.json')
+    timing_models = [
+        {'model': m['model'], 'task': m['task'], 'mean': m['mean'], 'sd': m['sd']}
+        for m in raw_timing['models']
+    ]
+
+    snap = {
+        'note': 'Compact snapshot extracted from verified runs/ and reports/native_analysis/ so generate_report_figures.py runs standalone without raw checkpoints.',
+        'fig4_ablation_ndcg20': ab_vals,
+        'fig6_amazon_trajectory': fig6_data,
+        'fig7_representation': {'mad': mad_data, 'tsne': tsne_data},
+        'fig8_timing_amazon': {'models': timing_models},
+    }
+    SNAPSHOT_PATH.write_text(json.dumps(snap, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+    print(f'[SAVED SNAPSHOT] {SNAPSHOT_PATH.name} ({SNAPSHOT_PATH.stat().st_size // 1024} KB)')
+    _SNAPSHOT_CACHE = snap
+    return snap
 
 # Pure-white academic paper styling (Nature / NeurIPS / WWW)
 plt.rcParams.update({
@@ -232,8 +363,8 @@ def fig2_original_benchmarks():
             ax.scatter(rm, yi, s=sz * 0.92, facecolor='#FFFFFF', edgecolor=col, marker=mk, linewidths=1.25, zorder=5)
 
             if fam in ('adg', 'simrec', 'author'):
-                ax.text(rm + rsd + xmax * 0.018, yi, f'{nm:.4f} / {rm:.4f}',
-                        va='center', ha='left', fontsize=6.7,
+                ax.text(rm + rsd + xmax * 0.028, yi, f'{nm:.4f} / {rm:.4f}',
+                        va='center', ha='left', fontsize=6.6,
                         fontweight='bold' if fam == 'adg' else 'normal',
                         color=col)
 
@@ -253,7 +384,7 @@ def fig2_original_benchmarks():
             elif r[5] == 'author':
                 tl.set_fontweight('bold'); tl.set_color(C_TEAL)
 
-        ax.set_xlim(0, xmax * 1.40)
+        ax.set_xlim(0, xmax * 1.44)
         ax.set_ylim(-0.75, ys[-1] + 0.75)
         ax.set_xlabel('测试集指标值（NDCG@20 / Recall@20）', labelpad=7)
         if ds == 'gowalla':
@@ -266,6 +397,9 @@ def fig2_original_benchmarks():
     handles = [
         Line2D([0], [0], marker='o', color='w', markerfacecolor=C_INK, markersize=7.0, label='NDCG@20（实心）'),
         Line2D([0], [0], marker='o', color='w', markerfacecolor='#FFFFFF', markeredgecolor=C_INK, markeredgewidth=1.2, markersize=6.8, label='Recall@20（空心）'),
+        Line2D([0], [0], marker='D', color='w', markerfacecolor=C_OURS, markersize=6.8, label='SimRecADG v2 (◆)'),
+        Line2D([0], [0], marker='s', color='w', markerfacecolor=C_TEAL, markersize=6.8, label='SimRec 作者教师 (■)'),
+        Line2D([0], [0], marker='^', color='w', markerfacecolor=C_INK, markersize=6.8, label='SimRecTeacher (▲)'),
         Line2D([0], [0], color=C_INK, linestyle='--', linewidth=1.0, label='原论文 NDCG@20'),
         Line2D([0], [0], color=C_INK, linestyle=':', linewidth=1.15, label='原论文 Recall@20'),
         Line2D([0], [0], color=C_OURS, lw=2.8, label='教师与 SimRec 系列'),
@@ -273,8 +407,8 @@ def fig2_original_benchmarks():
         Line2D([0], [0], color=C_BLUE, lw=2.8, label='图卷积基线'),
         Line2D([0], [0], color=C_SLATE, lw=2.8, label='非图基线'),
     ]
-    fig.legend(handles=handles, loc='lower center', ncol=4, bbox_to_anchor=(0.5, -0.075),
-               fontsize=8.3, columnspacing=1.6, handlelength=2.2)
+    fig.legend(handles=handles, loc='lower center', ncol=4, bbox_to_anchor=(0.5, -0.095),
+               fontsize=8.1, columnspacing=1.5, handlelength=2.1)
     fig.suptitle('原三数据集测试集 NDCG@20 与 Recall@20 对比（* 为新增基线）',
                  fontsize=13.0, fontweight='bold', y=1.01)
     save_fig(fig, 'fig2_original_benchmarks.png')
@@ -300,14 +434,14 @@ def fig3_supplemental_benchmarks():
 
     inset_cfg = {
         'Grocery_and_Gourmet_Food': {
-            'bounds': [0.43, 0.08, 0.53, 0.49],
+            'bounds': [0.46, 0.06, 0.50, 0.44],
             'xlim': (0.588, 0.629),
             'ylim': (0.3125, 0.3355),
             'xticks': [0.59, 0.60, 0.61, 0.62],
             'yticks': [0.315, 0.320, 0.325, 0.330],
             'outer_labels': {
                 'DirectAU(默认)': (0.004, -0.004, 'left'),
-                'BUIR(默认)':     (-0.004, -0.006, 'right'),
+                'BUIR(默认)':     (0.006, 0.000, 'left'),
             },
             'inset_labels': {
                 'DirectAU(调优)': (-0.0022, -0.0018, 'left'),
@@ -321,16 +455,16 @@ def fig3_supplemental_benchmarks():
             },
         },
         'ml-1m': {
-            'bounds': [0.45, 0.08, 0.51, 0.49],
+            'bounds': [0.06, 0.55, 0.47, 0.40],
             'xlim': (0.831, 0.846),
             'ylim': (0.434, 0.452),
             'xticks': [0.832, 0.836, 0.840, 0.844],
             'yticks': [0.436, 0.442, 0.448],
             'outer_labels': {
-                'DirectAU(默认)': (0.004, 0.003, 'left'),
-                'DirectAU(调优)': (-0.005, 0.0045, 'right'),
-                'BUIR(默认)':     (-0.004, -0.005, 'right'),
-                'BUIR(调优)':     (-0.005, 0.004, 'right'),
+                'DirectAU(默认)': (0.005, -0.004, 'left'),
+                'DirectAU(调优)': (-0.005, -0.007, 'right'),
+                'BUIR(默认)':     (0.005, -0.007, 'left'),
+                'BUIR(调优)':     (0.009, -0.005, 'left'),
             },
             'inset_labels': {
                 'LightGCN':     (0.0012, -0.0012, 'left'),
@@ -354,7 +488,7 @@ def fig3_supplemental_benchmarks():
             xlim, ylim = (0.478, 0.636), (0.238, 0.343)
             h_levels = [0.38, 0.41, 0.44]
         else:
-            xlim, ylim = (0.668, 0.862), (0.348, 0.464)
+            xlim, ylim = (0.668, 0.862), (0.348, 0.466)
             h_levels = [0.48, 0.51, 0.54, 0.57]
 
         # Whisper-light iso-harmonic-mean contours
@@ -436,14 +570,18 @@ def fig3_supplemental_benchmarks():
         ax.grid(color=C_GRID, linewidth=0.55, zorder=0)
 
     handles = [
-        Line2D([0], [0], marker='D', color='w', markerfacecolor=C_OURS, markeredgecolor='#1E293B', markersize=8.0, label='SimRecADG v2'),
-        Line2D([0], [0], marker='o', color='w', markerfacecolor=C_NAVY, markersize=7.8, label='SimRec（原版）'),
-        Line2D([0], [0], marker='X', color='w', markerfacecolor=C_AMBER, markersize=7.8, label='SimRecPlus'),
-        Line2D([0], [0], marker='P', color='w', markerfacecolor=C_INK, markersize=7.8, label='SimRecTeacher'),
+        Line2D([0], [0], marker='D', color='w', markerfacecolor=C_OURS, markeredgecolor='#1E293B', markersize=7.8, label='SimRecADG v2'),
+        Line2D([0], [0], marker='o', color='w', markerfacecolor=C_NAVY, markersize=7.6, label='SimRec（原版）'),
+        Line2D([0], [0], marker='X', color='w', markerfacecolor=C_AMBER, markersize=7.6, label='SimRecPlus'),
+        Line2D([0], [0], marker='P', color='w', markerfacecolor=C_INK, markersize=7.6, label='SimRecTeacher'),
+        Line2D([0], [0], marker='v', color='w', markerfacecolor=C_BLUE, markersize=7.4, label='LightGCN (▼)'),
+        Line2D([0], [0], marker='^', color='w', markerfacecolor=C_BLUE, markersize=7.4, label='BPRMF (▲)'),
+        Line2D([0], [0], marker='o', color='w', markerfacecolor=C_INDIGO, markersize=7.2, label='DirectAU (●)'),
+        Line2D([0], [0], marker='s', color='w', markerfacecolor=C_INDIGO, markersize=7.2, label='BUIR (■)'),
         Line2D([0], [0], color=C_INDIGO, linestyle='--', lw=1.2, label='默认 → 验证调优'),
         Line2D([0], [0], color='#94A3B8', linestyle='--', lw=0.9, label='等调和均值轮廓 (H)'),
     ]
-    fig.legend(handles=handles, loc='lower center', ncol=6, bbox_to_anchor=(0.5, -0.055), fontsize=8.1, columnspacing=1.3)
+    fig.legend(handles=handles, loc='lower center', ncol=5, bbox_to_anchor=(0.5, -0.095), fontsize=8.0, columnspacing=1.35)
     fig.suptitle('补充双数据集测试集 HR@20 与 NDCG@20 对比',
                  fontsize=13.0, fontweight='bold', y=1.01)
     save_fig(fig, 'fig3_supplemental_benchmarks.png')
@@ -453,7 +591,7 @@ def fig4_ablation_and_teacher():
     """Grouped-bracket nonlinear diverging heatmap (left) + gap-closure slopegraph (right)."""
     summ = read_json(REPORTS / 'summary_results.json')
     paper = read_json(REPORTS / 'native_paper_comparison.json')
-    plan = read_json(ROOT / '实验计划.json')
+    snap = _get_snapshot()
 
     main_ndcg = {g['dataset']: g['metrics']['NDCG@20']['mean']
                  for g in summ['groups'] if g['study'] == 'main' and g['dataset'] in ('gowalla', 'yelp', 'amazon')}
@@ -461,13 +599,7 @@ def fig4_ablation_and_teacher():
     variants = ['no_adaptive', 'no_l2_user', 'no_l2_item', 'no_l2', 'no_l3_ui', 'no_l3_uu', 'no_l3_ii', 'no_l3', 'no_l1']
     v_labels = ['固定 L3 权重（去自适应）', '去 L2-用户', '去 L2-物品', '去全部 L2（表示蒸馏）',
                 '去 L3-UI', '去 L3-UU', '去 L3-II', '去全部 L3（对比正则）', '去 L1（排序蒸馏）']
-    ab_vals = {ds: {v: [] for v in variants} for ds in ('gowalla', 'yelp', 'amazon')}
-    for t in plan['tasks']:
-        if t.get('study') == 'ablation' or any(m.get('study') == 'ablation' for m in t.get('memberships', [])):
-            parts = t['name'].split('_')
-            ab_vals[parts[2]]['_'.join(parts[3:-1])].append(
-                read_json(RUNS / t['name'] / 'best.results.json')['test']['NDCG@20']
-            )
+    ab_vals = snap['fig4_ablation_ndcg20']
 
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14.8, 6.1), gridspec_kw={'width_ratios': [1.18, 1.0], 'wspace': 0.34})
 
@@ -636,7 +768,13 @@ def fig5_adg_v2_gain_and_ablation():
         ax.spines['left'].set_visible(False)
         if idx == 0:
             ax.set_title('五数据集 3 种子对比', pad=24, fontsize=10.8)
-            ax.legend(loc='lower center', bbox_to_anchor=(0.5, 1.05), ncol=3, fontsize=7.5)
+            h_left = [
+                Line2D([0], [0], marker='P', color='w', markerfacecolor=C_INDIGO, markersize=6.6, label='SimRecPlus 均值'),
+                Line2D([0], [0], marker='o', color='w', markerfacecolor=C_NAVY, markersize=6.8, label='SimRec 均值'),
+                Line2D([0], [0], marker='D', color='w', markerfacecolor=C_OURS, markeredgecolor='#1E293B', markersize=6.8, label='SimRecADG v2 均值'),
+                Line2D([0], [0], marker='o', color='w', markerfacecolor='#94A3B8', alpha=0.65, markersize=4.8, label='单种子结果'),
+            ]
+            ax.legend(handles=h_left, loc='lower center', bbox_to_anchor=(0.5, 1.05), ncol=4, fontsize=7.0, columnspacing=1.0, handletextpad=0.35)
         if idx == 4:
             ax.set_xlabel('测试集 NDCG@20', labelpad=6)
 
@@ -687,21 +825,19 @@ def fig5_adg_v2_gain_and_ablation():
 
 def fig6_amazon_trajectory():
     """3-seed mean ± 1 SD validation trajectory and automatic L1 decay curve."""
-    def load_group(tasks):
-        arr = []
-        for t in tasks:
-            h = read_json(RUNS / t / 'best.last.json')
-            arr.append([float(r['dev']['NDCG@20']) for r in h])
-        arr = np.array(arr)
+    snap = _get_snapshot()['fig6_amazon_trajectory']
+
+    def stats_of(curves):
+        arr = np.array(curves, dtype=float)
         return arr.mean(axis=0), arr.std(axis=0, ddof=1) if arr.shape[0] > 1 else np.zeros(arr.shape[1]), arr
 
-    t_val = read_json(RUNS / 'core_teacher_amazon_s42/best.results.json')['validation']['NDCG@20']
+    t_val = float(snap['teacher_val_ndcg20'])
     ep = np.arange(1, 101)
 
-    t_mean, _, _ = load_group(['core_teacher_amazon_s42'])
-    s_mean, s_sd, _ = load_group([f'core_student_amazon_s{s}' for s in (42, 43, 44)])
-    nl_mean, nl_sd, _ = load_group([f'core_ablation_amazon_no_l1_s{s}' for s in (42, 43, 44)])
-    v2_mean, v2_sd, v2_raw = load_group([f'adg_v2_amazon_s{s}' for s in (42, 43, 44)])
+    t_mean, _, _ = stats_of(snap['teacher_curves'])
+    s_mean, s_sd, _ = stats_of(snap['simrec_curves'])
+    nl_mean, nl_sd, _ = stats_of(snap['no_l1_curves'])
+    v2_mean, v2_sd, v2_raw = stats_of(snap['adg_v2_curves'])
 
     # Per-seed gamma(e) trajectories
     gamma_all = []
@@ -767,41 +903,10 @@ def fig6_amazon_trajectory():
 
 def fig7_representation_mad_tsne():
     """Pure-white iso-mean MAD plane (left) + 2x2 marginal-density KDE contour tiles (right)."""
-    na = REPORTS / 'native_analysis'
-    task_map = {
-        'gowalla': {
-            'MLP-BPR':  'core_mlpbpr_gowalla_s42',
-            'LightGCN': 'core_baseline_lightgcn_gowalla_s42',
-            'SGL':      'core_tune_sgl_gowalla_reghigh_s42',
-            'Teacher':  'core_teacher_gowalla_s42',
-            'SimRec':   'core_student_gowalla_s42',
-            'no_l3':    'core_ablation_gowalla_no_l3_s42',
-            'no_l1':    'core_ablation_gowalla_no_l1_s42',
-            'DirectAU': 'core_directau_gowalla_s42',
-        },
-        'yelp': {
-            'MLP-BPR':  'core_mlpbpr_yelp_s42',
-            'LightGCN': 'core_tune_lightgcn_yelp_reglow_s42',
-            'SGL':      'core_tune_sgl_yelp_reghigh_s42',
-            'Teacher':  'core_teacher_yelp_s42',
-            'SimRec':   'core_student_yelp_s42',
-            'no_l3':    'core_ablation_yelp_no_l3_s42',
-            'no_l1':    'core_ablation_yelp_no_l1_s42',
-            'DirectAU': 'core_directau_yelp_s42',
-        },
-        'amazon': {
-            'MLP-BPR':  'core_mlpbpr_amazon_s42',
-            'LightGCN': 'core_tune_lightgcn_amazon_reglow_s42',
-            'SGL':      'core_tune_sgl_amazon_reghigh_s42',
-            'Teacher':  'core_teacher_amazon_s42',
-            'SimRec':   'core_student_amazon_s42',
-            'no_l3':    'core_ablation_amazon_no_l3_s42',
-            'no_l1':    'core_ablation_amazon_no_l1_s42',
-            'DirectAU': 'core_directau_amazon_s42',
-        },
-    }
-
-    fig = plt.figure(figsize=(15.0, 6.2))
+    rep_snap = _get_snapshot()['fig7_representation']
+    mad_data = rep_snap['mad']
+    tsne_data = rep_snap['tsne']
+    fig = plt.figure(figsize=(15.0, 6.6))
     outer = fig.add_gridspec(1, 2, width_ratios=[1.12, 1.0], wspace=0.22)
     ax_p = fig.add_subplot(outer[0])
 
@@ -828,47 +933,49 @@ def fig7_representation_mad_tsne():
     for ds, dlabel, col in ds_cols:
         xs, ys = [], []
         for m in path_models:
-            s = read_json(na / task_map[ds][m] / 'embedding_summary.json')
-            xs.append(s['users']['mad'])
-            ys.append(s['items']['mad'])
+            s = mad_data[ds][m]
+            xs.append(s['user'])
+            ys.append(s['item'])
         ax_p.plot(xs, ys, color=col, linewidth=1.75, alpha=0.72, zorder=2, label=dlabel)
         for m, x0, y0 in zip(path_models, xs, ys):
             sz = 84 if m == 'SimRec' else 52
             ax_p.scatter(x0, y0, s=sz, color=col, marker=mk_map[m], edgecolors='#FFFFFF', linewidths=0.8, zorder=5)
 
-        s_sim = read_json(na / task_map[ds]['SimRec'] / 'embedding_summary.json')
+        s_sim = mad_data[ds]['SimRec']
         for ab in ('no_l3', 'no_l1'):
-            s_ab = read_json(na / task_map[ds][ab] / 'embedding_summary.json')
-            ax_p.plot([s_sim['users']['mad'], s_ab['users']['mad']],
-                      [s_sim['items']['mad'], s_ab['items']['mad']],
+            s_ab = mad_data[ds][ab]
+            ax_p.plot([s_sim['user'], s_ab['user']],
+                      [s_sim['item'], s_ab['item']],
                       color=col, linestyle=':', linewidth=1.05, alpha=0.78, zorder=3)
-            ax_p.scatter(s_ab['users']['mad'], s_ab['items']['mad'], s=54, facecolors='#FFFFFF',
+            ax_p.scatter(s_ab['user'], s_ab['item'], s=54, facecolors='#FFFFFF',
                          edgecolors=col, linewidths=1.35, marker=mk_map[ab], zorder=6)
 
     am_ann = [
         ('MLP-BPR',  (0.004, -0.014, 'left')),
         ('LightGCN', (0.005, -0.014, 'left')),
-        ('Teacher',  (-0.004, -0.018, 'right')),
-        ('SimRec',   (-0.008, 0.014, 'right')),
+        ('Teacher',  (0.010, -0.013, 'left')),
+        ('SimRec',   (-0.009, 0.004, 'right')),
         ('no_l3',    (-0.008, -0.012, 'right')),
         ('no_l1',    (0.009, -0.011, 'left')),
         ('DirectAU', (-0.012, 0.024, 'right')),
     ]
     for m, (dx, dy, ha) in am_ann:
-        s = read_json(na / task_map['amazon'][m] / 'embedding_summary.json')
-        ax_p.annotate(m, xy=(s['users']['mad'], s['items']['mad']),
-                      xytext=(s['users']['mad'] + dx, s['items']['mad'] + dy),
+        s = mad_data['amazon'][m]
+        ax_p.annotate(m, xy=(s['user'], s['item']),
+                      xytext=(s['user'] + dx, s['item'] + dy),
                       fontsize=7.3, ha=ha, va='center',
                       fontweight='bold' if m in ('SimRec', 'no_l1', 'no_l3') else 'normal',
                       color=C_OURS,
                       arrowprops=dict(arrowstyle='-', color=C_OURS, lw=0.6, alpha=0.6))
 
-    for m, dx, dy, ha in [('MLP-BPR', -0.005, 0.014, 'right'), ('no_l1', -0.006, -0.012, 'right'), ('SimRec', -0.006, 0.014, 'right')]:
-        s = read_json(na / task_map['yelp'][m] / 'embedding_summary.json')
+    for m, dx, dy, ha in [('MLP-BPR', -0.005, 0.014, 'right'), ('no_l1', 0.000, -0.014, 'center'), ('SimRec', -0.006, 0.014, 'right')]:
+        s = mad_data['yelp'][m]
         ax_p.annotate(f'Yelp {m}' if m == 'no_l1' else m,
-                      xy=(s['users']['mad'], s['items']['mad']),
-                      xytext=(s['users']['mad'] + dx, s['items']['mad'] + dy),
-                      fontsize=7.0, ha=ha, va='center', color=C_TEAL)
+                      xy=(s['user'], s['item']),
+                      xytext=(s['user'] + dx, s['item'] + dy),
+                      fontsize=7.0, ha=ha, va='center', color=C_TEAL,
+                      bbox=dict(facecolor='#FFFFFF', edgecolor='none', pad=0.6, alpha=0.92) if m == 'no_l1' else None,
+                      arrowprops=dict(arrowstyle='-', color=C_TEAL, lw=0.6, alpha=0.65) if m == 'no_l1' else None)
 
     ax_p.set_xlim(0.778, 1.012)
     ax_p.set_ylim(0.665, 1.010)
@@ -882,11 +989,17 @@ def fig7_representation_mad_tsne():
         Line2D([0], [0], color=C_TEAL, lw=2, label='Yelp'),
         Line2D([0], [0], color=C_OURS, lw=2, label='Amazon'),
         Line2D([0], [0], color='#94A3B8', linestyle='--', lw=1.0, label='y = x 参考线'),
-        Line2D([0], [0], marker='D', color='w', markerfacecolor='#475569', markersize=6.4, label='SimRec'),
-        Line2D([0], [0], marker='o', color='w', markerfacecolor='#FFFFFF', markeredgecolor='#475569', markeredgewidth=1.3, markersize=6.2, label='no_l3'),
-        Line2D([0], [0], marker='^', color='w', markerfacecolor='#FFFFFF', markeredgecolor='#475569', markeredgewidth=1.3, markersize=6.2, label='no_l1'),
+        Line2D([0], [0], color='#CBD5E1', lw=1.0, label='(U+I)/2 等均值线'),
+        Line2D([0], [0], marker='v', color='w', markerfacecolor='#475569', markersize=6.0, label='MLP-BPR (▼)'),
+        Line2D([0], [0], marker='s', color='w', markerfacecolor='#475569', markersize=5.8, label='LightGCN (■)'),
+        Line2D([0], [0], marker='^', color='w', markerfacecolor='#475569', markersize=6.0, label='Teacher (▲)'),
+        Line2D([0], [0], marker='D', color='w', markerfacecolor='#475569', markersize=6.0, label='SimRec (◆)'),
+        Line2D([0], [0], marker='o', color='w', markerfacecolor='#475569', markersize=5.8, label='DirectAU (●)'),
+        Line2D([0], [0], marker='o', color='w', markerfacecolor='#FFFFFF', markeredgecolor='#475569', markeredgewidth=1.2, markersize=5.8, label='no_l3 (○)'),
+        Line2D([0], [0], marker='^', color='w', markerfacecolor='#FFFFFF', markeredgecolor='#475569', markeredgewidth=1.2, markersize=5.8, label='no_l1 (△)'),
     ]
-    ax_p.legend(handles=legend_h, loc='lower right', fontsize=7.5, ncol=2)
+    ax_p.legend(handles=legend_h, loc='upper center', bbox_to_anchor=(0.5, -0.145),
+                fontsize=7.0, ncol=4, columnspacing=1.1, handletextpad=0.45)
 
     # Right half: 2x2 Marginal-Density KDE Contour Tiles
     right_gs = outer[1].subgridspec(2, 2, hspace=0.28, wspace=0.22)
@@ -903,9 +1016,8 @@ def fig7_representation_mad_tsne():
         ax_main = fig.add_subplot(tile_gs[1, 0])
         ax_right = fig.add_subplot(tile_gs[1, 1])
 
-        data = np.load(na / task / 'items_embeddings.npz')
-        coords = data['coordinates']
-        mad_val = read_json(na / task / 'embedding_summary.json')['items']['mad']
+        coords = np.array(tsne_data[task]['coords'], dtype=float)
+        mad_val = float(tsne_data[task]['mad'])
 
         x_min, x_max = coords[:, 0].min(), coords[:, 0].max()
         y_min, y_max = coords[:, 1].min(), coords[:, 1].max()
@@ -965,11 +1077,10 @@ def fig7_representation_mad_tsne():
 
 def fig8_inference_efficiency():
     """Pareto frontier (left) + split dual-track encoding (log) & end-to-end latency (right)."""
-    na = REPORTS / 'native_analysis'
     summ = read_json(REPORTS / 'summary_results.json')
     adg = read_json(REPORTS / 'adg_v2_summary.json')
 
-    d = read_json(na / 'amazon_baselines_inference_timing.json')
+    d = _get_snapshot()['fig8_timing_amazon']
     timed = {}
     for m in d['models']:
         name = m['model']
@@ -979,6 +1090,7 @@ def fig8_inference_efficiency():
             m['mean']['encoding_seconds'] * 1000.0,
             m['mean']['ranking_seconds'] * 1000.0,
             m['mean']['total_seconds'] * 1000.0,
+            m['sd']['total_seconds'] * 1000.0,
         )
 
     acc_map = {}
@@ -1055,6 +1167,7 @@ def fig8_inference_efficiency():
     enc_vals = [timed[m][0] for m in order]
     rnk_vals = [timed[m][1] for m in order]
     tot_vals = [timed[m][2] for m in order]
+    tot_sds = [timed[m][3] for m in order]
 
     for i, m in enumerate(order):
         col = C_OURS if m == 'SimRec' else C_NAVY
@@ -1082,15 +1195,18 @@ def fig8_inference_efficiency():
     ax_enc.spines['left'].set_visible(False)
     ax_enc.tick_params(axis='y', length=0)
 
-    # Right Track B: Linear end-to-end stacked bars
+    # Right Track B: Linear end-to-end stacked bars with ±1 SD error bars
     ax_tot.barh(y, enc_vals, height=0.56, color=C_OURS, label='全节点编码')
     ax_tot.barh(y, rnk_vals, left=enc_vals, height=0.56, color=C_NAVY, alpha=0.84, label='全库打分与 Top-20')
+    ax_tot.errorbar(tot_vals, y, xerr=tot_sds, fmt='none', ecolor='#475569',
+                    elinewidth=0.95, capsize=2.2, zorder=5)
     for i, m in enumerate(order):
-        ax_tot.text(tot_vals[i] + 5.0, i, f'{tot_vals[i]:.0f} ms', va='center', ha='left', fontsize=7.5,
+        ax_tot.text(tot_vals[i] + tot_sds[i] + 5.5, i, f'{tot_vals[i]:.0f}±{tot_sds[i]:.0f} ms',
+                    va='center', ha='left', fontsize=7.0,
                     fontweight='bold' if m == 'SimRec' else 'normal',
                     color=C_OURS if m == 'SimRec' else '#1E293B')
 
-    ax_tot.set_xlim(0, 295)
+    ax_tot.set_xlim(0, 338)
     ax_tot.set_xticks([0, 100, 200])
     ax_tot.set_xlabel('总耗时 (ms)', labelpad=7)
     ax_tot.set_title('端到端总耗时', pad=10, fontsize=10.6)

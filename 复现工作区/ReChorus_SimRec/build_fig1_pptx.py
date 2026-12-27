@@ -108,10 +108,11 @@ def add_oval(slide, x, y, w, h, fill=None, border=None, border_pt=1.4):
 
 
 def add_text(slide, x, y, w, h, text, size=12, color='#1E293B', bold=False,
-             align=PP_ALIGN.LEFT, valign=MSO_ANCHOR.TOP, font=FONT, line_spacing=1.18):
+             align=PP_ALIGN.LEFT, valign=MSO_ANCHOR.TOP, font=FONT, line_spacing=1.18,
+             word_wrap=True):
     tb = slide.shapes.add_textbox(px(x), px(y), px(w), px(h))
     tf = tb.text_frame
-    tf.word_wrap = True
+    tf.word_wrap = word_wrap
     tf.vertical_anchor = valign
     tf.margin_left = Inches(0.01)
     tf.margin_right = Inches(0.01)
@@ -127,6 +128,37 @@ def add_text(slide, x, y, w, h, text, size=12, color='#1E293B', bold=False,
         r.font.size = Pt(size)
         r.font.bold = bold
         r.font.color.rgb = rgb(color)
+    return tb
+
+
+def add_rich_text(slide, x, y, w, h, runs, align=PP_ALIGN.CENTER,
+                  valign=MSO_ANCHOR.MIDDLE, word_wrap=False, line_spacing=1.15):
+    """Add single-paragraph textbox with explicit sub/superscript runs.
+
+    Each run tuple is (text, size, color, bold, font, baseline), where baseline
+    is None (normal), '-25000' (subscript), or '30000' (superscript).
+    """
+    tb = slide.shapes.add_textbox(px(x), px(y), px(w), px(h))
+    tf = tb.text_frame
+    tf.word_wrap = word_wrap
+    tf.vertical_anchor = valign
+    tf.margin_left = Inches(0.005)
+    tf.margin_right = Inches(0.005)
+    tf.margin_top = Inches(0.005)
+    tf.margin_bottom = Inches(0.005)
+    p = tf.paragraphs[0]
+    p.alignment = align
+    p.line_spacing = line_spacing
+    for item in runs:
+        txt, size, color, bold, font, baseline = item
+        r = p.add_run()
+        r.text = txt
+        r.font.name = font
+        r.font.size = Pt(size)
+        r.font.bold = bold
+        r.font.color.rgb = rgb(color)
+        if baseline is not None:
+            r._r.get_or_add_rPr().set('baseline', str(baseline))
     return tb
 
 
@@ -223,9 +255,11 @@ def build():
     add_text(slide, 96, 507, 336, 34, '无图学生（MLP）',
              size=15.0, color='#1E293B', bold=True, align=PP_ALIGN.CENTER, valign=MSO_ANCHOR.MIDDLE)
 
-    for lbl, top, hl_row in [('E_u', 554, 1), ('E_i', 634, 2)]:
-        add_text(slide, 90, top + 18, 36, 28, lbl, size=12.0, color='#1E293B', bold=True,
-                 font=MATH_FONT, align=PP_ALIGN.CENTER)
+    for sub_lbl, top, hl_row in [('u', 554, 1), ('i', 634, 2)]:
+        add_rich_text(slide, 82, top + 16, 44, 30, [
+            ('E', 12.0, '#1E293B', True, MATH_FONT, None),
+            (sub_lbl, 9.0, '#1E293B', True, MATH_FONT, '-25000'),
+        ], align=PP_ALIGN.CENTER, valign=MSO_ANCHOR.MIDDLE, word_wrap=False)
         add_rect(slide, 128, top, 34, 62, '#E9EEF4', '#334155', 1.2)
         add_rect(slide, 128, top + hl_row * 15.5, 34, 15.5, '#CBD5E1', '#334155', 0.8)
         for vx in (139.3, 150.7):
@@ -249,8 +283,13 @@ def build():
 
     add_seg(slide, 354, 625, 384, 625, '#334155', 1.4, arrow=True)
     add_oval(slide, 384.5, 612.5, 25, 25, '#DCE4EC', '#334155', 1.4)
-    add_text(slide, 358, 642, 78, 30, '⟨s_u, s_i⟩', size=12.0, color='#1E293B', bold=True,
-             font=MATH_FONT, align=PP_ALIGN.CENTER, valign=MSO_ANCHOR.MIDDLE)
+    add_rich_text(slide, 344, 644, 104, 28, [
+        ('⟨s', 11.0, '#1E293B', True, MATH_FONT, None),
+        ('u', 8.5, '#1E293B', True, MATH_FONT, '-25000'),
+        (', s', 11.0, '#1E293B', True, MATH_FONT, None),
+        ('i', 8.5, '#1E293B', True, MATH_FONT, '-25000'),
+        ('⟩', 11.0, '#1E293B', True, MATH_FONT, None),
+    ], align=PP_ALIGN.CENTER, valign=MSO_ANCHOR.MIDDLE, word_wrap=False)
 
     # Online Inference box
     add_round_rect(slide, 132, 741, 264, 68, fill='#F8FAFC', border='#334155', border_pt=1.6, adj=0.14)
@@ -261,13 +300,19 @@ def build():
     cards = [
         (574, 292, 328, 88, '#FCECD7', '#C47E34', 'L1：排序蒸馏\n（Soft CE）'),
         (574, 420, 328, 88, '#E5F4F1', '#268B7A', 'L2：表示蒸馏\n（InfoNCE）'),
-        (574, 548, 328, 88, '#F6F8FA', '#5A6B7D', 'L_main：正样本对齐'),
         (574, 676, 460, 88, '#ECEAF9', '#6358B5', 'L3：全候选均匀性正则\n（UI + UU + II）'),
     ]
     for x, y, w, h, fill, border, text in cards:
         add_round_rect(slide, x, y, w, h, fill=fill, border=border, border_pt=1.6, adj=0.14)
         add_text(slide, x + 8, y + 6, w - 16, h - 12, text,
                  size=14.5, color='#1E293B', bold=True, align=PP_ALIGN.CENTER, valign=MSO_ANCHOR.MIDDLE, line_spacing=1.22)
+
+    add_round_rect(slide, 574, 548, 328, 88, fill='#F6F8FA', border='#5A6B7D', border_pt=1.6, adj=0.14)
+    add_rich_text(slide, 582, 554, 312, 76, [
+        ('L', 14.5, '#1E293B', True, FONT, None),
+        ('main', 10.5, '#1E293B', True, FONT, '-25000'),
+        ('：正样本对齐', 14.5, '#1E293B', True, FONT, None),
+    ], align=PP_ALIGN.CENTER, valign=MSO_ANCHOR.MIDDLE, word_wrap=False)
 
     add_round_rect(slide, 926, 424, 110, 82, fill='#F6F8FA', border='#5A6B7D', border_pt=1.5, adj=0.12)
     add_text(slide, 928, 430, 106, 70, '逐节点\n梯度\n自适应',
@@ -278,9 +323,12 @@ def build():
     add_ortho(slide, [(902, 592), (958, 592), (958, 506)], '#7B8C9E', 1.4, dash='dash', arrow_end=True)
 
     add_seg(slide, 1002, 506, 1002, 676, '#475569', 1.5, arrow=True)
-    add_rect(slide, 924, 616, 114, 28, fill='#F1F5F8', border=None)
-    add_text(slide, 924, 616, 114, 28, 'w_v = 1 ± ε', size=12.5, color='#1E293B', bold=True,
-             font=MATH_FONT, align=PP_ALIGN.CENTER, valign=MSO_ANCHOR.MIDDLE)
+    add_rect(slide, 912, 614, 134, 30, fill='#F1F5F8', border=None)
+    add_rich_text(slide, 912, 614, 134, 30, [
+        ('w', 11.5, '#1E293B', True, MATH_FONT, None),
+        ('v', 8.5, '#1E293B', True, MATH_FONT, '-25000'),
+        (' = 1 ± ε', 11.5, '#1E293B', True, MATH_FONT, None),
+    ], align=PP_ALIGN.CENTER, valign=MSO_ANCHOR.MIDDLE, word_wrap=False)
 
     # ==================== RIGHT PANEL: SimRecADG v2 ====================
     add_round_rect(slide, 1196, 274, 322, 188, fill='#E6F4F1', border='#228B7A', border_pt=1.6, adj=0.07)
@@ -293,37 +341,55 @@ def build():
 
     add_round_rect(slide, 1298, 358, 60, 60, '#FFFFFF', '#475569', 1.4, adj=0.14)
     add_text(slide, 1298, 358, 60, 60, '(16)', size=14.0, color='#1E293B', bold=True,
-             align=PP_ALIGN.CENTER, valign=MSO_ANCHOR.MIDDLE)
-    add_text(slide, 1280, 425, 96, 26, '候选池', size=10.8, color='#334155', align=PP_ALIGN.CENTER)
+             align=PP_ALIGN.CENTER, valign=MSO_ANCHOR.MIDDLE, word_wrap=False)
+    add_text(slide, 1280, 424, 96, 24, '候选池', size=10.5, color='#334155',
+             align=PP_ALIGN.CENTER, valign=MSO_ANCHOR.MIDDLE, word_wrap=False)
 
     add_seg(slide, 1364, 391, 1396, 391, '#334155', 1.4, arrow=True)
 
     add_round_rect(slide, 1400, 358, 60, 60, '#FFFFFF', '#475569', 1.4, adj=0.14)
-    add_oval(slide, 1411, 367, 14, 14, '#DCE4EC', '#334155', 1.1)
-    add_oval(slide, 1435, 367, 14, 14, '#DCE4EC', '#334155', 1.1)
-    add_round_rect(slide, 1410, 392, 16, 16, '#FFFFFF', '#334155', 1.1, adj=0.12)
-    add_round_rect(slide, 1434, 392, 16, 16, '#FFFFFF', '#334155', 1.1, adj=0.12)
-    add_text(slide, 1384, 425, 92, 26, '教师 Top-2', size=10.5, color='#334155', align=PP_ALIGN.CENTER)
+    add_round_rect(slide, 1410, 368, 16, 16, '#99D5C9', '#1E293B', 1.1, adj=0.15)
+    add_round_rect(slide, 1434, 368, 16, 16, '#99D5C9', '#1E293B', 1.1, adj=0.15)
+    add_round_rect(slide, 1410, 392, 16, 16, '#FFFFFF', '#334155', 1.1, adj=0.15)
+    add_round_rect(slide, 1434, 392, 16, 16, '#FFFFFF', '#334155', 1.1, adj=0.15)
+    add_text(slide, 1374, 424, 112, 24, '教师 Top-2', size=10.0, color='#334155',
+             align=PP_ALIGN.CENTER, valign=MSO_ANCHOR.MIDDLE, word_wrap=False)
 
     # Module 2
     add_round_rect(slide, 1196, 492, 322, 278, fill='#FDECE4', border='#B8512A', border_pt=1.6, adj=0.05)
-    add_text(slide, 1204, 508, 306, 48, '2. 超越教师触发的 L1 衰减',
-             size=14.0, color='#1E293B', bold=True, align=PP_ALIGN.CENTER, valign=MSO_ANCHOR.MIDDLE)
+    add_text(slide, 1198, 506, 318, 36, '2. 超越教师触发的 L1 衰减',
+             size=13.0, color='#1E293B', bold=True, align=PP_ALIGN.CENTER, valign=MSO_ANCHOR.MIDDLE,
+             word_wrap=False)
 
-    add_seg(slide, 1278, 664, 1278, 580, '#334155', 1.4, arrow=True)
+    add_seg(slide, 1278, 664, 1278, 576, '#334155', 1.4, arrow=True)
     add_seg(slide, 1278, 664, 1460, 664, '#334155', 1.4, arrow=True)
-    add_text(slide, 1242, 590, 32, 26, '1.0', size=11.0, color='#1E293B', bold=True, font=MATH_FONT, align=PP_ALIGN.RIGHT)
+    add_text(slide, 1238, 588, 34, 24, '1.0', size=10.5, color='#1E293B', bold=True,
+             font=MATH_FONT, align=PP_ALIGN.RIGHT, valign=MSO_ANCHOR.MIDDLE, word_wrap=False)
     add_seg(slide, 1346, 596, 1346, 664, '#64748B', 1.2, dash='dash')
-    add_text(slide, 1306, 668, 82, 24, 'V_S > V_T', size=10.5, color='#1E293B', bold=True,
-             font=MATH_FONT, align=PP_ALIGN.CENTER)
+    add_rich_text(slide, 1296, 668, 104, 24, [
+        ('V', 10.5, '#1E293B', True, MATH_FONT, None),
+        ('S', 7.8, '#1E293B', True, MATH_FONT, '-25000'),
+        (' > V', 10.5, '#1E293B', True, MATH_FONT, None),
+        ('T', 7.8, '#1E293B', True, MATH_FONT, '-25000'),
+    ], align=PP_ALIGN.CENTER, valign=MSO_ANCHOR.MIDDLE, word_wrap=False)
     add_seg(slide, 1278, 602, 1346, 602, '#B8512A', 2.4)
     decay_pts = [(1346, 602), (1362, 622), (1382, 638), (1404, 648), (1426, 654), (1446, 658)]
     for i in range(len(decay_pts) - 1):
         add_seg(slide, decay_pts[i][0], decay_pts[i][1], decay_pts[i + 1][0], decay_pts[i + 1][1], '#B8512A', 2.4)
 
-    add_text(slide, 1202, 710, 310, 44, 'γ(e) = max(α_min, exp(−β·[(V_S−V_T)/V_T]_+))',
-             size=10.2, color='#1E293B', bold=True, font=MATH_FONT,
-             align=PP_ALIGN.CENTER, valign=MSO_ANCHOR.MIDDLE)
+    add_rich_text(slide, 1198, 714, 318, 38, [
+        ('γ(e) = max(α', 9.5, '#1E293B', True, MATH_FONT, None),
+        ('min', 7.2, '#1E293B', True, MATH_FONT, '-25000'),
+        (', exp(−β·[(V', 9.5, '#1E293B', True, MATH_FONT, None),
+        ('S', 7.2, '#1E293B', True, MATH_FONT, '-25000'),
+        ('−V', 9.5, '#1E293B', True, MATH_FONT, None),
+        ('T', 7.2, '#1E293B', True, MATH_FONT, '-25000'),
+        (')/V', 9.5, '#1E293B', True, MATH_FONT, None),
+        ('T', 7.2, '#1E293B', True, MATH_FONT, '-25000'),
+        (']', 9.5, '#1E293B', True, MATH_FONT, None),
+        ('+', 7.2, '#1E293B', True, MATH_FONT, '-25000'),
+        ('))', 9.5, '#1E293B', True, MATH_FONT, None),
+    ], align=PP_ALIGN.CENTER, valign=MSO_ANCHOR.MIDDLE, word_wrap=False)
 
     # ==================== INTER-COLUMN ORTHOGONAL CONNECTORS ====================
     add_seg(slide, 444, 354, 492, 354, '#748BA3', 2.0)
@@ -340,8 +406,8 @@ def build():
              size=10.5, color='#1E293B', bold=True, align=PP_ALIGN.CENTER, valign=MSO_ANCHOR.BOTTOM, line_spacing=1.10)
 
     add_ortho(slide, [(1196, 628), (1092, 628), (1092, 346), (902, 346)], '#B8512A', 2.1, arrow_end=True)
-    add_text(slide, 1088, 636, 98, 46, '缩放\nL1 × γ(e)',
-             size=10.5, color='#1E293B', bold=True, align=PP_ALIGN.CENTER, valign=MSO_ANCHOR.TOP, line_spacing=1.14)
+    add_text(slide, 1072, 636, 96, 44, '缩放\nL1 × γ(e)',
+             size=10.0, color='#1E293B', bold=True, align=PP_ALIGN.CENTER, valign=MSO_ANCHOR.TOP, line_spacing=1.14)
 
     # ==================== BOTTOM LEGEND ====================
     add_seg(slide, 338, 856, 392, 856, '#748BA3', 2.0, arrow=True)

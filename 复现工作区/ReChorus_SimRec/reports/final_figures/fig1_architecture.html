@@ -235,15 +235,13 @@
 
   <line x1="1364" y1="391" x2="1392" y2="391" stroke="#334155" stroke-width="2.0" marker-end="url(#arr-ink-sm)"/>
 
-  <!-- 教师 Top-2 icon (2x2 grid) -->
+  <!-- 教师 Top-2 icon (2x2 item selection grid) -->
   <rect x="1400" y="358" width="60" height="60" rx="8" fill="#FFFFFF" stroke="#475569" stroke-width="2.0"/>
-  <g stroke="#334155" stroke-width="1.6" fill="#DCE4EC">
-    <circle cx="1418" cy="372" r="5"/>
-    <path d="M 1410 384 C 1410 379, 1426 379, 1426 384 Z"/>
-    <circle cx="1442" cy="372" r="5"/>
-    <path d="M 1434 384 C 1434 379, 1450 379, 1450 384 Z"/>
-    <rect x="1410" y="392" width="16" height="16" rx="2" fill="#FFFFFF"/>
-    <rect x="1434" y="392" width="16" height="16" rx="2" fill="#FFFFFF"/>
+  <g stroke-width="1.6">
+    <rect x="1410" y="368" width="16" height="16" rx="2.5" fill="#99D5C9" stroke="#1E293B"/>
+    <rect x="1434" y="368" width="16" height="16" rx="2.5" fill="#99D5C9" stroke="#1E293B"/>
+    <rect x="1410" y="392" width="16" height="16" rx="2.5" fill="#FFFFFF" stroke="#334155"/>
+    <rect x="1434" y="392" width="16" height="16" rx="2.5" fill="#FFFFFF" stroke="#334155"/>
   </g>
   <text x="1430" y="441" text-anchor="middle" class="sans" font-size="15.5" font-weight="500" fill="#334155">教师 Top-2</text>
 
@@ -261,18 +259,16 @@
     <path d="M 20 28 L 88 28 C 108 58, 134 78, 182 84" fill="none" stroke="#B8512A" stroke-width="3.2" stroke-linecap="round"/>
   </g>
 
-  <!-- Formula with crisp stacked fraction -->
-  <g class="math" font-size="16" font-weight="600" fill="#1E293B">
-    <text x="1208" y="732">γ(e) = max(α</text>
-    <text x="1296" y="736" font-size="11.5">min</text>
-    <text x="1319" y="732">, exp(−β ·</text>
-    <path d="M 1390 706 L 1385 706 L 1385 749 L 1390 749" fill="none" stroke="#1E293B" stroke-width="1.5"/>
-    <text x="1421" y="721" text-anchor="middle" font-size="14">V<tspan dy="3" font-size="10.5">S</tspan><tspan dy="-3"> − V</tspan><tspan dy="3" font-size="10.5">T</tspan></text>
-    <line x1="1393" y1="728" x2="1449" y2="728" stroke="#1E293B" stroke-width="1.4"/>
-    <text x="1421" y="744" text-anchor="middle" font-size="14">V<tspan dy="3" font-size="10.5">T</tspan></text>
-    <path d="M 1452 706 L 1457 706 L 1457 749 L 1452 749" fill="none" stroke="#1E293B" stroke-width="1.5"/>
-    <text x="1461" y="711" font-size="12.5" font-weight="700">+</text>
-    <text x="1474" y="732">))</text>
+  <!-- Formula with crisp stacked fraction and true tspan subscript -->
+  <g class="math" font-size="15.2" font-weight="600" fill="#1E293B">
+    <text x="1205" y="732">γ(e) = max(α<tspan dy="4" font-size="10.5">min</tspan><tspan dy="-4">, exp(−β ·</tspan></text>
+    <path d="M 1396 706 L 1391 706 L 1391 749 L 1396 749" fill="none" stroke="#1E293B" stroke-width="1.5"/>
+    <text x="1427" y="721" text-anchor="middle" font-size="14">V<tspan dy="3" font-size="10.5">S</tspan><tspan dy="-3"> − V</tspan><tspan dy="3" font-size="10.5">T</tspan></text>
+    <line x1="1399" y1="728" x2="1455" y2="728" stroke="#1E293B" stroke-width="1.4"/>
+    <text x="1427" y="744" text-anchor="middle" font-size="14">V<tspan dy="3" font-size="10.5">T</tspan></text>
+    <path d="M 1458 706 L 1463 706 L 1463 749 L 1458 749" fill="none" stroke="#1E293B" stroke-width="1.5"/>
+    <text x="1467" y="711" font-size="12.5" font-weight="700">+</text>
+    <text x="1480" y="732">))</text>
   </g>
 
   <!-- ==================== INTER-COLUMN ORTHOGONAL FLOW ARROWS ==================== -->
