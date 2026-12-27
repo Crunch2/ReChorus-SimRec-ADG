@@ -6,7 +6,7 @@
 - **小组成员**：黄浩明（24334051）、黄文韬（24334058）
 - **复现论文**：Lianghao Xia, Chao Huang, Jiao Shi, and Yong Xu. *Graph-less Collaborative Filtering*. WWW 2023.
 - **基础框架**：ReChorus 1.0（固定提交 `47fead107164f84d0838d6a2c2cf8749854e5091`）
-- **课程报告**：[`复现工作区/ReChorus_SimRec/课程报告-第15组-黄浩明-黄文韬.pdf`](复现工作区/ReChorus_SimRec/课程报告-第15组-黄浩明-黄文韬.pdf)（Markdown 源稿：[`课程报告.md`](复现工作区/ReChorus_SimRec/课程报告.md)）
+- **课程报告**：[`复现工作区/ReChorus_SimRec/课程报告-第15组-黄浩明-黄文韬.pdf`](复现工作区/ReChorus_SimRec/课程报告-第15组-黄浩明-黄文韬.pdf)（LaTeX 源码：[`课程报告-第15组-黄浩明-黄文韬.tex`](复现工作区/ReChorus_SimRec/课程报告-第15组-黄浩明-黄文韬.tex)；Markdown 源稿：[`课程报告.md`](复现工作区/ReChorus_SimRec/课程报告.md)）
 - **论文导读**：[`复现工作区/ReChorus_SimRec/论文与复现导读.md`](复现工作区/ReChorus_SimRec/论文与复现导读.md)
 
 ![SimRec 与 SimRecADG v2 框架总览](复现工作区/ReChorus_SimRec/reports/final_figures/fig1_architecture.png)
@@ -48,7 +48,7 @@
 │   │   ├── build_fig1_pptx.py         # fig1 原生可编辑单页 PPTX 生成脚本
 │   │   ├── verify_simrec.py           # SimRec 双精度数值核对脚本
 │   │   ├── verify_simrec_adg.py       # SimRecADG 退化一致性与梯度核对脚本
-│   │   ├── 课程报告.md / .pdf          # 最终课程报告
+│   │   ├── 课程报告.md / .tex / .pdf   # 最终课程报告及原生 XeLaTeX 源码
 │   │   └── 论文与复现导读.md           # 论文思想、坑点与创新导读
 │   └── SimRec/methods/SimRec/         # 原论文参考实现源码
 ├── 复现实验/                          # 14 种原论文基线算法核心实现
