@@ -1,6 +1,6 @@
 # ReChorus-SimRec-ADG
 
-机器学习期末大作业（第 15 小组）代码与实验报告仓库：**基于 ReChorus 1.0 的 *Graph-less Collaborative Filtering*（SimRec, WWW 2023）完整复现与改进方法 `SimRecADG v2`**。
+机器学习期末大作业（第 15 小组）代码与实验报告仓库：**基于 ReChorus 1.0 的 *Graph-less Collaborative Filtering*（SimRec, WWW 2023）核心模型与主实验复现及改进方法 `SimRecADG v2` 扩展实验**。
 
 - **小组编号**：15
 - **小组成员**：黄浩明（24334051）、黄文韬（24334058）
@@ -84,7 +84,7 @@ Set-Location 复现工作区/ReChorus_SimRec
 # 3. 14 种原论文基线适配器核对
 & ../../.venvs/simrec310/Scripts/python.exe verify_paper_baselines.py
 
-# 4. 为新机器生成绝对路径一致的训练计划
+# 4. 为新机器独立生成 384 项核心复现计划模板（无需预先存在旧 实验计划.json；注：实际执行的 366 项主队列与该早期模板差异见 reports/summary_results.json）
 & ../../.venvs/simrec310/Scripts/python.exe generate_core_plan.py --relocate-existing-paths --output 实验计划.json
 
 # 5. 重新生成报告图表与可编辑单页 PPTX（无原始 runs/ 时自动读取 reports/figure_data_snapshot.json）
@@ -92,20 +92,28 @@ Set-Location 复现工作区/ReChorus_SimRec
 & ../../.venvs/simrec310/Scripts/python.exe build_fig1_pptx.py
 ```
 
-## 5. `SimRecADG v2` 单次运行示例
+## 5. 最小端到端复跑命令（从数据到指标）
 
-为保留早期试点（`puregate`、`sphere_mode`、`gated_mlp`）的可追溯性，`SimRecADG.py` 保留了原始 CLI 默认参数；论文/报告定稿的 `SimRecADG v2` 在全部五套数据集上统一使用以下参数（含平滑 `L3` 权重 `smooth_kappa=2.0`）：
+完成第 3 节环境与数据准备后，可在 `复现工作区/ReChorus_SimRec` 下按以下两步复跑单种子教师与 `SimRecADG v2`（`--surpass_beta > 0` 会自动读取 `<teacher_path>.results.json`；若仅提供权重文件，请显式传入 `--teacher_val_score <float>`）：
 
 ```powershell
-# 原三数据集示例（以 Amazon 为例；将 <teacher.pt> 替换为对应冻结教师权重路径）
+# 第 1 步：训练冻结图教师（以 Gowalla 为例；Amazon 同理改 --dataset amazon 与对应正则）
 & ../../.venvs/simrec310/Scripts/python.exe src/matrix_main.py `
-  --model_name MatrixSimRecADG --dataset amazon --path ../SimRec/Datasets `
-  --teacher_path <teacher.pt> --emb_size 32 --n_layers 4 --mlp_layers 1 `
+  --model_name MatrixSimRecTeacher --dataset gowalla --path ../SimRec/Datasets `
+  --emb_size 32 --n_layers 4 --epoch 100 --lr 0.001 --reg 1e-7 --random_seed 42 `
+  --model_path runs/demo_teacher_gowalla_s42/best.pt
+
+# 第 2 步：训练定稿版 SimRecADG v2（全部五套数据集统一超参，含 smooth_kappa=2.0）
+& ../../.venvs/simrec310/Scripts/python.exe src/matrix_main.py `
+  --model_name MatrixSimRecADG --dataset gowalla --path ../SimRec/Datasets `
+  --teacher_path runs/demo_teacher_gowalla_s42/best.pt --emb_size 32 --n_layers 4 --mlp_layers 1 `
   --epoch 100 --lr 0.001 --random_seed 42 `
   --surpass_beta 10.0 --l1_min_ratio 0.02 --l1_gate_min 1.0 `
   --frontier_ratio 0.3 --frontier_pool 16 --smooth_kappa 2.0 `
-  --gated_mlp 0 --sphere_mode 0
+  --gated_mlp 0 --sphere_mode 0 --model_path runs/demo_adg_v2_gowalla_s42/best.pt
 ```
+
+> 说明：为保留早期试点（`puregate`、`sphere_mode`、`gated_mlp`）的可追溯性，`SimRecADG.py` 保留了原始 CLI 默认参数；复现报告定稿的 `SimRecADG v2` 请务必显式传入上述参数。训练结束会在对应 `--model_path` 目录生成 `best.results.json`（含验证与测试全部指标）。
 
 ## 6. 小组分工
 

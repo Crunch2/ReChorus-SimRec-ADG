@@ -122,22 +122,39 @@ def is_transient_error(log_path):
     return any(m in text for m in markers) and 'filenotfounderror' not in text and 'unrecognized arguments' not in text
 
 
+def _resolve_task_path(value):
+    p = Path(value)
+    if p.is_absolute():
+        return value
+    norm = value.replace('\\', '/').lstrip('./')
+    repo_root = ROOT.parents[1]
+    if norm.startswith('复现工作区/') or (repo_root / norm).exists():
+        return str((repo_root / norm).resolve())
+    if norm.startswith(('runs/', 'data/')):
+        return str((ROOT / norm).resolve())
+    return value
+
+
 def build_command(task):
     entry = Path(task['entry_point'])
     if not entry.is_absolute():
         entry = ROOT / entry
     args = list(task['args'])
     # Ensure runner-managed resume and control file flags are clean and unique.
+    path_flags = {'--teacher_path', '--model_path', '--log_file', '--path'}
     cleaned = []
-    skip_next = False
-    for item in args:
-        if skip_next:
-            skip_next = False
-            continue
+    i = 0
+    while i < len(args):
+        item = args[i]
         if item in ('--resume', '--control_file'):
-            skip_next = True
+            i += 2
+            continue
+        if item in path_flags and i + 1 < len(args):
+            cleaned.extend([item, _resolve_task_path(args[i + 1])])
+            i += 2
             continue
         cleaned.append(item)
+        i += 1
     return [str(PYTHON), '-u', str(entry)] + cleaned + ['--resume', '1', '--control_file', str(CONTROL)]
 
 

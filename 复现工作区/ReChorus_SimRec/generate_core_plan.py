@@ -55,6 +55,53 @@ def flags(arguments):
     return dict(zip(arguments[::2], arguments[1::2]))
 
 
+def default_initial_tasks():
+    """Rebuild the 24 preserved supplemental tasks when no legacy plan file exists."""
+    datasets = (('grocery', 'Grocery_and_Gourmet_Food'), ('ml1m', 'ml-1m'))
+    tasks = []
+    for tag, ds in datasets:
+        tasks.append({
+            'name': f'faithful_teacher_{tag}_s42',
+            'args': [
+                '--model_name', 'SimRecTeacher', '--dataset', ds, '--n_layers', '4',
+                '--random_seed', '42', '--gpu', '0', '--emb_size', '32', '--epoch', '100',
+                '--early_stop', '0', '--batch_size', '4096', '--eval_batch_size', '512',
+                '--num_workers', '0', '--topk', '5,10,20,50', '--metric', 'NDCG,HR',
+                '--main_metric', 'NDCG@20',
+            ],
+        })
+    for seed in range(42, 47):
+        for tag, ds in datasets:
+            teacher_pt = str(ROOT / 'runs' / f'faithful_teacher_{tag}_s42' / 'best.pt')
+            tasks.append({
+                'name': f'faithful_student_{tag}_s{seed}',
+                'args': [
+                    '--model_name', 'SimRec', '--dataset', ds, '--n_layers', '4',
+                    '--random_seed', str(seed), '--teacher_path', teacher_pt,
+                    '--distill_batch', '100000', '--gpu', '0', '--emb_size', '32',
+                    '--epoch', '100', '--early_stop', '0', '--batch_size', '4096',
+                    '--eval_batch_size', '512', '--num_workers', '0',
+                    '--topk', '5,10,20,50', '--metric', 'NDCG,HR',
+                    '--main_metric', 'NDCG@20',
+                ],
+            })
+    for seed in range(42, 45):
+        for tag, ds in datasets:
+            for model in ('BUIR', 'DirectAU'):
+                tasks.append({
+                    'name': f'faithful_{model.lower()}_{tag}_s{seed}',
+                    'args': [
+                        '--model_name', model, '--dataset', ds,
+                        '--random_seed', str(seed), '--lr', '0.001', '--l2', '1e-6',
+                        '--gpu', '0', '--emb_size', '32', '--epoch', '100',
+                        '--early_stop', '0', '--batch_size', '1024', '--eval_batch_size', '512',
+                        '--num_workers', '0', '--topk', '5,10,20,50',
+                        '--metric', 'NDCG,HR', '--main_metric', 'NDCG@20',
+                    ],
+                })
+    return tasks
+
+
 class PlanBuilder:
     def __init__(self, existing):
         self.tasks, self.signatures, self.by_name = [], {}, {}
@@ -306,7 +353,10 @@ def main():
     parser.add_argument('--relocate-existing-paths', action='store_true',
                         help='For a new machine only: rebase preserved teacher paths, keeping historical results untouched.')
     args = parser.parse_args()
-    existing = json.loads(args.existing.read_text(encoding='utf-8-sig'))
+    if args.existing.is_file():
+        existing = json.loads(args.existing.read_text(encoding='utf-8-sig'))
+    else:
+        existing = {'tasks': default_initial_tasks()}
     result = build(existing)
     if args.relocate_existing_paths:
         for task in result['tasks'][:24]:

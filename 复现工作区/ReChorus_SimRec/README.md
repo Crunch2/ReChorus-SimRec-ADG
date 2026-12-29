@@ -1,6 +1,6 @@
 # SimRec 与 SimRecADG v2 on ReChorus 1.0
 
-本目录为课程期末大作业主项目：在 ReChorus 1.0（固定提交 `47fead107164f84d0838d6a2c2cf8749854e5091`）下完成 *Graph-less Collaborative Filtering*（SimRec, WWW 2023）的完整复现、对照实验与改进方法 `SimRecADG v2`。
+本目录为课程期末大作业主项目：在 ReChorus 1.0（固定提交 `47fead107164f84d0838d6a2c2cf8749854e5091`）下完成 *Graph-less Collaborative Filtering*（SimRec, WWW 2023）的核心模型与主实验复现，并开展对照与改进方法 `SimRecADG v2` 的扩展实验。
 
 全部正式训练合计 **395 项**（主队列 366/366 + `SimRecADG` 队列 29/29），均已完成 100 轮训练并通过 SHA256 与轮次审计，汇总见 `reports/summary_results.json`、`reports/finished_runs_verification.json` 与 `reports/adg_v2_summary.json`。
 
@@ -57,3 +57,28 @@
 & ../../.venvs/simrec310/Scripts/python.exe generate_report_figures.py
 & ../../.venvs/simrec310/Scripts/python.exe build_fig1_pptx.py
 ```
+
+## 5. 最小端到端复跑流程（以 Gowalla 为例）
+
+1. 按仓库根 `DATA_MANIFEST.json` 放置数据集并校验 SHA256。
+2. 训练单种子冻结教师（生成 `runs/demo_teacher_gowalla_s42/best.pt` 及同名 `.results.json`）：
+
+```powershell
+& ../../.venvs/simrec310/Scripts/python.exe src/matrix_main.py `
+  --model_name MatrixSimRecTeacher --dataset gowalla --path ../SimRec/Datasets `
+  --emb_size 32 --n_layers 4 --epoch 100 --lr 0.001 --reg 1e-7 --random_seed 42 `
+  --model_path runs/demo_teacher_gowalla_s42/best.pt
+```
+
+3. 运行原版 `SimRec` 或改进版 `SimRecADG v2`（`--surpass_beta > 0` 会自动读取 `<teacher_path>.results.json`；若仅提供权重文件，请显式传入 `--teacher_val_score <教师验证NDCG@20>`）：
+
+```powershell
+& ../../.venvs/simrec310/Scripts/python.exe src/matrix_main.py `
+  --model_name MatrixSimRecADG --dataset gowalla --path ../SimRec/Datasets `
+  --teacher_path runs/demo_teacher_gowalla_s42/best.pt --emb_size 32 --n_layers 4 --mlp_layers 1 `
+  --epoch 100 --lr 0.001 --random_seed 42 --surpass_beta 10.0 --l1_min_ratio 0.02 `
+  --l1_gate_min 1.0 --frontier_ratio 0.3 --frontier_pool 16 --smooth_kappa 2.0 `
+  --gated_mlp 0 --sphere_mode 0 --model_path runs/demo_adg_v2_gowalla_s42/best.pt
+```
+
+无既有 `实验计划.json` 时，`generate_core_plan.py --relocate-existing-paths --output 实验计划.json` 亦可独立生成早期 384 项核心复现计划模板（注：实际完成的 366 项主队列与该模板存在增删，精确任务清单见 `reports/summary_results.json` 与 `adg_queue/adg_plan.json`）。

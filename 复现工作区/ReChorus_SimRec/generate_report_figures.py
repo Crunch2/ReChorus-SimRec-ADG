@@ -874,7 +874,7 @@ def fig6_amazon_trajectory():
     ax1.plot(ep, v2_mean, color=C_OURS, linewidth=2.25, label=f'SimRecADG v2（best={v2_mean.max():.4f}）', zorder=5)
 
     ax1.axvline(cross_ep, color=C_TEAL, linestyle='--', linewidth=1.1, alpha=0.82, zorder=2,
-                label=f'首次超越教师（Epoch {cross_ep}）')
+                label=f'衰减触发均值（Epoch {cross_ep}）')
 
     ax1.set_ylabel('验证集 NDCG@20', labelpad=7)
     ax1.set_ylim(0.0, 0.070)
@@ -927,7 +927,8 @@ def fig7_representation_mad_tsne():
     ax_p.plot(diag, diag, color='#94A3B8', linestyle='--', linewidth=0.95, zorder=1)
 
     path_models = ['MLP-BPR', 'LightGCN', 'Teacher', 'SimRec', 'DirectAU']
-    mk_map = {'MLP-BPR': 'v', 'LightGCN': 's', 'Teacher': '^', 'SimRec': 'D', 'DirectAU': 'o', 'no_l3': 'o', 'no_l1': '^'}
+    mk_map = {'MLP-BPR': 'v', 'LightGCN': 's', 'Teacher': '^', 'SimRec': 'D', 'DirectAU': 'o',
+              'SGL': 'P', 'no_l3': 'o', 'no_l1': '^'}
     ds_cols = [('gowalla', 'Gowalla', C_NAVY), ('yelp', 'Yelp', C_TEAL), ('amazon', 'Amazon', C_OURS)]
 
     for ds, dlabel, col in ds_cols:
@@ -940,6 +941,11 @@ def fig7_representation_mad_tsne():
         for m, x0, y0 in zip(path_models, xs, ys):
             sz = 84 if m == 'SimRec' else 52
             ax_p.scatter(x0, y0, s=sz, color=col, marker=mk_map[m], edgecolors='#FFFFFF', linewidths=0.8, zorder=5)
+
+        if 'SGL' in mad_data[ds]:
+            s_sgl = mad_data[ds]['SGL']
+            ax_p.scatter(s_sgl['user'], s_sgl['item'], s=68, color=col, marker=mk_map['SGL'],
+                         edgecolors='#FFFFFF', linewidths=0.8, zorder=6)
 
         s_sim = mad_data[ds]['SimRec']
         for ab in ('no_l3', 'no_l1'):
@@ -954,6 +960,7 @@ def fig7_representation_mad_tsne():
         ('MLP-BPR',  (0.004, -0.014, 'left')),
         ('LightGCN', (0.005, -0.014, 'left')),
         ('Teacher',  (0.010, -0.013, 'left')),
+        ('SGL',      (-0.008, -0.014, 'right')),
         ('SimRec',   (-0.009, 0.004, 'right')),
         ('no_l3',    (-0.008, -0.012, 'right')),
         ('no_l1',    (0.009, -0.011, 'left')),
@@ -992,6 +999,7 @@ def fig7_representation_mad_tsne():
         Line2D([0], [0], color='#CBD5E1', lw=1.0, label='(U+I)/2 等均值线'),
         Line2D([0], [0], marker='v', color='w', markerfacecolor='#475569', markersize=6.0, label='MLP-BPR (▼)'),
         Line2D([0], [0], marker='s', color='w', markerfacecolor='#475569', markersize=5.8, label='LightGCN (■)'),
+        Line2D([0], [0], marker='P', color='w', markerfacecolor='#475569', markersize=6.2, label='SGL (+)'),
         Line2D([0], [0], marker='^', color='w', markerfacecolor='#475569', markersize=6.0, label='Teacher (▲)'),
         Line2D([0], [0], marker='D', color='w', markerfacecolor='#475569', markersize=6.0, label='SimRec (◆)'),
         Line2D([0], [0], marker='o', color='w', markerfacecolor='#475569', markersize=5.8, label='DirectAU (●)'),
@@ -999,7 +1007,7 @@ def fig7_representation_mad_tsne():
         Line2D([0], [0], marker='^', color='w', markerfacecolor='#FFFFFF', markeredgecolor='#475569', markeredgewidth=1.2, markersize=5.8, label='no_l1 (△)'),
     ]
     ax_p.legend(handles=legend_h, loc='upper center', bbox_to_anchor=(0.5, -0.145),
-                fontsize=7.0, ncol=4, columnspacing=1.1, handletextpad=0.45)
+                fontsize=6.9, ncol=5, columnspacing=1.0, handletextpad=0.45)
 
     # Right half: 2x2 Marginal-Density KDE Contour Tiles
     right_gs = outer[1].subgridspec(2, 2, hspace=0.28, wspace=0.22)
