@@ -1,37 +1,15 @@
 % !TEX program = xelatex
 \documentclass[a4paper,10.5pt]{ctexart}
 
-% ==================== 页面与版心 ====================
+% ==================== 页面与版心（经典 A4 论文比例） ====================
 \usepackage{geometry}
-\geometry{
-    a4paper,
-    top=2.25cm,
-    bottom=2.20cm,
-    left=2.15cm,
-    right=2.15cm,
-    headheight=15pt,
-    headsep=14pt,
-    footskip=24pt
-}
+\geometry{a4paper, top=2.35cm, bottom=2.35cm, left=2.4cm, right=2.4cm}
 
-% ==================== 配色体系（与图表严格呼应） ====================
-\usepackage{xcolor}
-\definecolor{brand}{HTML}{1B365D}      % 深海军蓝：主色调 / 一级标题 / 表顶底线
-\definecolor{brandmid}{HTML}{2F5586}   % 中灰蓝：二级标题 / 行内代码 / 链接
-\definecolor{accent}{HTML}{C04A2B}     % 砖红：极克制的数据高亮（与 ADG v2 图一致）
-\definecolor{ink}{HTML}{1F2937}        % 深炭灰：正文文字（柔和耐读）
-\definecolor{muted}{HTML}{64748B}      % 灰蓝：页眉页脚 / 副标题次要信息
-\definecolor{tint}{HTML}{F4F7FA}       % 极浅蓝灰：元信息卡片底色
-\definecolor{tblhead}{HTML}{EAF0F6}    % 浅灰蓝：表头底色
-\definecolor{tblstripe}{HTML}{F8FAFC}  % 极淡斑马纹
-\definecolor{tblours}{HTML}{FDF4F0}    % 极淡暖底：突出 SimRecADG v2 行
-\definecolor{rulegray}{HTML}{D5DFEA}   % 细分割线与卡片边框
-
-% ==================== 现代静态字体搭配 ====================
+% ==================== 字体（纯黑白静态字体） ====================
 \usepackage{fontspec}
-\setmainfont[Scale=0.98]{Palatino Linotype}
-\setsansfont[Scale=0.94]{Noto Sans}
-\setmonofont[Scale=0.86]{Consolas}
+\setmainfont{Times New Roman}
+\setsansfont{Noto Sans}
+\setmonofont[Scale=0.88]{Consolas}
 \setCJKmainfont[BoldFont=STZhongsong, ItalicFont=STKaiti]{STSong}
 \setCJKsansfont[
     Path=C:/Windows/Fonts/,
@@ -40,10 +18,9 @@
 \setCJKmonofont{STSong}
 
 % ==================== 常用宏包 ====================
+\usepackage{indentfirst}
 \usepackage{amsmath,amssymb}
 \usepackage{booktabs}
-\usepackage{colortbl}
-\usepackage{tabularx}
 \usepackage{array}
 \usepackage{float}
 \usepackage{cite}
@@ -53,165 +30,70 @@
 \usepackage{caption}
 \usepackage{enumitem}
 \usepackage{titlesec}
-\usepackage{fancyhdr}
-\usepackage{lastpage}
 \usepackage{microtype}
-\usepackage[skins]{tcolorbox}
 \usepackage{hyperref}
 
 \hypersetup{
-    colorlinks=true,
-    urlcolor=brandmid,
-    citecolor=brandmid,
-    linkcolor=brand,
+    hidelinks,
     pdfborder={0 0 0},
     pdftitle={基于 ReChorus 的无图协同过滤论文复现与改进报告},
     pdfauthor={黄浩明, 黄文韬}
 }
 
-% ==================== 排版微调 ====================
+% ==================== 经典论文段落与标题 ====================
 \hyphenpenalty=3000
 \exhyphenpenalty=3000
 \setlength{\parindent}{2em}
-\setlength{\parskip}{4pt}
-\linespread{1.32}
-\color{ink}
+\setlength{\parskip}{0pt}
+\linespread{1.28}
 
-% 优雅行内代码样式
-\let\origtexttt\texttt
-\renewcommand{\texttt}[1]{{\origtexttt{\color{brandmid}#1}}}
+% 不带星号，确保每章、每节第一段严格首行缩进两字符
+\titleformat{\section}{\fontsize{12.5}{16}\selectfont\sffamily\bfseries}{}{0pt}{}
+\titlespacing{\section}{0pt}{14pt}{6pt}
+\titleformat{\subsection}{\fontsize{10.5}{14}\selectfont\sffamily\bfseries}{}{0pt}{}
+\titlespacing{\subsection}{0pt}{10pt}{4pt}
 
-% 列表样式
-\setlist[itemize]{
-    leftmargin=1.5em,
-    itemsep=2.5pt,
-    topsep=3pt,
-    parsep=0pt,
-    label={\textcolor{brand}{\raisebox{0.15ex}{\tiny$\blacksquare$}}}
-}
-\setlist[enumerate]{
-    leftmargin=1.9em,
-    itemsep=3pt,
-    topsep=4pt,
-    parsep=0pt,
-    label={\sffamily\bfseries\color{brand}\arabic*.}
-}
+% 经典居中纯黑页码，无页眉线
+\pagestyle{plain}
 
-% 章节标题：深蓝竖条 + 思源黑体 + 全宽细分割线
-\titleformat{\section}
-    {\fontsize{12.5}{16}\selectfont\sffamily\bfseries\color{brand}}
-    {\textcolor{brand}{\rule[-0.15em]{3pt}{1.05em}}\hspace{0.55em}}
-    {0pt}
-    {}
-    [\vspace{2.5pt}{\color{rulegray}\titlerule[0.6pt]}]
-\titleformat{name=\section,numberless}
-    {\fontsize{12.5}{16}\selectfont\sffamily\bfseries\color{brand}}
-    {\textcolor{brand}{\rule[-0.15em]{3pt}{1.05em}}\hspace{0.55em}}
-    {0pt}
-    {}
-    [\vspace{2.5pt}{\color{rulegray}\titlerule[0.6pt]}]
-\titlespacing*{\section}{0pt}{16pt}{8pt}
-
-\titleformat{\subsection}
-    {\fontsize{10.8}{14}\selectfont\sffamily\bfseries\color{brandmid}}
-    {}
-    {0pt}
-    {}
-\titlespacing*{\subsection}{0pt}{12pt}{4pt}
-
-% 页眉页脚
-\pagestyle{fancy}
-\fancyhf{}
-\renewcommand{\headrulewidth}{0.45pt}
-\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height \headrulewidth\hfill}}
-\renewcommand{\footrulewidth}{0pt}
-\fancyhead[L]{\footnotesize\sffamily\color{muted}基于 ReChorus 的无图协同过滤论文复现与改进报告}
-\fancyhead[R]{\footnotesize\sffamily\color{muted}第 15 组 · 黄浩明 / 黄文韬}
-\fancyfoot[C]{\footnotesize\sffamily\color{muted}第 \thepage\ 页 / 共 \pageref{LastPage}\ 页}
-
-\fancypagestyle{plain}{
-    \fancyhf{}
-    \renewcommand{\headrulewidth}{0pt}
-    \renewcommand{\footrulewidth}{0pt}
-    \fancyfoot[C]{\footnotesize\sffamily\color{muted}第 \thepage\ 页 / 共 \pageref{LastPage}\ 页}
-}
-
-% 图表注与表格全局美学
+% 图表注与三线表间距
 \renewcommand{\figurename}{图}
 \renewcommand{\tablename}{表}
-\captionsetup{
-    font={small,sf},
-    labelfont={bf,color=brand},
-    textfont={color=ink},
-    labelsep=quad,
-    skip=6pt
-}
-\setlength{\aboverulesep}{0pt}
-\setlength{\belowrulesep}{0pt}
-\setlength{\extrarowheight}{2.2pt}
-\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
-\newcolumntype{R}{>{\raggedleft\arraybackslash}X}
-\newcolumntype{L}{>{\raggedright\arraybackslash}p}
+\captionsetup{font={small}, labelfont=bf, labelsep=quad, skip=5pt}
 
-% 浮动体间距（适度呼吸感，避免挤在一起）
-\setlength{\floatsep}{12pt plus 2pt minus 2pt}
-\setlength{\textfloatsep}{14pt plus 2pt minus 3pt}
-\setlength{\intextsep}{12pt plus 2pt minus 2pt}
+% 列表样式（纯黑白紧凑）
+\setlist[itemize]{leftmargin=2em, itemsep=2pt, topsep=3pt, parsep=0pt}
+\setlist[enumerate]{leftmargin=2em, itemsep=2pt, topsep=3pt, parsep=0pt}
+
+% 浮动体呼吸感
+\setlength{\floatsep}{11pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{13pt plus 2pt minus 3pt}
+\setlength{\intextsep}{11pt plus 2pt minus 2pt}
 \renewcommand{\topfraction}{0.88}
 \renewcommand{\bottomfraction}{0.82}
 \renewcommand{\textfraction}{0.10}
 \renewcommand{\floatpagefraction}{0.75}
 
-% 参考文献编号深蓝化
-\makeatletter
-\renewcommand\@biblabel[1]{\sffamily\bfseries\color{brand}[#1]}
-\makeatother
-
 \begin{document}
-\thispagestyle{plain}
 
-% ==================== 顶部标题区 ====================
-\noindent{\color{brand}\rule{\linewidth}{2.4pt}}\\[8pt]
-{\footnotesize\sffamily\bfseries\color{brandmid}机器学习期末大作业 \;\textperiodcentered\; 论文复现与改进报告}\\[5pt]
-{\fontsize{17.5}{23}\selectfont\sffamily\bfseries\color{brand}基于 ReChorus 的无图协同过滤论文复现与改进报告}\\[4pt]
-{\fontsize{9.2}{12.5}\selectfont\itshape\color{muted}Core Reproduction and Adaptive Distillation Enhancement of Graph-less Collaborative Filtering (WWW 2023)}
+% ==================== 经典论文标题区（纯黑白） ====================
+\begin{center}
+    {\fontsize{16}{22}\selectfont\sffamily\bfseries 基于 ReChorus 的无图协同过滤论文复现与改进报告}\\[8pt]
+    {\normalsize 黄浩明（24334051）\quad 黄文韬（24334058）}\\[4pt]
+    {\small 第 15 组 \quad 复现论文：\textit{Graph-less Collaborative Filtering}（WWW 2023，课程指定列表）}\\[2pt]
+    {\small 代码仓库：\url{https://github.com/Crunch2/ReChorus-SimRec-ADG}}
+\end{center}
 
-\vspace{8pt}
-\begin{tcolorbox}[
-    enhanced,
-    colback=tint,
-    colframe=rulegray,
-    boxrule=0.5pt,
-    arc=2.5pt,
-    borderline west={2.8pt}{0pt}{brand},
-    left=11pt, right=11pt, top=7pt, bottom=7pt,
-    before skip=2pt, after skip=7pt
-]
-\small\sffamily\renewcommand{\arraystretch}{1.28}\setlength{\extrarowheight}{0pt}
-\begin{tabular}{@{}l@{\hspace{10pt}}p{0.78\linewidth}@{}}
-    \textbf{\color{brand}复现论文} & \textit{Graph-less Collaborative Filtering}，WWW 2023（课程指定论文列表） \\
-    \textbf{\color{brand}小组编号} & 第 15 组 \\
-    \textbf{\color{brand}小组成员} & 黄浩明（24334051）、黄文韬（24334058） \\
-    \textbf{\color{brand}代码仓库} & \url{https://github.com/Crunch2/ReChorus-SimRec-ADG} \\
-\end{tabular}
-\end{tcolorbox}
-
-\begin{tcolorbox}[
-    enhanced,
-    colback=white,
-    colframe=rulegray,
-    boxrule=0.5pt,
-    arc=2.5pt,
-    left=11pt, right=11pt, top=6pt, bottom=6pt,
-    before skip=0pt, after skip=6pt
-]
-{\small\sffamily\bfseries\color{brand}小组分工}\par\vspace{2pt}
-{\small
-\begin{itemize}[leftmargin=1.2em, itemsep=2.2pt, topsep=1pt]
-    \item \textbf{\color{ink}黄浩明（24334051）：}负责原论文精读与方法公式梳理，完成 SimRec 教师与学生模型、\texttt{MatrixReader} 与 \texttt{MatrixRunner} 适配以及改进方法 \texttt{SimRecADG v2} 的 ReChorus 1.0 接入与双精度数值核对；承担主复现前 3 个随机种子 42 至 44 及全部改进队列实验的执行与校验；负责全量实验汇总、课程报告撰写与最终代码仓库整理发布。
-    \item \textbf{\color{ink}黄文韬（24334058）：}负责 14 种原论文基线与新增 BUIR、DirectAU 的 ReChorus 适配、CPU 续跑核查及验证集超参调优；承担主复现其余 2 个随机种子 45 至 46、九变体消融与作者教师对照等批量实验执行；负责原生嵌入 MAD 与 t-SNE 表示分析、CUDA 推理计时实验、全部输出数据清洗汇总以及报告全部 8 张核心图表与架构总览图的绘制与视觉核查。
-\end{itemize}}
-\end{tcolorbox}
+\vspace{6pt}
+\begin{center}
+\begin{minipage}{0.94\linewidth}
+    \small\linespread{1.24}\selectfont
+    \noindent\textbf{小组分工}\par\vspace{2pt}
+    \noindent\textbf{黄浩明（24334051）：}负责原论文精读与方法公式梳理，完成 SimRec 教师与学生模型、\texttt{MatrixReader} 与 \texttt{MatrixRunner} 适配以及改进方法 \texttt{SimRecADG v2} 的 ReChorus 1.0 接入与双精度数值核对；承担主复现前 3 个随机种子 42 至 44 及全部改进队列实验的执行与校验；负责全量实验汇总、课程报告撰写与最终代码仓库整理发布。\par\vspace{2pt}
+    \noindent\textbf{黄文韬（24334058）：}负责 14 种原论文基线与新增 BUIR、DirectAU 的 ReChorus 适配、CPU 续跑核查及验证集超参调优；承担主复现其余 2 个随机种子 45 至 46、九变体消融与作者教师对照等批量实验执行；负责原生嵌入 MAD 与 t-SNE 表示分析、CUDA 推理计时实验、全部输出数据清洗汇总以及报告全部 8 张核心图表与架构总览图的绘制与视觉核查。
+\end{minipage}
+\end{center}
+\vspace{4pt}
 
 % ==================== 一、背景介绍与复现目标 ====================
 \section{一、背景介绍与复现目标}
@@ -265,22 +147,18 @@ WWW 2023 论文 \textit{Graph-less Collaborative Filtering}\cite{xia2023simrec} 
     \centering
     \caption{五套实验数据集统计与评估协议}
     \label{tab:datasets}
-    \small\sffamily\renewcommand{\arraystretch}{1.24}\setlength{\tabcolsep}{7pt}
-    \arrayrulecolor{brand}
-    \begin{tabularx}{\linewidth}{@{}lrrr>{\raggedright\arraybackslash}p{2.7cm}>{\raggedright\arraybackslash}X@{}}
-        \toprule[1.1pt]
-        \rowcolor{tblhead}
-        \textbf{\color{brand}数据集} & \textbf{\color{brand}用户数} & \textbf{\color{brand}物品数} & \textbf{\color{brand}训练交互数} & \textbf{\color{brand}评估协议} & \textbf{\color{brand}主要指标} \\
-        \arrayrulecolor{rulegray}\midrule[0.6pt]
+    \small\renewcommand{\arraystretch}{1.16}\setlength{\tabcolsep}{7pt}
+    \begin{tabular}{lrrrll}
+        \toprule
+        数据集 & 用户数 & 物品数 & 训练交互数 & 评估协议 & 主要指标 \\
+        \midrule
         Gowalla & 25{,}557 & 19{,}747 & 294{,}983 & 全候选多正例 & Recall / NDCG@20, 40 \\
-        \rowcolor{tblstripe}
         Yelp    & 42{,}712 & 26{,}822 & 182{,}357 & 全候选多正例 & Recall / NDCG@20, 40 \\
         Amazon  & 76{,}469 & 83{,}761 & 966{,}680 & 全候选多正例 & Recall / NDCG@20, 40 \\
-        \rowcolor{tblstripe}
         Grocery & 14{,}681 &  8{,}713 & 121{,}892 & 1 正例 + 99 负例 & HR / NDCG@5, 10, 20, 50 \\
         ml-1m   &  6{,}040 &  3{,}706 & 988{,}129 & 1 正例 + 99 负例 & HR / NDCG@5, 10, 20, 50 \\
-        \arrayrulecolor{brand}\bottomrule[1.1pt]
-    \end{tabularx}
+        \bottomrule
+    \end{tabular}
 \end{table}
 
 原作者三套矩阵数据的验证与测试均仅屏蔽训练交互，保留原划分中的冷用户；框架内置两套数据集直接沿用自带的 \texttt{train}、\texttt{dev} 与 \texttt{test} 划分以及固定 99 负例。全部实验统一训练 100 轮，嵌入维度设为 32，使用学习率 0.001 的 Adam 优化器，严格依据验证集 NDCG@20 挑选最佳模型后再计算测试指标，测试集不参与任何选参。LightGCN、SGL、NCL 与 HCCF 在三个原数据集上先从三个候选中按验证集选出最佳配置，再补跑种子 43 与 44；补充数据上的 BUIR\cite{lee2021buir} 和 DirectAU\cite{wang2022directau} 同时报告默认配置与验证集调优配置。全部正式训练累计消耗约 384.5 GPU 小时。
@@ -307,30 +185,23 @@ WWW 2023 论文 \textit{Graph-less Collaborative Filtering}\cite{xia2023simrec} 
     \centering
     \caption{两套 ReChorus 内置补充数据集上的模型对比}
     \label{tab:supp}
-    \small\sffamily\renewcommand{\arraystretch}{1.22}\setlength{\tabcolsep}{6pt}
-    \arrayrulecolor{brand}
-    \begin{tabularx}{\linewidth}{@{}Yrrrr@{}}
-        \toprule[1.1pt]
-        \rowcolor{tblhead}
-        \textbf{\color{brand}模型} & \textbf{\color{brand}Grocery HR@20} & \textbf{\color{brand}Grocery NDCG@20} & \textbf{\color{brand}ml-1m HR@20} & \textbf{\color{brand}ml-1m NDCG@20} \\
-        \arrayrulecolor{rulegray}\midrule[0.6pt]
+    \small\renewcommand{\arraystretch}{1.16}\setlength{\tabcolsep}{5.5pt}
+    \begin{tabular}{lrrrr}
+        \toprule
+        模型 & Grocery HR@20 & Grocery NDCG@20 & ml-1m HR@20 & ml-1m NDCG@20 \\
+        \midrule
         DirectAU 默认配置 & 0.4892$\pm$0.0021 & 0.2514$\pm$0.0012 & 0.6803$\pm$0.0010 & 0.3624$\pm$0.0012 \\
-        \rowcolor{tblstripe}
         DirectAU 验证调优 & 0.5921$\pm$0.0020 & 0.3154$\pm$0.0010 & 0.7321$\pm$0.0023 & 0.3972$\pm$0.0005 \\
         BUIR 默认配置 & 0.5836$\pm$0.0055 & 0.3004$\pm$0.0004 & 0.7566$\pm$0.0135 & 0.3778$\pm$0.0093 \\
-        \rowcolor{tblstripe}
         BUIR 验证调优 & 0.6056$\pm$0.0049 & 0.3215$\pm$0.0018 & 0.7855$\pm$0.0056 & 0.4025$\pm$0.0048 \\
         BPRMF & 0.6047$\pm$0.0011 & 0.3198$\pm$0.0007 & \textbf{0.8423$\pm$0.0016} & 0.4476$\pm$0.0018 \\
-        \rowcolor{tblstripe}
         LightGCN & \textbf{0.6234$\pm$0.0020} & \textbf{0.3321$\pm$0.0006} & 0.8338$\pm$0.0009 & 0.4367$\pm$0.0011 \\
         SimRecTeacher 单种子 & 0.6055 & 0.3209 & 0.8396 & 0.4479 \\
-        \rowcolor{tblstripe}
         SimRec 原版 5 种子 & 0.6027$\pm$0.0010 & 0.3195$\pm$0.0010 & 0.8392$\pm$0.0013 & 0.4465$\pm$0.0012 \\
         SimRecPlus 早期改进 & 0.5996$\pm$0.0010 & 0.3176$\pm$0.0004 & 0.8412$\pm$0.0021 & \textbf{0.4493$\pm$0.0011} \\
-        \rowcolor{tblours}
-        \textbf{\color{brand}SimRecADG v2 三种子} & 0.6040$\pm$0.0017 & 0.3198$\pm$0.0012 & 0.8403$\pm$0.0017 & 0.4487$\pm$0.0012 \\
-        \arrayrulecolor{brand}\bottomrule[1.1pt]
-    \end{tabularx}
+        \textbf{SimRecADG v2 三种子} & 0.6040$\pm$0.0017 & 0.3198$\pm$0.0012 & 0.8403$\pm$0.0017 & 0.4487$\pm$0.0012 \\
+        \bottomrule
+    \end{tabular}
 \end{table}
 
 \begin{figure}[htbp]
@@ -360,25 +231,21 @@ WWW 2023 论文 \textit{Graph-less Collaborative Filtering}\cite{xia2023simrec} 
     \centering
     \caption{原论文 Table 3 与本地核心消融结果并排对比（测试集 NDCG@20）}
     \label{tab:ablation_cmp}
-    \small\sffamily\renewcommand{\arraystretch}{1.24}\setlength{\tabcolsep}{4.5pt}
-    \arrayrulecolor{brand}
-    \begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}Xrrrr@{}}
-        \toprule[1.1pt]
-        \rowcolor{tblhead}
-        \textbf{\color{brand}数据集} & \textbf{\color{brand}来源} & \textbf{\color{brand}完整 SimRec} & \textbf{\color{brand}去 $L_1$} & \textbf{\color{brand}去全部 $L_2$} & \textbf{\color{brand}去全部 $L_3$} \\
-        \arrayrulecolor{rulegray}\midrule[0.6pt]
+    \small\renewcommand{\arraystretch}{1.16}\setlength{\tabcolsep}{5pt}
+    \begin{tabular}{llrrrr}
+        \toprule
+        数据集 & 来源 & 完整 SimRec & 去 $L_1$ & 去全部 $L_2$ & 去全部 $L_3$ \\
+        \midrule
         Gowalla & 原论文   & 0.1592 & 0.1415 ($-$11.1\%) & 0.1451 ($-$8.9\%)  & 0.1480 ($-$7.0\%) \\
         Gowalla & 本地均值 & 0.1597 & 0.1533 ($-$4.0\%)  & 0.1560 ($-$2.4\%)  & 0.0444 ($-$72.2\%) \\
-        \arrayrulecolor{rulegray}\midrule[0.35pt]
-        \rowcolor{tblstripe}
+        \addlinespace[4pt]
         Yelp    & 原论文   & 0.0414 & 0.0377 ($-$8.9\%)  & 0.0399 ($-$3.6\%)  & 0.0407 ($-$1.7\%) \\
-        \rowcolor{tblstripe}
         Yelp    & 本地均值 & 0.0394 & 0.0335 ($-$15.0\%) & 0.0380 ($-$3.7\%)  & 0.0373 ($-$5.5\%) \\
-        \arrayrulecolor{rulegray}\midrule[0.35pt]
+        \addlinespace[4pt]
         Amazon  & 原论文   & 0.0734 & 0.0692 ($-$5.7\%)  & 0.0626 ($-$14.7\%) & 0.0605 ($-$17.6\%) \\
-        Amazon  & 本地均值 & 0.0712 & \textbf{\color{accent}0.0869 (+21.9\%)} & 0.0699 ($-$1.9\%) & 0.0091 ($-$87.2\%) \\
-        \arrayrulecolor{brand}\bottomrule[1.1pt]
-    \end{tabularx}
+        Amazon  & 本地均值 & 0.0712 & \textbf{0.0869 (+21.9\%)} & 0.0699 ($-$1.9\%) & 0.0091 ($-$87.2\%) \\
+        \bottomrule
+    \end{tabular}
 \end{table}
 \FloatBarrier
 
@@ -386,7 +253,6 @@ WWW 2023 论文 \textit{Graph-less Collaborative Filtering}\cite{xia2023simrec} 
     \item \textbf{全候选对比正则 $L_3$ 是维持表示不坍缩的关键：}严格按官方源码置 \texttt{screg}=0 去掉全部 $L_3$ 后，Gowalla 与 Amazon 的 NDCG@20 骤降 \textbf{72.2\%} 与 \textbf{87.2\%}，与正样本项缺少负例推力必然发散坍缩的机理吻合；原论文 Table 3 仅降 7.0\% 与 17.6\%，可能采用了不同的负样本回退或早期测试峰值口径。
     \item \textbf{Amazon 上去掉 $L_1$ 呈现与原表相反的反转：}去掉排序蒸馏 $L_1$ 后，Gowalla 与 Yelp 分别下降 4.0\% 与 15.0\%，与原表方向一致；但 \textbf{Amazon 却由 0.0712 跃升至 0.0869（+21.9\%）}，而原论文 Table 3 为下降 5.7\%。这直接指向本地自训教师偏弱与流行度偏置问题，启发了第五章的改进设计。
 \end{enumerate}
-\FloatBarrier
 
 \subsection{4.5 表示分散度与 CUDA 推理效率}
 
@@ -441,23 +307,18 @@ WWW 2023 论文 \textit{Graph-less Collaborative Filtering}\cite{xia2023simrec} 
     \centering
     \caption{SimRecADG v2 五数据集 3 种子对比}
     \label{tab:adg}
-    \footnotesize\sffamily\renewcommand{\arraystretch}{1.26}\setlength{\tabcolsep}{4pt}
-    \arrayrulecolor{brand}
-    \begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}Xrrr@{}}
-        \toprule[1.1pt]
-        \rowcolor{tblhead}
-        \textbf{\color{brand}数据集} & \textbf{\color{brand}指标} & \textbf{\color{brand}原版 SimRec 三种子} & \textbf{\color{brand}SimRecADG v2 三种子} & \textbf{\color{brand}相对变化} \\
-        \arrayrulecolor{rulegray}\midrule[0.6pt]
+    \footnotesize\renewcommand{\arraystretch}{1.18}\setlength{\tabcolsep}{4pt}
+    \begin{tabular}{llrrr}
+        \toprule
+        数据集 & 指标 & 原版 SimRec 三种子 & SimRecADG v2 三种子 & 相对变化 \\
+        \midrule
         Grocery & HR@20 / NDCG@20 & 0.6026$\pm$0.0014 / 0.3195$\pm$0.0013 & \textbf{0.6040$\pm$0.0017 / 0.3198$\pm$0.0012} & +0.24\% / +0.10\% \\
-        \rowcolor{tblstripe}
         ml-1m   & HR@20 / NDCG@20 & 0.8396$\pm$0.0017 / 0.4469$\pm$0.0012 & \textbf{0.8403$\pm$0.0017 / 0.4487$\pm$0.0012} & +0.08\% / \textbf{+0.40\%} \\
         Gowalla & Recall@20 / NDCG@20 & 0.2447$\pm$0.0001 / 0.1598$\pm$0.0004 & \textbf{0.2459$\pm$0.0010 / 0.1600$\pm$0.0005} & +0.50\% / +0.10\% \\
-        \rowcolor{tblstripe}
         Yelp    & Recall@20 / NDCG@20 & 0.0787$\pm$0.0003 / 0.0394$\pm$0.0002 & 0.0786$\pm$0.0004 / 0.0392$\pm$0.0002 & $-$0.19\% / $-$0.51\% \\
-        \rowcolor{tblours}
-        \textbf{\color{brand}Amazon} & Recall@20 / NDCG@20 & 0.1044$\pm$0.0003 / 0.0713$\pm$0.0001 & \textbf{0.1215$\pm$0.0001 / 0.0871$\pm$0.0001} & \textbf{\color{accent}+16.35\% / +22.06\%} \\
-        \arrayrulecolor{brand}\bottomrule[1.1pt]
-    \end{tabularx}
+        \textbf{Amazon} & Recall@20 / NDCG@20 & 0.1044$\pm$0.0003 / 0.0713$\pm$0.0001 & \textbf{0.1215$\pm$0.0001 / 0.0871$\pm$0.0001} & \textbf{+16.35\% / +22.06\%} \\
+        \bottomrule
+    \end{tabular}
 \end{table}
 
 \begin{figure}[htbp]
@@ -488,8 +349,8 @@ WWW 2023 论文 \textit{Graph-less Collaborative Filtering}\cite{xia2023simrec} 
 
 % ==================== 参考文献 ====================
 \begin{thebibliography}{22}
-\footnotesize\linespread{1.22}\selectfont
-\setlength{\itemsep}{2.2pt}
+\small\linespread{1.18}\selectfont
+\setlength{\itemsep}{2pt}
 \setlength{\parsep}{0pt}
 \bibitem{xia2023simrec} Lianghao Xia, Chao Huang, Jiao Shi, and Yong Xu. \textit{Graph-less Collaborative Filtering}. In \textit{Proceedings of the ACM Web Conference (WWW)}, 2023: 17--27.
 \bibitem{wang2022rechorus} 王晨阳, 任一, 马为之, 张敏, 刘奕群, 马少平. ReChorus: 综合高效易扩展的轻量级推荐算法框架. \textit{软件学报}, 2022, 33(4): 1430--1438.
