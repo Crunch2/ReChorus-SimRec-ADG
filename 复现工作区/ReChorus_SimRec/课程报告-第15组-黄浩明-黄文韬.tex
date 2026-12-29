@@ -1,19 +1,49 @@
 % !TEX program = xelatex
 \documentclass[a4paper,10.5pt]{ctexart}
 
+% ==================== 页面与版心 ====================
 \usepackage{geometry}
-\geometry{a4paper, top=1.7cm, bottom=1.7cm, left=1.9cm, right=1.9cm}
+\geometry{
+    a4paper,
+    top=2.25cm,
+    bottom=2.20cm,
+    left=2.15cm,
+    right=2.15cm,
+    headheight=15pt,
+    headsep=14pt,
+    footskip=24pt
+}
 
+% ==================== 配色体系（与图表严格呼应） ====================
+\usepackage{xcolor}
+\definecolor{brand}{HTML}{1B365D}      % 深海军蓝：主色调 / 一级标题 / 表顶底线
+\definecolor{brandmid}{HTML}{2F5586}   % 中灰蓝：二级标题 / 行内代码 / 链接
+\definecolor{accent}{HTML}{C04A2B}     % 砖红：极克制的数据高亮（与 ADG v2 图一致）
+\definecolor{ink}{HTML}{1F2937}        % 深炭灰：正文文字（柔和耐读）
+\definecolor{muted}{HTML}{64748B}      % 灰蓝：页眉页脚 / 副标题次要信息
+\definecolor{tint}{HTML}{F4F7FA}       % 极浅蓝灰：元信息卡片底色
+\definecolor{tblhead}{HTML}{EAF0F6}    % 浅灰蓝：表头底色
+\definecolor{tblstripe}{HTML}{F8FAFC}  % 极淡斑马纹
+\definecolor{tblours}{HTML}{FDF4F0}    % 极淡暖底：突出 SimRecADG v2 行
+\definecolor{rulegray}{HTML}{D5DFEA}   % 细分割线与卡片边框
+
+% ==================== 现代静态字体搭配 ====================
 \usepackage{fontspec}
-\setmainfont{Times New Roman}
-\setsansfont{Microsoft YaHei}
-\setmonofont[Scale=0.88]{Consolas}
-\setCJKmainfont[BoldFont=SimHei,ItalicFont=KaiTi]{SimSun}
-\setCJKsansfont{SimHei}
-\setCJKmonofont{SimSun}
+\setmainfont[Scale=0.98]{Palatino Linotype}
+\setsansfont[Scale=0.94]{Noto Sans}
+\setmonofont[Scale=0.86]{Consolas}
+\setCJKmainfont[BoldFont=STZhongsong, ItalicFont=STKaiti]{STSong}
+\setCJKsansfont[
+    Path=C:/Windows/Fonts/,
+    BoldFont={Noto Sans SC Bold (TrueType).otf}
+]{Noto Sans SC (TrueType).otf}
+\setCJKmonofont{STSong}
 
+% ==================== 常用宏包 ====================
 \usepackage{amsmath,amssymb}
 \usepackage{booktabs}
+\usepackage{colortbl}
+\usepackage{tabularx}
 \usepackage{array}
 \usepackage{float}
 \usepackage{cite}
@@ -21,56 +51,169 @@
 \usepackage{graphicx}
 \graphicspath{{./}{复现工作区/ReChorus_SimRec/}}
 \usepackage{caption}
+\usepackage{enumitem}
 \usepackage{titlesec}
 \usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{microtype}
+\usepackage[skins]{tcolorbox}
 \usepackage{hyperref}
 
+\hypersetup{
+    colorlinks=true,
+    urlcolor=brandmid,
+    citecolor=brandmid,
+    linkcolor=brand,
+    pdfborder={0 0 0},
+    pdftitle={基于 ReChorus 的无图协同过滤论文复现与改进报告},
+    pdfauthor={黄浩明, 黄文韬}
+}
+
+% ==================== 排版微调 ====================
 \hyphenpenalty=3000
 \exhyphenpenalty=3000
+\setlength{\parindent}{2em}
+\setlength{\parskip}{4pt}
+\linespread{1.32}
+\color{ink}
 
-\hypersetup{colorlinks=false, hidelinks, pdfborder={0 0 0}}
+% 优雅行内代码样式
+\let\origtexttt\texttt
+\renewcommand{\texttt}[1]{{\origtexttt{\color{brandmid}#1}}}
 
-\titleformat{\section}{\large\bfseries\heiti}{}{0pt}{}
-\titlespacing*{\section}{0pt}{13pt}{6pt}
-\titleformat{\subsection}{\normalsize\bfseries\heiti}{}{0pt}{}
-\titlespacing*{\subsection}{0pt}{10pt}{4pt}
+% 列表样式
+\setlist[itemize]{
+    leftmargin=1.5em,
+    itemsep=2.5pt,
+    topsep=3pt,
+    parsep=0pt,
+    label={\textcolor{brand}{\raisebox{0.15ex}{\tiny$\blacksquare$}}}
+}
+\setlist[enumerate]{
+    leftmargin=1.9em,
+    itemsep=3pt,
+    topsep=4pt,
+    parsep=0pt,
+    label={\sffamily\bfseries\color{brand}\arabic*.}
+}
 
+% 章节标题：深蓝竖条 + 思源黑体 + 全宽细分割线
+\titleformat{\section}
+    {\fontsize{12.5}{16}\selectfont\sffamily\bfseries\color{brand}}
+    {\textcolor{brand}{\rule[-0.15em]{3pt}{1.05em}}\hspace{0.55em}}
+    {0pt}
+    {}
+    [\vspace{2.5pt}{\color{rulegray}\titlerule[0.6pt]}]
+\titleformat{name=\section,numberless}
+    {\fontsize{12.5}{16}\selectfont\sffamily\bfseries\color{brand}}
+    {\textcolor{brand}{\rule[-0.15em]{3pt}{1.05em}}\hspace{0.55em}}
+    {0pt}
+    {}
+    [\vspace{2.5pt}{\color{rulegray}\titlerule[0.6pt]}]
+\titlespacing*{\section}{0pt}{16pt}{8pt}
+
+\titleformat{\subsection}
+    {\fontsize{10.8}{14}\selectfont\sffamily\bfseries\color{brandmid}}
+    {}
+    {0pt}
+    {}
+\titlespacing*{\subsection}{0pt}{12pt}{4pt}
+
+% 页眉页脚
 \pagestyle{fancy}
 \fancyhf{}
-\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\headrulewidth}{0.45pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height \headrulewidth\hfill}}
 \renewcommand{\footrulewidth}{0pt}
-\fancyfoot[C]{\small\thepage}
+\fancyhead[L]{\footnotesize\sffamily\color{muted}基于 ReChorus 的无图协同过滤论文复现与改进报告}
+\fancyhead[R]{\footnotesize\sffamily\color{muted}第 15 组 · 黄浩明 / 黄文韬}
+\fancyfoot[C]{\footnotesize\sffamily\color{muted}第 \thepage\ 页 / 共 \pageref{LastPage}\ 页}
 
+\fancypagestyle{plain}{
+    \fancyhf{}
+    \renewcommand{\headrulewidth}{0pt}
+    \renewcommand{\footrulewidth}{0pt}
+    \fancyfoot[C]{\footnotesize\sffamily\color{muted}第 \thepage\ 页 / 共 \pageref{LastPage}\ 页}
+}
+
+% 图表注与表格全局美学
 \renewcommand{\figurename}{图}
 \renewcommand{\tablename}{表}
-\captionsetup{font={small}, labelsep=quad, skip=5pt}
-\setlength{\parindent}{2em}
-\setlength{\parskip}{2pt}
-\linespread{1.18}
+\captionsetup{
+    font={small,sf},
+    labelfont={bf,color=brand},
+    textfont={color=ink},
+    labelsep=quad,
+    skip=6pt
+}
+\setlength{\aboverulesep}{0pt}
+\setlength{\belowrulesep}{0pt}
+\setlength{\extrarowheight}{2.2pt}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{R}{>{\raggedleft\arraybackslash}X}
+\newcolumntype{L}{>{\raggedright\arraybackslash}p}
+
+% 浮动体间距（适度呼吸感，避免挤在一起）
+\setlength{\floatsep}{12pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{14pt plus 2pt minus 3pt}
+\setlength{\intextsep}{12pt plus 2pt minus 2pt}
+\renewcommand{\topfraction}{0.88}
+\renewcommand{\bottomfraction}{0.82}
+\renewcommand{\textfraction}{0.10}
+\renewcommand{\floatpagefraction}{0.75}
+
+% 参考文献编号深蓝化
+\makeatletter
+\renewcommand\@biblabel[1]{\sffamily\bfseries\color{brand}[#1]}
+\makeatother
 
 \begin{document}
+\thispagestyle{plain}
 
-\begin{center}
-    {\Large\bfseries\heiti 基于 ReChorus 的无图协同过滤论文复现与改进报告}\\[10pt]
-    {\small
-    \begin{tabular}{@{}rl@{}}
-        \textbf{复现论文：} & \textit{Graph-less Collaborative Filtering}，WWW 2023，课程指定列表 \\
-        \textbf{小组编号：} & 第 15 组 \\
-        \textbf{小组成员：} & 黄浩明 24334051、黄文韬 24334058 \\
-        \textbf{代码仓库：} & \url{https://github.com/Crunch2/ReChorus-SimRec-ADG} \\
-    \end{tabular}}
-\end{center}
+% ==================== 顶部标题区 ====================
+\noindent{\color{brand}\rule{\linewidth}{2.4pt}}\\[8pt]
+{\footnotesize\sffamily\bfseries\color{brandmid}机器学习期末大作业 \;\textperiodcentered\; 论文复现与改进报告}\\[5pt]
+{\fontsize{17.5}{23}\selectfont\sffamily\bfseries\color{brand}基于 ReChorus 的无图协同过滤论文复现与改进报告}\\[4pt]
+{\fontsize{9.2}{12.5}\selectfont\itshape\color{muted}Core Reproduction and Adaptive Distillation Enhancement of Graph-less Collaborative Filtering (WWW 2023)}
 
-\vspace{4pt}
-\noindent\textbf{小组分工}
-\begin{itemize}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}\setlength{\parsep}{0pt}
-    \item \textbf{黄浩明 24334051：}负责原论文精读与方法公式梳理，完成 SimRec 教师与学生模型、\texttt{MatrixReader} 与 \texttt{MatrixRunner} 适配以及改进方法 \texttt{SimRecADG v2} 的 ReChorus 1.0 接入与双精度数值核对；承担主复现前 3 个随机种子 42 至 44 及全部改进队列实验的执行与校验；负责全量实验汇总、课程报告撰写与最终代码仓库整理发布。
-    \item \textbf{黄文韬 24334058：}负责 14 种原论文基线与新增 BUIR、DirectAU 的 ReChorus 适配、CPU 续跑核查及验证集超参调优；承担主复现其余 2 个随机种子 45 至 46、九变体消融与作者教师对照等批量实验执行；负责原生嵌入 MAD 与 t-SNE 表示分析、CUDA 推理计时实验、全部输出数据清洗汇总以及报告全部 8 张核心图表与架构总览图的绘制与视觉核查。
-\end{itemize}
-\vspace{2pt}
-\hrule
-\vspace{4pt}
+\vspace{8pt}
+\begin{tcolorbox}[
+    enhanced,
+    colback=tint,
+    colframe=rulegray,
+    boxrule=0.5pt,
+    arc=2.5pt,
+    borderline west={2.8pt}{0pt}{brand},
+    left=11pt, right=11pt, top=7pt, bottom=7pt,
+    before skip=2pt, after skip=7pt
+]
+\small\sffamily\renewcommand{\arraystretch}{1.28}\setlength{\extrarowheight}{0pt}
+\begin{tabular}{@{}l@{\hspace{10pt}}p{0.78\linewidth}@{}}
+    \textbf{\color{brand}复现论文} & \textit{Graph-less Collaborative Filtering}，WWW 2023（课程指定论文列表） \\
+    \textbf{\color{brand}小组编号} & 第 15 组 \\
+    \textbf{\color{brand}小组成员} & 黄浩明（24334051）、黄文韬（24334058） \\
+    \textbf{\color{brand}代码仓库} & \url{https://github.com/Crunch2/ReChorus-SimRec-ADG} \\
+\end{tabular}
+\end{tcolorbox}
 
+\begin{tcolorbox}[
+    enhanced,
+    colback=white,
+    colframe=rulegray,
+    boxrule=0.5pt,
+    arc=2.5pt,
+    left=11pt, right=11pt, top=6pt, bottom=6pt,
+    before skip=0pt, after skip=6pt
+]
+{\small\sffamily\bfseries\color{brand}小组分工}\par\vspace{2pt}
+{\small
+\begin{itemize}[leftmargin=1.2em, itemsep=2.2pt, topsep=1pt]
+    \item \textbf{\color{ink}黄浩明（24334051）：}负责原论文精读与方法公式梳理，完成 SimRec 教师与学生模型、\texttt{MatrixReader} 与 \texttt{MatrixRunner} 适配以及改进方法 \texttt{SimRecADG v2} 的 ReChorus 1.0 接入与双精度数值核对；承担主复现前 3 个随机种子 42 至 44 及全部改进队列实验的执行与校验；负责全量实验汇总、课程报告撰写与最终代码仓库整理发布。
+    \item \textbf{\color{ink}黄文韬（24334058）：}负责 14 种原论文基线与新增 BUIR、DirectAU 的 ReChorus 适配、CPU 续跑核查及验证集超参调优；承担主复现其余 2 个随机种子 45 至 46、九变体消融与作者教师对照等批量实验执行；负责原生嵌入 MAD 与 t-SNE 表示分析、CUDA 推理计时实验、全部输出数据清洗汇总以及报告全部 8 张核心图表与架构总览图的绘制与视觉核查。
+\end{itemize}}
+\end{tcolorbox}
+
+% ==================== 一、背景介绍与复现目标 ====================
 \section{一、背景介绍与复现目标}
 
 协同过滤通过用户和物品的历史交互记录学习偏好分布。近年来，图神经网络在推荐任务上表现突出：它将用户—物品交互视作二部图，借助多层邻居传播聚合高阶协同信号，通常能够学到更强的节点表示。但图传播本身伴随着明显代价：一方面，每次前向计算都需要处理大量稀疏边，在大型商品库上计算开销可观；另一方面，实际业务中的交互图需要持续维护与更新，也增加了线上推理与部署的复杂度。
@@ -79,12 +222,13 @@ WWW 2023 论文 \textit{Graph-less Collaborative Filtering}\cite{xia2023simrec} 
 
 本课题在课程规定的 ReChorus 1.0 框架\cite{wang2022rechorus}下完成 SimRec 的核心模型与主实验复现，并开展对照与改进扩展实验，重点围绕四个目标展开。第一，在不改变核心公式的前提下，将原论文模型和全部 14 种基线接入 ReChorus 的 Reader、Model 与 Runner 生命周期。第二，在原作者 Gowalla、Yelp、Amazon 划分以及框架内置的 Grocery\_and\_Gourmet\_Food 和 ml-1m 上完成系统对比。第三，通过教师来源对照、九变体消融、表示分散度分析与 CUDA 推理计时检验论文核心结论。第四，针对消融中暴露的弱教师上限锁死问题，提出零推理开销的改进方法 \texttt{SimRecADG v2} 并完成五数据集验证。
 
+% ==================== 二、原论文原理与方法特点 ====================
 \section{二、原论文原理与方法特点}
 
 图~\ref{fig:arch} 左侧展示了 SimRec 的完整结构。教师模型在训练集交互图上添加自环并作对称归一化，经多层稀疏传播后将初始层与各传播层嵌入相加得到最终表示，训练目标由 BPR\cite{rendle2009bpr} 排序损失和嵌入平方和正则组成。教师模型在蒸馏阶段参数完全冻结，不参与线上学生推理。
 
 学生模型维护独立的用户和物品嵌入表，经过共享的残差多层感知机输出预测表示，预测分数为两者内积。该多层感知机依次包含线性变换、斜率 0.5 的 LeakyReLU 激活与残差跳连。训练总损失由五部分组成：
-\begin{enumerate}\setlength{\itemsep}{1.5pt}\setlength{\parskip}{0pt}
+\begin{enumerate}
     \item \textbf{正样本项 $L_{\text{main}}$：}观测交互用户与物品内积的负均值，仅拉近正样本距离而不含负样本推力。
     \item \textbf{排序蒸馏 $L_1$：}每批从全部真实节点中随机抽取 100000 组用户与两件物品，用教师分数差经 Sigmoid 得到软标签，再与学生分数差做软标签交叉熵，传递细粒度排序关系\cite{tang2018rd}。
     \item \textbf{表示蒸馏 $L_2$：}取教师两跳及以上高阶传播表示作为锚点，分别对用户和物品原始嵌入计算全候选 InfoNCE 损失，把多跳结构压缩进单层嵌入表。
@@ -94,13 +238,14 @@ WWW 2023 论文 \textit{Graph-less Collaborative Filtering}\cite{xia2023simrec} 
 
 此外，原论文设计了逐节点梯度自适应机制。在每个批内节点上，模型分别比较 $\nabla L_2$ 与 $\nabla L_1$ 的方向一致性，以及二者合梯度与 $\nabla L_{\text{main}}$ 的方向一致性，据此将节点对应的 $L_3$ 权重设为 $1+\varepsilon$ 或 $1-\varepsilon$。这一设计把协调多目标冲突的粒度下沉到单个节点，而不是仅靠全局标量系数平衡各损失项。
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.96\linewidth,height=0.40\textheight,keepaspectratio]{reports/final_figures/fig1_architecture.png}
+    \includegraphics[width=0.98\linewidth,trim=60 40 60 300,clip]{reports/final_figures/fig1_architecture.png}
     \caption{SimRec 与 SimRecADG v2 框架总览}
     \label{fig:arch}
 \end{figure}
 
+% ==================== 三、ReChorus 实现与数值核对 ====================
 \section{三、ReChorus 实现与数值核对}
 
 在早期开发阶段，我们曾尝试用批内简化损失和 2048 蒸馏样本快速跑通流程，但逐行对照原论文实现后发现这会显著改变算法本身。正式版本彻底撤回了全部简化改动，完整恢复了全候选 InfoNCE、软标签交叉熵、三项全候选对比正则、逐节点梯度自适应、自环层求和教师以及每批 100000 组蒸馏采样。
@@ -109,29 +254,33 @@ WWW 2023 论文 \textit{Graph-less Collaborative Filtering}\cite{xia2023simrec} 
 
 为验证复现实现可靠，我们分四层核对。第一，在双精度小图上对比原始 \texttt{Model.py} 与 \texttt{StableOps.py}，完整模型及四种关闭分项情形的最大损失误差约 $8.9\times10^{-16}$，最大梯度误差约 $2.2\times10^{-16}$。第二，逐项核对了三套原矩阵数据的维度、切分哈希、训练交互屏蔽规则与冷用户指标口径。第三，接入全部 14 种原论文基线\cite{koren2009mf,sedhain2015autorec,he2017ncf,berg2017gcmc,ying2018pinsage,wang2019ngcf,zhang2019stargcn,he2020lightgcn,chen2020gccf,wang2020dgcf,wu2021sgl,yao2021slrec,lin2022ncl,xia2022hccf}并通过 CPU 损失、梯度、重载与续跑检查。其中需要如实说明，STAR-GCN 采用隐式 BPR 统一维度适配，SLRec 为缺少元数据掩码的纯编号实现，PinSage 为参考 DGL 的编号游走适配，这些与原作者环境的差异均已在配置记录中单独标注。第四，建立了带单队列锁、每轮完整断点及材料 SHA256 校验的后台调度。断点同时保存模型参数、优化器状态与随机种子状态。截至定稿，主队列 366 项正式训练和改进队列 29 项训练全部通过校验且零失败，首批 24 项补充数据运行保留了已知的历史溯源警告并已单独归档说明。
 
+% ==================== 四、复现实验设计与全量结果分析 ====================
 \section{四、复现实验设计与全量结果分析}
 
 \subsection{4.1 数据集与评估协议}
 
 主复现覆盖五套数据集，两类评估协议严格分开报告而不做跨协议混合比较，具体规模与指标见表~\ref{tab:datasets}。
 
-\begin{table}[H]
+\begin{table}[htbp]
     \centering
-    \small
     \caption{五套实验数据集统计与评估协议}
     \label{tab:datasets}
-    \setlength{\tabcolsep}{7pt}
-    \begin{tabular}{lrrrll}
-        \toprule
-        数据集 & 用户数 & 物品数 & 训练交互数 & 评估协议 & 主要指标 \\
-        \midrule
-        Gowalla & 25557 & 19747 & 294983 & 全候选多正例 & Recall/NDCG@20, 40 \\
-        Yelp & 42712 & 26822 & 182357 & 全候选多正例 & Recall/NDCG@20, 40 \\
-        Amazon & 76469 & 83761 & 966680 & 全候选多正例 & Recall/NDCG@20, 40 \\
-        Grocery & 14681 & 8713 & 121892 & 1 正例加 99 负例 & HR/NDCG@5, 10, 20, 50 \\
-        ml-1m & 6040 & 3706 & 988129 & 1 正例加 99 负例 & HR/NDCG@5, 10, 20, 50 \\
-        \bottomrule
-    \end{tabular}
+    \small\sffamily\renewcommand{\arraystretch}{1.24}\setlength{\tabcolsep}{7pt}
+    \arrayrulecolor{brand}
+    \begin{tabularx}{\linewidth}{@{}lrrr>{\raggedright\arraybackslash}p{2.7cm}>{\raggedright\arraybackslash}X@{}}
+        \toprule[1.1pt]
+        \rowcolor{tblhead}
+        \textbf{\color{brand}数据集} & \textbf{\color{brand}用户数} & \textbf{\color{brand}物品数} & \textbf{\color{brand}训练交互数} & \textbf{\color{brand}评估协议} & \textbf{\color{brand}主要指标} \\
+        \arrayrulecolor{rulegray}\midrule[0.6pt]
+        Gowalla & 25{,}557 & 19{,}747 & 294{,}983 & 全候选多正例 & Recall / NDCG@20, 40 \\
+        \rowcolor{tblstripe}
+        Yelp    & 42{,}712 & 26{,}822 & 182{,}357 & 全候选多正例 & Recall / NDCG@20, 40 \\
+        Amazon  & 76{,}469 & 83{,}761 & 966{,}680 & 全候选多正例 & Recall / NDCG@20, 40 \\
+        \rowcolor{tblstripe}
+        Grocery & 14{,}681 &  8{,}713 & 121{,}892 & 1 正例 + 99 负例 & HR / NDCG@5, 10, 20, 50 \\
+        ml-1m   &  6{,}040 &  3{,}706 & 988{,}129 & 1 正例 + 99 负例 & HR / NDCG@5, 10, 20, 50 \\
+        \arrayrulecolor{brand}\bottomrule[1.1pt]
+    \end{tabularx}
 \end{table}
 
 原作者三套矩阵数据的验证与测试均仅屏蔽训练交互，保留原划分中的冷用户；框架内置两套数据集直接沿用自带的 \texttt{train}、\texttt{dev} 与 \texttt{test} 划分以及固定 99 负例。全部实验统一训练 100 轮，嵌入维度设为 32，使用学习率 0.001 的 Adam 优化器，严格依据验证集 NDCG@20 挑选最佳模型后再计算测试指标，测试集不参与任何选参。LightGCN、SGL、NCL 与 HCCF 在三个原数据集上先从三个候选中按验证集选出最佳配置，再补跑种子 43 与 44；补充数据上的 BUIR\cite{lee2021buir} 和 DirectAU\cite{wang2022directau} 同时报告默认配置与验证集调优配置。全部正式训练累计消耗约 384.5 GPU 小时。
@@ -140,111 +289,128 @@ WWW 2023 论文 \textit{Graph-less Collaborative Filtering}\cite{xia2023simrec} 
 
 图~\ref{fig:orig} 以分范式双指标森林图汇总了三套原数据集上 5 种子 SimRec、14 种原论文基线、新增 BUIR 与 DirectAU、MLP-BPR、自训教师、作者教师对照以及本文改进 \texttt{SimRecADG v2} 的测试集表现。图中实心标记表示 NDCG@20，空心标记表示 Recall@20，垂直虚线与点线分别标出原论文 Table 2 的 NDCG@20 与 Recall@20 参考值。
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.95\linewidth,height=0.38\textheight,keepaspectratio]{reports/final_figures/fig2_original_benchmarks.png}
-    \caption{原三数据集测试集 NDCG@20 与 Recall@20 对比}
+    \includegraphics[width=0.98\linewidth,height=0.43\textheight,keepaspectratio]{reports/final_figures/fig2_original_benchmarks.png}
+    \caption{原三数据集测试集 NDCG@20 与 Recall@20 对比（* 为新增基线）}
     \label{fig:orig}
 \end{figure}
 
-可以看到，在自训教师设定下，原版 SimRec 在 Gowalla 上取得 $0.1597\pm0.0003$ 的 NDCG@20 与 $0.2447\pm0.0002$ 的 Recall@20，超过全部 16 个对照基线及自训教师表现（3 种子教师均值 $0.1471$，固定 seed 42 教师 $0.1467$）。在 Yelp 上取得 $0.0394\pm0.0004$ 的 NDCG@20 与 $0.0788\pm0.0005$ 的 Recall@20，同样超过全部 16 个对照基线并高于所蒸馏的固定 seed 42 自训教师（$0.0390$），略低于 3 种子自训教师均值（$0.0396$）。在 Amazon 上，自训教师 SimRec 取得 $0.0712\pm0.0002$ 的 NDCG@20 与 $0.1042\pm0.0003$ 的 Recall@20，明显高于自训教师的 $0.0601$ 及多数图卷积基线，但落后于新增的 \mbox{DirectAU} 与调优后的 SGL，二者 NDCG@20 分别为 $0.0803$ 与 $0.0730$。值得注意的是，无蒸馏的 MLP-BPR 在三套数据集上分别仅为 $0.0599$、$0.0151$ 和 $0.0228$，说明 SimRec 学生的强性能并非来自 MLP 结构本身，而确实来自蒸馏与对比正则。
+可以看到，在自训教师设定下，原版 SimRec 在 Gowalla 上取得 $0.1597\pm0.0003$ 的 NDCG@20 与 $0.2447\pm0.0002$ 的 Recall@20，超过全部 16 个对照基线及自训教师表现（3 种子教师均值 $0.1471$，固定 seed 42 教师 $0.1467$）。在 Yelp 上取得 $0.0394\pm0.0004$ 的 NDCG@20 与 $0.0788\pm0.0005$ 的 Recall@20，同样超过全部 16 个对照基线并高于所蒸馏的固定 seed 42 自训教师（$0.0390$），略低于 3 种子自训教师均值（$0.0396$）。在 Amazon 上，自训教师 SimRec 取得 $0.0712\pm0.0002$ 的 NDCG@20 与 $0.1042\pm0.0003$ 的 Recall@20，明显高于自训教师的 $0.0601$ 及多数图卷积基线，但落后于新增的 DirectAU 与调优后的 SGL，二者 NDCG@20 分别为 $0.0803$ 与 $0.0730$。值得注意的是，无蒸馏的 MLP-BPR 在三套数据集上分别仅为 $0.0599$、$0.0151$ 和 $0.0228$，说明 SimRec 学生的强性能并非来自 MLP 结构本身，而确实来自蒸馏与对比正则。
 \FloatBarrier
 
 \subsection{4.3 补充双数据集对比}
 
 表~\ref{tab:supp} 和图~\ref{fig:supp} 展示了框架内置两套补充数据集上的对比结果，其中图~\ref{fig:supp} 给出 HR@20 与 NDCG@20 的二维前沿、等调和均值轮廓以及右上角高分集群的局部放大视图。
 
-\begin{table}[H]
+\begin{table}[htbp]
     \centering
-    \small
     \caption{两套 ReChorus 内置补充数据集上的模型对比}
     \label{tab:supp}
-    \setlength{\tabcolsep}{6pt}
-    \begin{tabular}{lrrrr}
-        \toprule
-        模型 & Grocery HR@20 & Grocery NDCG@20 & ml-1m HR@20 & ml-1m NDCG@20 \\
-        \midrule
+    \small\sffamily\renewcommand{\arraystretch}{1.22}\setlength{\tabcolsep}{6pt}
+    \arrayrulecolor{brand}
+    \begin{tabularx}{\linewidth}{@{}Yrrrr@{}}
+        \toprule[1.1pt]
+        \rowcolor{tblhead}
+        \textbf{\color{brand}模型} & \textbf{\color{brand}Grocery HR@20} & \textbf{\color{brand}Grocery NDCG@20} & \textbf{\color{brand}ml-1m HR@20} & \textbf{\color{brand}ml-1m NDCG@20} \\
+        \arrayrulecolor{rulegray}\midrule[0.6pt]
         DirectAU 默认配置 & 0.4892$\pm$0.0021 & 0.2514$\pm$0.0012 & 0.6803$\pm$0.0010 & 0.3624$\pm$0.0012 \\
+        \rowcolor{tblstripe}
         DirectAU 验证调优 & 0.5921$\pm$0.0020 & 0.3154$\pm$0.0010 & 0.7321$\pm$0.0023 & 0.3972$\pm$0.0005 \\
         BUIR 默认配置 & 0.5836$\pm$0.0055 & 0.3004$\pm$0.0004 & 0.7566$\pm$0.0135 & 0.3778$\pm$0.0093 \\
+        \rowcolor{tblstripe}
         BUIR 验证调优 & 0.6056$\pm$0.0049 & 0.3215$\pm$0.0018 & 0.7855$\pm$0.0056 & 0.4025$\pm$0.0048 \\
         BPRMF & 0.6047$\pm$0.0011 & 0.3198$\pm$0.0007 & \textbf{0.8423$\pm$0.0016} & 0.4476$\pm$0.0018 \\
+        \rowcolor{tblstripe}
         LightGCN & \textbf{0.6234$\pm$0.0020} & \textbf{0.3321$\pm$0.0006} & 0.8338$\pm$0.0009 & 0.4367$\pm$0.0011 \\
         SimRecTeacher 单种子 & 0.6055 & 0.3209 & 0.8396 & 0.4479 \\
+        \rowcolor{tblstripe}
         SimRec 原版 5 种子 & 0.6027$\pm$0.0010 & 0.3195$\pm$0.0010 & 0.8392$\pm$0.0013 & 0.4465$\pm$0.0012 \\
         SimRecPlus 早期改进 & 0.5996$\pm$0.0010 & 0.3176$\pm$0.0004 & 0.8412$\pm$0.0021 & \textbf{0.4493$\pm$0.0011} \\
-        \textbf{SimRecADG v2 三种子} & 0.6040$\pm$0.0017 & 0.3198$\pm$0.0012 & 0.8403$\pm$0.0017 & 0.4487$\pm$0.0012 \\
-        \bottomrule
-    \end{tabular}
+        \rowcolor{tblours}
+        \textbf{\color{brand}SimRecADG v2 三种子} & 0.6040$\pm$0.0017 & 0.3198$\pm$0.0012 & 0.8403$\pm$0.0017 & 0.4487$\pm$0.0012 \\
+        \arrayrulecolor{brand}\bottomrule[1.1pt]
+    \end{tabularx}
 \end{table}
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.96\linewidth,height=0.39\textheight,keepaspectratio]{reports/final_figures/fig3_supplemental_benchmarks.png}
+    \includegraphics[width=0.98\linewidth,height=0.40\textheight,keepaspectratio]{reports/final_figures/fig3_supplemental_benchmarks.png}
     \caption{两套 ReChorus 内置补充数据集上的模型对比}
     \label{fig:supp}
 \end{figure}
 
-两套补充数据上的规律非常清晰：SimRec 稳定逼近各自固定教师，NDCG@20 差距仅约 $0.0014$，并且在 ml-1m 上优于 LightGCN、BUIR 和 \mbox{DirectAU}；\texttt{SimRecADG v2} 在 ml-1m 上的 NDCG@20 逼近早期改进 \texttt{SimRecPlus}（$0.4487$ 对 $0.4493$），同时避免了后者在 Yelp 上的大幅回落。在较稀疏的 Grocery 上，ReChorus 内置 LightGCN 取得最高 NDCG@20 $0.3321$，说明学生模型在强蒸馏设定下仍会受到教师自身水平的约束。
+两套补充数据上的规律非常清晰：SimRec 稳定逼近各自固定教师，NDCG@20 差距仅约 $0.0014$，并且在 ml-1m 上优于 LightGCN、BUIR 和 DirectAU；\texttt{SimRecADG v2} 在 ml-1m 上的 NDCG@20 逼近早期改进 \texttt{SimRecPlus}（$0.4487$ 对 $0.4493$），同时避免了后者在 Yelp 上的大幅回落。在较稀疏的 Grocery 上，ReChorus 内置 LightGCN 取得最高 NDCG@20 $0.3321$，说明学生模型在强蒸馏设定下仍会受到教师自身水平的约束。
+\FloatBarrier
 
 \subsection{4.4 教师来源归因与九变体消融分析}
 
 对照原论文 Table 2，自训教师 SimRec 在 Gowalla 上已经略超论文值，其中 NDCG@20 高出 0.34\%，Recall@20 高出 0.55\%；但在 Yelp 与 Amazon 上仍分别低 4.77\% 与 2.95\%。为定位差异来源，我们将原作者发布的预训练教师权重转入 ReChorus 完成了 3 种子对照实验，结果见图~\ref{fig:ablation} 右侧斜率图。换用作者教师后，Amazon 的 Recall@20 与 NDCG@20 由 $0.1042$ 和 $0.0712$ 升至 \textbf{0.1068 和 0.0734}，与论文报告的 $0.1067$ 和 $0.0734$ 几乎完全一致；Yelp 也由 $0.0788$ 和 $0.0394$ 升至 \textbf{0.0811 和 0.0409}，差距收窄三分之二以上。这证明自训主实验与原表之间的偏差主要来自教师训练质量，而非框架或损失函数实现。
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.96\linewidth,height=0.39\textheight,keepaspectratio]{reports/final_figures/fig4_ablation_and_teacher.png}
+    \includegraphics[width=0.98\linewidth,height=0.39\textheight,keepaspectratio]{reports/final_figures/fig4_ablation_and_teacher.png}
     \caption{原论文核心消融与教师来源对照分析}
     \label{fig:ablation}
 \end{figure}
 
 图~\ref{fig:ablation} 左侧热力图展示了全部 9 种消融变体在 3 套数据集上各跑 3 种子、共 81 次训练相对完整 SimRec 的变化；表~\ref{tab:ablation_cmp} 进一步将核心消融与原论文 Table 3 并排列出：
 
-\begin{table}[H]
+\begin{table}[htbp]
     \centering
-    \small
     \caption{原论文 Table 3 与本地核心消融结果并排对比（测试集 NDCG@20）}
     \label{tab:ablation_cmp}
-    \setlength{\tabcolsep}{4.5pt}
-    \begin{tabular}{llrrrr}
-        \toprule
-        数据集 & 来源 & 完整 SimRec & 去 $L_1$ & 去全部 $L_2$ & 去全部 $L_3$ \\
-        \midrule
-        Gowalla & 原论文 & 0.1592 & 0.1415 (-11.1\%) & 0.1451 (-8.9\%) & 0.1480 (-7.0\%) \\
-        Gowalla & 本地均值 & 0.1597 & 0.1533 (-4.0\%) & 0.1560 (-2.4\%) & 0.0444 (-72.2\%) \\
-        Yelp & 原论文 & 0.0414 & 0.0377 (-8.9\%) & 0.0399 (-3.6\%) & 0.0407 (-1.7\%) \\
-        Yelp & 本地均值 & 0.0394 & 0.0335 (-15.0\%) & 0.0380 (-3.7\%) & 0.0373 (-5.5\%) \\
-        Amazon & 原论文 & 0.0734 & 0.0692 (-5.7\%) & 0.0626 (-14.7\%) & 0.0605 (-17.6\%) \\
-        Amazon & 本地均值 & 0.0712 & \textbf{0.0869 (+21.9\%)} & 0.0699 (-1.9\%) & 0.0091 (-87.2\%) \\
-        \bottomrule
-    \end{tabular}
+    \small\sffamily\renewcommand{\arraystretch}{1.24}\setlength{\tabcolsep}{4.5pt}
+    \arrayrulecolor{brand}
+    \begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}Xrrrr@{}}
+        \toprule[1.1pt]
+        \rowcolor{tblhead}
+        \textbf{\color{brand}数据集} & \textbf{\color{brand}来源} & \textbf{\color{brand}完整 SimRec} & \textbf{\color{brand}去 $L_1$} & \textbf{\color{brand}去全部 $L_2$} & \textbf{\color{brand}去全部 $L_3$} \\
+        \arrayrulecolor{rulegray}\midrule[0.6pt]
+        Gowalla & 原论文   & 0.1592 & 0.1415 ($-$11.1\%) & 0.1451 ($-$8.9\%)  & 0.1480 ($-$7.0\%) \\
+        Gowalla & 本地均值 & 0.1597 & 0.1533 ($-$4.0\%)  & 0.1560 ($-$2.4\%)  & 0.0444 ($-$72.2\%) \\
+        \arrayrulecolor{rulegray}\midrule[0.35pt]
+        \rowcolor{tblstripe}
+        Yelp    & 原论文   & 0.0414 & 0.0377 ($-$8.9\%)  & 0.0399 ($-$3.6\%)  & 0.0407 ($-$1.7\%) \\
+        \rowcolor{tblstripe}
+        Yelp    & 本地均值 & 0.0394 & 0.0335 ($-$15.0\%) & 0.0380 ($-$3.7\%)  & 0.0373 ($-$5.5\%) \\
+        \arrayrulecolor{rulegray}\midrule[0.35pt]
+        Amazon  & 原论文   & 0.0734 & 0.0692 ($-$5.7\%)  & 0.0626 ($-$14.7\%) & 0.0605 ($-$17.6\%) \\
+        Amazon  & 本地均值 & 0.0712 & \textbf{\color{accent}0.0869 (+21.9\%)} & 0.0699 ($-$1.9\%) & 0.0091 ($-$87.2\%) \\
+        \arrayrulecolor{brand}\bottomrule[1.1pt]
+    \end{tabularx}
 \end{table}
+\FloatBarrier
 
-\begin{enumerate}\setlength{\itemsep}{1.5pt}\setlength{\parskip}{0pt}
+\begin{enumerate}
     \item \textbf{全候选对比正则 $L_3$ 是维持表示不坍缩的关键：}严格按官方源码置 \texttt{screg}=0 去掉全部 $L_3$ 后，Gowalla 与 Amazon 的 NDCG@20 骤降 \textbf{72.2\%} 与 \textbf{87.2\%}，与正样本项缺少负例推力必然发散坍缩的机理吻合；原论文 Table 3 仅降 7.0\% 与 17.6\%，可能采用了不同的负样本回退或早期测试峰值口径。
     \item \textbf{Amazon 上去掉 $L_1$ 呈现与原表相反的反转：}去掉排序蒸馏 $L_1$ 后，Gowalla 与 Yelp 分别下降 4.0\% 与 15.0\%，与原表方向一致；但 \textbf{Amazon 却由 0.0712 跃升至 0.0869（+21.9\%）}，而原论文 Table 3 为下降 5.7\%。这直接指向本地自训教师偏弱与流行度偏置问题，启发了第五章的改进设计。
 \end{enumerate}
+\FloatBarrier
 
 \subsection{4.5 表示分散度与 CUDA 推理效率}
 
 我们对原三数据集度最高的 1000 名用户和 1000 件物品提取了原生预测嵌入，计算原空间余弦距离均值 MAD\cite{chen2020mad}，并在图~\ref{fig:mad} 的二维分散度平面与带边际密度曲线的 t-SNE/KDE 等高线图中进行对比。SimRec 在三套数据上的用户与物品 MAD 均高于 Teacher、LightGCN、SGL 和 MLP-BPR，说明对比正则和蒸馏共同缓解了表示过平滑\cite{zhang2022glnn}。去掉 $L_3$ 后 MAD 全面回落：Gowalla 物品 MAD 由 $0.933$ 降至 $0.904$，Yelp 由 $0.907$ 降至 $0.841$，与消融中的性能下滑一致。作为对比，显式优化均匀性的 DirectAU 在三套数据上取得最高 MAD（$0.950$ 至 $0.998$），但在 Gowalla 与 Yelp 上精度并不占优，说明分散度与对齐度仍需平衡。同时在 Amazon 上，\texttt{no\_l1} 的物品 MAD 为 $0.845$，高于 SimRec 的 $0.829$，印证了弱教师排序约束限制了学生表示展开。
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.95\linewidth,height=0.35\textheight,keepaspectratio]{reports/final_figures/fig7_representation_mad_tsne.png}
+    \includegraphics[width=0.98\linewidth,height=0.41\textheight,keepaspectratio]{reports/final_figures/fig7_representation_mad_tsne.png}
     \caption{原空间表示分散度与 Amazon 热门物品 t-SNE/KDE 分布}
     \label{fig:mad}
 \end{figure}
 
 在统一的 CUDA 计时协议下，每次测量选取 1000 名测试用户并对全部物品打分，批次设为 256，物品分块设为 8192，预热 2 次后重复 5 次取均值。图~\ref{fig:eff} 左侧展示了 Amazon 上的精度—编码效率帕累托前沿，右侧采用对数编码耗时与线性端到端总耗时的双轨对照。在最大的 Amazon 数据集 83761 件物品上，SimRec 与 \texttt{SimRecADG v2} 的全节点编码均仅需 \textbf{0.64 ms}，比教师的 16.00 ms 快 \textbf{25 倍}，比 LightGCN 的 8.16 ms 快 \textbf{12.8 倍}，比 NGCF 的 19.78 ms 快 \textbf{31 倍}，\texttt{SimRecADG v2} 位于帕累托最优前沿最高精度端，与纯嵌入查表、编码仅 0.03 ms 的 DirectAU 共同构成前沿。端到端平均耗时同样最低，为 $184.5\pm8.0$ ms，对照模型位于 $203.4$ 至 $232.4$ ms 之间（受移动端 GPU 调度波动影响，各模型存在 $\pm7.3$ 至 $\pm38.3$ ms 的端到端标准差）；由于全候选打分、训练屏蔽与 Top-20 排序占总耗时的 91\% 至 99.7\%，实际线上部署要彻底释放无图优势，仍需配合向量检索或近邻索引。
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.97\linewidth,height=0.37\textheight,keepaspectratio]{reports/final_figures/fig8_inference_efficiency.png}
+    \includegraphics[width=0.98\linewidth,height=0.38\textheight,keepaspectratio]{reports/final_figures/fig8_inference_efficiency.png}
     \caption{Amazon CUDA 推理效率分析}
     \label{fig:eff}
 \end{figure}
+\FloatBarrier
 
+% ==================== 五、创新改进：SimRecADG v2 ====================
+\clearpage
 \section{五、创新改进：SimRecADG v2}
 
 \subsection{5.1 问题诊断与早期尝试教训}
@@ -256,7 +422,7 @@ WWW 2023 论文 \textit{Graph-less Collaborative Filtering}\cite{xia2023simrec} 
 \subsection{5.2 超越教师放权与均匀用户边界蒸馏}
 
 基于上述诊断，我们提出 \texttt{SimRecADG v2}，总体结构见图~\ref{fig:arch} 右侧。该方法仅调整训练目标而不改动学生推理结构，包含两个简洁互补的机制：
-\begin{enumerate}\setlength{\itemsep}{1.5pt}\setlength{\parskip}{0pt}
+\begin{enumerate}
     \item \textbf{超越教师自动放权：}直接利用训练过程中已有的验证集监控，比较学生历史最佳验证指标 $V_S^{\max}(e-1)$ 与冻结教师验证指标 $V_T$，据此动态缩放 $L_1$ 权重：
     \begin{equation}
         \gamma(e) = \max\!\left(\alpha_{\min},\;\exp\!\left(-\beta \cdot \max\!\left(0,\;\frac{V_S^{\max}(e-1)-V_T}{V_T}\right)\right)\right)
@@ -271,28 +437,32 @@ WWW 2023 论文 \textit{Graph-less Collaborative Filtering}\cite{xia2023simrec} 
 
 我们在全部五套数据集上使用完全相同的超参数完成了种子 42、43、44 的主对比实验及 seed 42 单种子双组件消融，全部 29 项运行均通过 SHA256 与轮次校验，结果见表~\ref{tab:adg} 与图~\ref{fig:adg}。
 
-\begin{table}[H]
+\begin{table}[htbp]
     \centering
-    \small
     \caption{SimRecADG v2 五数据集 3 种子对比}
     \label{tab:adg}
-    \setlength{\tabcolsep}{3.5pt}
-    \begin{tabular}{llrrr}
-        \toprule
-        数据集 & 指标 & 原版 SimRec 三种子 & SimRecADG v2 三种子 & 相对变化 \\
-        \midrule
+    \footnotesize\sffamily\renewcommand{\arraystretch}{1.26}\setlength{\tabcolsep}{4pt}
+    \arrayrulecolor{brand}
+    \begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}Xrrr@{}}
+        \toprule[1.1pt]
+        \rowcolor{tblhead}
+        \textbf{\color{brand}数据集} & \textbf{\color{brand}指标} & \textbf{\color{brand}原版 SimRec 三种子} & \textbf{\color{brand}SimRecADG v2 三种子} & \textbf{\color{brand}相对变化} \\
+        \arrayrulecolor{rulegray}\midrule[0.6pt]
         Grocery & HR@20 / NDCG@20 & 0.6026$\pm$0.0014 / 0.3195$\pm$0.0013 & \textbf{0.6040$\pm$0.0017 / 0.3198$\pm$0.0012} & +0.24\% / +0.10\% \\
-        ml-1m & HR@20 / NDCG@20 & 0.8396$\pm$0.0017 / 0.4469$\pm$0.0012 & \textbf{0.8403$\pm$0.0017 / 0.4487$\pm$0.0012} & +0.08\% / \textbf{+0.40\%} \\
+        \rowcolor{tblstripe}
+        ml-1m   & HR@20 / NDCG@20 & 0.8396$\pm$0.0017 / 0.4469$\pm$0.0012 & \textbf{0.8403$\pm$0.0017 / 0.4487$\pm$0.0012} & +0.08\% / \textbf{+0.40\%} \\
         Gowalla & Recall@20 / NDCG@20 & 0.2447$\pm$0.0001 / 0.1598$\pm$0.0004 & \textbf{0.2459$\pm$0.0010 / 0.1600$\pm$0.0005} & +0.50\% / +0.10\% \\
-        Yelp & Recall@20 / NDCG@20 & 0.0787$\pm$0.0003 / 0.0394$\pm$0.0002 & 0.0786$\pm$0.0004 / 0.0392$\pm$0.0002 & -0.19\% / -0.51\% \\
-        \textbf{Amazon} & Recall@20 / NDCG@20 & 0.1044$\pm$0.0003 / 0.0713$\pm$0.0001 & \textbf{0.1215$\pm$0.0001 / 0.0871$\pm$0.0001} & \textbf{+16.35\% / +22.06\%} \\
-        \bottomrule
-    \end{tabular}
+        \rowcolor{tblstripe}
+        Yelp    & Recall@20 / NDCG@20 & 0.0787$\pm$0.0003 / 0.0394$\pm$0.0002 & 0.0786$\pm$0.0004 / 0.0392$\pm$0.0002 & $-$0.19\% / $-$0.51\% \\
+        \rowcolor{tblours}
+        \textbf{\color{brand}Amazon} & Recall@20 / NDCG@20 & 0.1044$\pm$0.0003 / 0.0713$\pm$0.0001 & \textbf{0.1215$\pm$0.0001 / 0.0871$\pm$0.0001} & \textbf{\color{accent}+16.35\% / +22.06\%} \\
+        \arrayrulecolor{brand}\bottomrule[1.1pt]
+    \end{tabularx}
 \end{table}
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.96\linewidth,height=0.39\textheight,keepaspectratio]{reports/final_figures/fig5_adg_v2_gain_and_ablation.png}
+    \includegraphics[width=0.98\linewidth,height=0.39\textheight,keepaspectratio]{reports/final_figures/fig5_adg_v2_gain_and_ablation.png}
     \caption{SimRecADG v2 五数据集改进效果与组件消融}
     \label{fig:adg}
 \end{figure}
@@ -301,22 +471,26 @@ WWW 2023 论文 \textit{Graph-less Collaborative Filtering}\cite{xia2023simrec} 
 
 图~\ref{fig:adg} 右侧的 seed 42 双组件消融热力图进一步呈现了两个模块的作用。\textbf{超越放权}专门用于破解弱教师天花板：在 Amazon 上单项提升 22.14\%，在 Gowalla 上单项提升 0.40\%（完整组合在 seed 42 上受单种子波动呈小幅回落 $-0.28\%$，3 种子均值仍为 $+0.10\%$）；弱教师场景下单独开启边界蒸馏反而会导致 Amazon 下降 3.70\%。\textbf{均匀用户边界蒸馏}则在强教师密集数据集上精细改善排序：在 ml-1m 上单项提升 0.59\%，组合后达到 0.64\%。图~\ref{fig:traj} 给出了 Amazon 上 3 种子均值与标准差的训练曲线及 $\gamma(e)$ 演进轨迹。三种子在每 3 轮验证点上分别于第 7、10、10 轮首次超过冻结教师，随后 $\gamma(e)$ 自第 8、11、11 轮（均值第 10 轮）起阶梯衰减并在约第 25 至 28 轮触达下限 $0.02$，使验证曲线摆脱原版 $0.0524$ 的平台期，攀升至与 \texttt{no\_l1} 齐平的 $0.0636$。
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.92\linewidth,height=0.38\textheight,keepaspectratio]{reports/final_figures/fig6_amazon_trajectory.png}
+    \includegraphics[width=0.92\linewidth,height=0.36\textheight,keepaspectratio]{reports/final_figures/fig6_amazon_trajectory.png}
     \caption{Amazon 数据集训练轨迹与 L1 自动放权过程}
     \label{fig:traj}
 \end{figure}
+\FloatBarrier
 
+% ==================== 六、总结与客观局限 ====================
 \section{六、总结与客观局限}
 
 本文在 ReChorus 1.0 框架下完成了 \textit{Graph-less Collaborative Filtering} 的核心模型与主实验复现，并开展五套数据集上的对比与改进扩展实验，总计 395 项正式训练全部通过哈希与轮次校验。实验验证了无图学生模型在大幅降低编码耗时的同时能够追平甚至超越图教师与主流图推荐基线，并通过作者教师对照定位了复现差距的主要来源。针对弱教师上限锁死问题提出的 \texttt{SimRecADG v2} 无需按数据集调参或增加推理开销，在 Amazon 上将 NDCG@20 提升了 22.06\%，其余四套数据三套均值微升、Yelp 微降 0.51\%。
 
 本工作仍存在若干客观局限。第一，部分原论文基线存在已知适配边界（STAR-GCN 隐式化、SLRec 无元数据掩码、PinSage 编号游走适配），且统一 100 轮预算下未做全网格调参。第二，\texttt{SimRecADG v2} 双组件消融仅在 seed 42 上完成且底层统一启用 \texttt{smooth\_kappa}=2.0，尚未在“作者教师 $\times$ 是否去掉 $L_1$ 或启用 \texttt{SimRecADG v2}”交叉设定下完成验证，对照基线亦未作严格统计显著性检验。第三，原论文 Tmall 大规模子图扩展性与密集超参扫描未纳入当前范围。第四，部分数据集的教师模型在 100 轮末端仍呈小幅上升趋势，更长周期收敛表现有待考察。
 
+% ==================== 参考文献 ====================
 \begin{thebibliography}{22}
-\small
-\setlength{\itemsep}{2pt}
+\footnotesize\linespread{1.22}\selectfont
+\setlength{\itemsep}{2.2pt}
+\setlength{\parsep}{0pt}
 \bibitem{xia2023simrec} Lianghao Xia, Chao Huang, Jiao Shi, and Yong Xu. \textit{Graph-less Collaborative Filtering}. In \textit{Proceedings of the ACM Web Conference (WWW)}, 2023: 17--27.
 \bibitem{wang2022rechorus} 王晨阳, 任一, 马为之, 张敏, 刘奕群, 马少平. ReChorus: 综合高效易扩展的轻量级推荐算法框架. \textit{软件学报}, 2022, 33(4): 1430--1438.
 \bibitem{rendle2009bpr} Steffen Rendle, Christoph Freudenthaler, Zeno Gantner, and Lars Schmidt-Thieme. \textit{BPR: Bayesian Personalized Ranking from Implicit Feedback}. In \textit{UAI}, 2009: 452--461.

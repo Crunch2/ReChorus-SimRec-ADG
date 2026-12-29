@@ -409,8 +409,6 @@ def fig2_original_benchmarks():
     ]
     fig.legend(handles=handles, loc='lower center', ncol=4, bbox_to_anchor=(0.5, -0.095),
                fontsize=8.1, columnspacing=1.5, handlelength=2.1)
-    fig.suptitle('原三数据集测试集 NDCG@20 与 Recall@20 对比（* 为新增基线）',
-                 fontsize=13.0, fontweight='bold', y=1.01)
     save_fig(fig, 'fig2_original_benchmarks.png')
 
 
@@ -582,8 +580,6 @@ def fig3_supplemental_benchmarks():
         Line2D([0], [0], color='#94A3B8', linestyle='--', lw=0.9, label='等调和均值轮廓 (H)'),
     ]
     fig.legend(handles=handles, loc='lower center', ncol=5, bbox_to_anchor=(0.5, -0.095), fontsize=8.0, columnspacing=1.35)
-    fig.suptitle('补充双数据集测试集 HR@20 与 NDCG@20 对比',
-                 fontsize=13.0, fontweight='bold', y=1.01)
     save_fig(fig, 'fig3_supplemental_benchmarks.png')
 
 
@@ -697,7 +693,6 @@ def fig4_ablation_and_teacher():
     ax2.set_title('教师来源对照', pad=10)
     ax2.spines['left'].set_visible(False)
 
-    fig.suptitle('原论文九变体消融与教师来源对照', fontsize=13.0, fontweight='bold', y=1.01)
     save_fig(fig, 'fig4_ablation_and_teacher.png')
 
 
@@ -819,7 +814,6 @@ def fig5_adg_v2_gain_and_ablation():
     cbar.ax.tick_params(labelsize=7.8, width=0.6)
     cbar.outline.set_visible(False)
 
-    fig.suptitle('SimRecADG v2 五数据集对比与双组件消融', fontsize=13.0, fontweight='bold', y=1.03)
     save_fig(fig, 'fig5_adg_v2_gain_and_ablation.png')
 
 
@@ -880,7 +874,6 @@ def fig6_amazon_trajectory():
     ax1.set_ylim(0.0, 0.070)
     ax1.grid(color=C_GRID, linewidth=0.55)
     ax1.legend(loc='lower right', fontsize=8.0, ncol=2)
-    ax1.set_title('Amazon 训练曲线与 L1 衰减系数（3 种子均值 ± 标准差）', pad=11, fontsize=12.2)
 
     # Bottom panel: gamma(e) mean ± 1 SD
     ax2.fill_between(ep, np.maximum(0.0, g_mean - g_sd), np.minimum(1.05, g_mean + g_sd),
@@ -1078,8 +1071,6 @@ def fig7_representation_mad_tsne():
         ax_right.spines['left'].set_color('#94A3B8')
         ax_right.spines['left'].set_linewidth(0.6)
 
-    fig.suptitle('原空间表示分散度与 Amazon 热门物品 t-SNE/KDE 密度分布',
-                 fontsize=13.0, fontweight='bold', y=1.02)
     save_fig(fig, 'fig7_representation_mad_tsne.png')
 
 
@@ -1223,7 +1214,6 @@ def fig8_inference_efficiency():
     ax_tot.tick_params(axis='y', left=False, labelleft=False)
     ax_tot.legend(loc='upper center', bbox_to_anchor=(0.35, -0.17), ncol=2, fontsize=7.9)
 
-    fig.suptitle('Amazon CUDA 推理耗时分析', fontsize=13.0, fontweight='bold', y=1.02)
     save_fig(fig, 'fig8_inference_efficiency.png')
 
 
